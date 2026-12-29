@@ -1,0 +1,31 @@
+/* The loading box covers the page, so the panel scrolls inside it. */
+.processPage {
+    position: relative;
+    height: 100%;
+    min-height: 0;
+}
+
+.processPage-body {
+    height: 100%;
+}
+
+/* A message in the panel's place. */
+.processPage-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    padding: var(--process-page-padding);
+}
+
+/* As ZK's input-paramenter-layout: the parameters don't reach the page's edges. */
+.processPage .processPanel-form {
+    width: var(--process-page-form-width);
+    margin: var(--process-page-form-margin);
+}
+
+@media (max-width: 700px) {
+    .processPage .processPanel-form {
+        width: 100%;
+        margin: 0;
+    }
+}

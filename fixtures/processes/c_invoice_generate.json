@@ -1,0 +1,275 @@
+{
+    "id": 119,
+    "uid": "0d7525e4-94f0-4f50-a655-18a27315c490",
+    "Name": "Generate Invoices",
+    "Description": "Generate and print Invoices from open Orders",
+    "Help": "Invoices for open Orders are created based on the invoice rule of the Order.\nIf several Orders of a business partner have the same bill location, the orders can be consolidated into one Invoice.",
+    "IsReport": false,
+    "Value": "C_Invoice_Generate",
+    "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+    },
+    "model-name": "ad_process",
+    "slug": "c_invoice_generate",
+    "parameters": [
+        {
+            "id": 142,
+            "uid": "370f88cd-05cd-4ddc-b827-9c56117c9363",
+            "Name": "Date Invoiced",
+            "Description": "Date printed on Invoice",
+            "Help": "The Date Invoice indicates the date printed on the invoice.",
+            "SeqNo": 10,
+            "AD_Reference_ID": {
+                "propertyLabel": "Reference",
+                "id": 15,
+                "identifier": "Date",
+                "model-name": "ad_reference"
+            },
+            "IsRange": false,
+            "IsMandatory": false,
+            "DefaultValue": "@#Date@",
+            "EntityType": {
+                "propertyLabel": "Entity Type",
+                "id": "D",
+                "identifier": "Dictionary",
+                "model-name": "ad_entitytype"
+            },
+            "IsAutocomplete": false,
+            "DateRangeOption": {
+                "propertyLabel": "Date Range Option",
+                "id": "D",
+                "identifier": "Date Editor and Range Picker",
+                "model-name": "ad_ref_list"
+            },
+            "IsShowNegateButton": false,
+            "model-name": "ad_process_para",
+            "parameterName": "DateInvoiced"
+        },
+        {
+            "id": 145,
+            "uid": "edf9b640-f27d-42e1-a6e9-cc6d96d3863c",
+            "Name": "Organization",
+            "Description": "Organizational entity within client",
+            "Help": "An organization is a unit of your client or legal entity - examples are store, department. You can share data between organizations.",
+            "SeqNo": 15,
+            "AD_Reference_ID": {
+                "propertyLabel": "Reference",
+                "id": 18,
+                "identifier": "Table",
+                "model-name": "ad_reference"
+            },
+            "AD_Reference_Value_ID": {
+                "propertyLabel": "Reference Key",
+                "id": 130,
+                "identifier": "AD_Org (Trx)",
+                "model-name": "ad_reference"
+            },
+            "IsRange": false,
+            "IsMandatory": true,
+            "DefaultValue": "@#AD_Org_ID@",
+            "EntityType": {
+                "propertyLabel": "Entity Type",
+                "id": "D",
+                "identifier": "Dictionary",
+                "model-name": "ad_entitytype"
+            },
+            "IsAutocomplete": false,
+            "DateRangeOption": {
+                "propertyLabel": "Date Range Option",
+                "id": "D",
+                "identifier": "Date Editor and Range Picker",
+                "model-name": "ad_ref_list"
+            },
+            "IsShowNegateButton": false,
+            "model-name": "ad_process_para",
+            "parameterName": "AD_Org_ID"
+        },
+        {
+            "id": 143,
+            "uid": "affffc6a-cb4c-4144-ac22-52ce0b5e7781",
+            "Name": "Order",
+            "Description": "Order",
+            "Help": "The Order is a control document.  The  Order is complete when the quantity ordered is the same as the quantity shipped and invoiced.  When you close an order, unshipped (backordered) quantities are cancelled.",
+            "SeqNo": 20,
+            "AD_Reference_ID": {
+                "propertyLabel": "Reference",
+                "id": 30,
+                "identifier": "Search",
+                "model-name": "ad_reference"
+            },
+            "IsRange": false,
+            "AD_Val_Rule_ID": {
+                "propertyLabel": "Dynamic Validation",
+                "id": 134,
+                "identifier": "C_Order SO to be invoiced",
+                "model-name": "ad_val_rule"
+            },
+            "IsMandatory": false,
+            "EntityType": {
+                "propertyLabel": "Entity Type",
+                "id": "D",
+                "identifier": "Dictionary",
+                "model-name": "ad_entitytype"
+            },
+            "IsAutocomplete": false,
+            "DateRangeOption": {
+                "propertyLabel": "Date Range Option",
+                "id": "D",
+                "identifier": "Date Editor and Range Picker",
+                "model-name": "ad_ref_list"
+            },
+            "IsShowNegateButton": false,
+            "model-name": "ad_process_para",
+            "parameterName": "C_Order_ID"
+        },
+        {
+            "id": 144,
+            "uid": "a9cf29fd-c3d4-4a85-9730-65c07bd2f74b",
+            "Name": "Business Partner",
+            "Description": "Identifies a Business Partner",
+            "Help": "A Business Partner is anyone with whom you transact.  This can include Vendor, Customer, Employee or Salesperson",
+            "SeqNo": 30,
+            "AD_Reference_ID": {
+                "propertyLabel": "Reference",
+                "id": 19,
+                "identifier": "Table Direct",
+                "model-name": "ad_reference"
+            },
+            "IsRange": false,
+            "AD_Val_Rule_ID": {
+                "propertyLabel": "Dynamic Validation",
+                "id": 135,
+                "identifier": "C_BPartner w SO to invoice",
+                "model-name": "ad_val_rule"
+            },
+            "IsMandatory": false,
+            "EntityType": {
+                "propertyLabel": "Entity Type",
+                "id": "D",
+                "identifier": "Dictionary",
+                "model-name": "ad_entitytype"
+            },
+            "IsAutocomplete": false,
+            "DateRangeOption": {
+                "propertyLabel": "Date Range Option",
+                "id": "D",
+                "identifier": "Date Editor and Range Picker",
+                "model-name": "ad_ref_list"
+            },
+            "IsShowNegateButton": false,
+            "model-name": "ad_process_para",
+            "parameterName": "C_BPartner_ID"
+        },
+        {
+            "id": 579,
+            "uid": "90d4128c-6a47-464a-9e98-07b3f4b39068",
+            "Name": "Document Action",
+            "Description": "The targeted status of the document",
+            "Help": "You find the current status in the Document Status field. The options are listed in a popup",
+            "SeqNo": 40,
+            "AD_Reference_ID": {
+                "propertyLabel": "Reference",
+                "id": 17,
+                "identifier": "List",
+                "model-name": "ad_reference"
+            },
+            "AD_Reference_Value_ID": {
+                "propertyLabel": "Reference Key",
+                "id": 135,
+                "identifier": "_Document Action",
+                "model-name": "ad_reference"
+            },
+            "IsRange": false,
+            "AD_Val_Rule_ID": {
+                "propertyLabel": "Dynamic Validation",
+                "id": 219,
+                "identifier": "List - DocAction - Complete or Prepare",
+                "model-name": "ad_val_rule"
+            },
+            "IsMandatory": true,
+            "DefaultValue": "CO",
+            "EntityType": {
+                "propertyLabel": "Entity Type",
+                "id": "D",
+                "identifier": "Dictionary",
+                "model-name": "ad_entitytype"
+            },
+            "IsAutocomplete": false,
+            "DateRangeOption": {
+                "propertyLabel": "Date Range Option",
+                "id": "D",
+                "identifier": "Date Editor and Range Picker",
+                "model-name": "ad_ref_list"
+            },
+            "IsShowNegateButton": false,
+            "model-name": "ad_process_para",
+            "parameterName": "DocAction"
+        },
+        {
+            "id": 502,
+            "uid": "a2ad6315-f777-46cc-b21d-85e3e1edef95",
+            "Name": "Consolidate to one Document",
+            "Description": "Consolidate Lines into one Document",
+            "SeqNo": 50,
+            "AD_Reference_ID": {
+                "propertyLabel": "Reference",
+                "id": 20,
+                "identifier": "Yes-No",
+                "model-name": "ad_reference"
+            },
+            "IsRange": false,
+            "IsMandatory": false,
+            "DefaultValue": "Y",
+            "EntityType": {
+                "propertyLabel": "Entity Type",
+                "id": "D",
+                "identifier": "Dictionary",
+                "model-name": "ad_entitytype"
+            },
+            "IsAutocomplete": false,
+            "DateRangeOption": {
+                "propertyLabel": "Date Range Option",
+                "id": "D",
+                "identifier": "Date Editor and Range Picker",
+                "model-name": "ad_ref_list"
+            },
+            "IsShowNegateButton": false,
+            "model-name": "ad_process_para",
+            "parameterName": "ConsolidateDocument"
+        },
+        {
+            "id": 200107,
+            "uid": "5dd9e63d-e70d-41c4-97ea-e6bb37015368",
+            "Name": "Minimum Amt",
+            "Description": "Minimum Amount in Document Currency",
+            "SeqNo": 60,
+            "AD_Reference_ID": {
+                "propertyLabel": "Reference",
+                "id": 12,
+                "identifier": "Amount",
+                "model-name": "ad_reference"
+            },
+            "IsRange": false,
+            "IsMandatory": false,
+            "EntityType": {
+                "propertyLabel": "Entity Type",
+                "id": "D",
+                "identifier": "Dictionary",
+                "model-name": "ad_entitytype"
+            },
+            "IsAutocomplete": false,
+            "DateRangeOption": {
+                "propertyLabel": "Date Range Option",
+                "id": "D",
+                "identifier": "Date Editor and Range Picker",
+                "model-name": "ad_ref_list"
+            },
+            "IsShowNegateButton": false,
+            "model-name": "ad_process_para",
+            "parameterName": "MinimumAmt"
+        }
+    ]
+}

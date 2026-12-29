@@ -1,0 +1,47 @@
+/* As ZK's record-info-dialog: 800px by 600px, or the screen when it is smaller. */
+.recordInfoDialog {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: var(--record-info-dialog-width);
+    height: var(--record-info-dialog-height);
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.recordInfoDialog-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm);
+}
+
+.recordInfoDialog-text {
+    margin: 0;
+    overflow-x: auto;
+    flex-shrink: 0;
+    user-select: text;
+}
+
+.recordInfoDialog-body .infoGrid {
+    flex: 1;
+    min-height: 0;
+}
+
+.recordInfoDialog-timeline {
+    gap: var(--spacing-sm);
+}
+
+.recordInfoDialog-timeline > .activityCard {
+    flex-shrink: 0;
+}
+
+/* Just above the buttons that copy. */
+.recordInfoDialog > .iNotification.recordInfoDialog-copied {
+    position: absolute;
+    bottom: var(--record-info-dialog-copied-bottom);
+    left: var(--spacing-sm);
+}

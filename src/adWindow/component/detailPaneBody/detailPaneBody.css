@@ -1,0 +1,11 @@
+/* Ruled off from the tabs above, its grid scrolling inside. */
+.detailPaneBody {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    padding: var(--window-detail-body-padding);
+    border-top: 1px solid var(--window-detail-border);
+    background: var(--window-detail-body-bg);
+}

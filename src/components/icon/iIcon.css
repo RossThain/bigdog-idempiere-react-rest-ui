@@ -1,0 +1,15 @@
+.iIcon {
+    display: inline-block;
+    flex-shrink: 0;
+    font-family: var(--icon-font-family);
+    font-style: normal;
+    font-weight: 400;
+    font-size: var(--icon-size);
+    line-height: 1;
+    text-align: center;
+    -webkit-font-smoothing: antialiased;
+}
+
+.iIcon.solid {
+    font-weight: 900;
+}

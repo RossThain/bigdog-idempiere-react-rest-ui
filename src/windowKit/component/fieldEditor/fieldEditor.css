@@ -1,0 +1,9 @@
+.fieldEditor.iInput,
+.fieldEditor.iTextArea,
+.fieldEditor.iSelector {
+    width: 100%;
+}
+
+.fieldEditor.numberEditor {
+    text-align: right;
+}

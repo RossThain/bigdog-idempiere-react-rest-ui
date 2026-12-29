@@ -1,0 +1,21 @@
+.tabBreadcrumb {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--control-height);
+    padding: var(--window-breadcrumb-padding);
+    border-bottom: 1px solid var(--window-breadcrumb-border);
+    background: var(--window-breadcrumb-bg);
+    font-size: var(--font-size-sm);
+}
+
+.tabBreadcrumb-path {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    /* A path longer than fits scrolls, leaving the record's buttons in sight. */
+    min-width: 0;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+}

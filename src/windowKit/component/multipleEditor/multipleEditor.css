@@ -1,0 +1,49 @@
+/* One box round the choices and the editor that adds to them, as ZK's chosen box. */
+.multipleEditor {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--multiple-editor-gap);
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid var(--input-border);
+    border-radius: var(--input-radius);
+    background: var(--input-bg);
+}
+
+.multipleEditor:focus-within {
+    border-color: var(--input-border-focus);
+}
+
+.multipleEditor-choice {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    max-width: 100%;
+    margin-left: var(--multiple-editor-gap);
+    padding: var(--multiple-editor-choice-padding);
+    box-sizing: border-box;
+    border: 1px solid var(--multiple-editor-choice-border);
+    border-radius: var(--radius);
+    background: var(--multiple-editor-choice-bg);
+    font-family: var(--font-family);
+    font-size: var(--input-font-size);
+}
+
+.multipleEditor-choice > button {
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.multipleEditor-add {
+    flex: 1;
+    min-width: var(--multiple-editor-add-width);
+}
+
+/* The box round it all is the border. */
+.multipleEditor-add .iInput {
+    border-color: transparent;
+}

@@ -1,0 +1,35 @@
+.importDialog {
+    width: var(--import-dialog-width);
+    max-width: 100%;
+}
+
+.importDialog-content > .iDialogContent-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    max-width: none;
+}
+
+.importDialog-fields {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.importDialog-fields > .iButton {
+    grid-column: 2;
+    justify-self: start;
+}
+
+.importDialog-file {
+    display: none;
+}
+
+.importDialog-problems {
+    max-height: var(--import-dialog-problems-height);
+    margin: 0;
+    padding: 0;
+    overflow: auto;
+    list-style: none;
+}

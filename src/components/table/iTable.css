@@ -1,0 +1,105 @@
+.iTable {
+    border-collapse: separate;
+    border-spacing: 0;
+    min-width: 100%;
+    background: var(--table-bg);
+    color: var(--table-text);
+    font-family: var(--font-family);
+    font-size: var(--table-font-size);
+}
+
+.iTableHeaderCell {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: var(--table-cell-padding);
+    border-bottom: 1px solid var(--table-header-border);
+    border-right: 1px solid var(--table-header-border);
+    background: var(--table-header-bg);
+    font-weight: var(--table-header-font-weight);
+    line-height: var(--table-header-line-height);
+    text-align: left;
+    white-space: nowrap;
+}
+
+.iTableHeaderCell-resize {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: var(--table-resize-handle-width);
+    height: 100%;
+    cursor: col-resize;
+    touch-action: none;
+}
+
+.iTableHeaderCell.sorted {
+    background: var(--table-header-sorted-bg);
+}
+
+/* The whole heading sorts, as ZK's, not only its text. */
+.iTableHeaderCell:has(> .iTableHeaderCell-sort) {
+    padding: 0;
+}
+
+.iTableHeaderCell-sort {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0;
+    padding: var(--table-cell-padding);
+    overflow: hidden;
+    text-align: inherit;
+    text-overflow: ellipsis;
+    white-space: inherit;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.iTableHeaderCell.ascending .iTableHeaderCell-sort::after {
+    content: " \25B2";
+    font-size: var(--table-sort-marker-size);
+}
+
+.iTableHeaderCell.descending .iTableHeaderCell-sort::after {
+    content: " \25BC";
+    font-size: var(--table-sort-marker-size);
+}
+
+.iTableRow {
+    cursor: default;
+}
+
+.iTableRow:hover {
+    background: var(--table-row-hover-bg);
+}
+
+.iTableRow.selected {
+    background: var(--table-row-selected-bg);
+}
+
+.iTableCell {
+    padding: var(--table-cell-padding);
+    border-bottom: 1px solid var(--table-cell-border);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: var(--table-cell-max-width);
+    height: var(--table-row-height);
+}
+
+/* On the right, as the heading's line, so the two line up. A shadow, not a border: a border would
+   cut the corner of the line along the bottom, leaving a notch at each cell. */
+.iTableCell:not(:last-child) {
+    box-shadow: inset -1px 0 0 var(--table-column-border);
+}
+
+.iTableCell.end {
+    text-align: right;
+}
+
+.iTableCell.center {
+    text-align: center;
+}

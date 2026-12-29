@@ -1,0 +1,46 @@
+/* The popup opens over the message. */
+.statusMessage {
+    position: relative;
+    min-width: 0;
+    font-size: var(--font-size-sm);
+    color: var(--window-status-line-text);
+}
+
+.statusMessage.error {
+    color: var(--window-status-line-error-text);
+}
+
+.statusMessage-text {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* A message cut short: clicked for the whole of it. */
+.statusMessage-text[title] {
+    cursor: pointer;
+}
+
+/* As ZK's message popup: 500px wide over the message, resizable, the message scrolling inside it. */
+.statusMessage-popup {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: var(--window-status-popup-z-index);
+    display: flex;
+    flex-direction: column;
+    width: var(--window-status-popup-width);
+    max-width: 90vw;
+    max-height: var(--window-status-popup-max-height);
+    resize: both;
+    color: var(--dialog-text);
+}
+
+.statusMessage-full {
+    flex: 1;
+    overflow: auto;
+    padding: var(--dialog-content-padding);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}

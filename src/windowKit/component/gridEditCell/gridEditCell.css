@@ -1,0 +1,18 @@
+/* The editor fills the cell; the cell lets a lookup's list and a date's picker out. */
+.iTableCell.gridEditCell {
+    padding: var(--record-grid-edit-cell-padding);
+    overflow: visible;
+    max-width: none;
+}
+
+.gridEditCell > * {
+    width: 100%;
+}
+
+/* A mandatory field still empty: outlined red, as in the form. */
+.gridEditCell.missing .iInput,
+.gridEditCell.missing .iTextArea,
+.gridEditCell.missing .iSelector-button,
+.gridEditCell.missing .datePickerButton {
+    border-color: var(--form-mandatory-empty);
+}

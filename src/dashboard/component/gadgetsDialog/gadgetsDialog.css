@@ -1,0 +1,13 @@
+.gadgetsDialog {
+    display: flex;
+    flex-direction: column;
+    width: var(--customize-dialog-width);
+    height: var(--customize-dialog-height);
+}
+
+.gadgetsDialog .fieldDialog-content,
+.gadgetsDialog .iDialogContent-body {
+    align-self: stretch;
+    flex: 1;
+    min-height: 0;
+}

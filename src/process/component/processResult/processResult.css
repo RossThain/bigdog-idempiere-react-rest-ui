@@ -1,0 +1,23 @@
+.processResult {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.processResult-summary {
+    margin: 0;
+    font-size: var(--font-size-sm);
+    color: var(--process-result-text);
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.processResult-summary.error {
+    color: var(--process-result-error-text);
+}
+
+.processResult-log {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}

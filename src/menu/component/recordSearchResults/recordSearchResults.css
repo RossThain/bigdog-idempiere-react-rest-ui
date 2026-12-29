@@ -1,0 +1,21 @@
+.recordSearchResults {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.recordSearchResults-window {
+    padding: var(--spacing-xs) var(--spacing-sm) 0;
+    font-weight: var(--font-weight-bold);
+}
+
+.recordSearchResults-note {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    color: var(--color-text);
+    opacity: 0.6;
+}
+
+.recordSearchResults-match {
+    background: var(--menu-search-highlight-bg);
+    color: inherit;
+}

@@ -1,0 +1,81 @@
+/* Over the whole screen, header included; the panel leaves a strip of shade to tap. */
+.shellDrawer {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    background: var(--shell-drawer-shade);
+}
+
+.shellDrawer[hidden] {
+    display: none;
+}
+
+.shellDrawer-panel {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: var(--shell-drawer-width);
+    max-width: calc(100% - var(--shell-drawer-strip));
+    background: var(--side-panel-bg);
+    box-shadow: var(--dialog-shadow);
+    outline: none;
+    animation: shellDrawer-in var(--shell-drawer-duration) ease-out;
+}
+
+.shellDrawer-head {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-xs) var(--spacing-xs) var(--spacing-xs) var(--spacing-sm);
+    background: var(--shell-header-bg);
+    color: var(--shell-header-text);
+}
+
+.shellDrawer-head > .userPanel {
+    flex: 1;
+    align-items: flex-start;
+}
+
+.shellDrawer-close {
+    flex: none;
+    width: var(--small-button-width);
+    height: var(--small-button-height);
+    padding: 0;
+    border: none;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+/* The search results and the menu open over the content, up to the tools: placed in this. */
+.shellDrawer-body {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.shellDrawer-tools {
+    display: flex;
+    flex-shrink: 0;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm);
+    background: var(--shell-header-bg);
+}
+
+.shellDrawer-content {
+    flex: 1;
+    min-height: 0;
+}
+
+@keyframes shellDrawer-in {
+    from { transform: translateX(-100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .shellDrawer-panel {
+        animation: none;
+    }
+}

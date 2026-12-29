@@ -1,0 +1,69 @@
+
+.iButton {
+    font: inherit;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    padding: var(--button-padding-y) var(--button-padding-x);
+    justify-content: center;
+    cursor: pointer;
+    gap: var(--button-gap);
+    background-color: var(--button-bg);
+    box-shadow: var(--button-shadow);
+    border-radius: var(--button-radius);
+    color: var(--button-text);
+    min-height: var(--button-height);
+    font-family: var(--font-family);
+    font-size: var(--button-font-size);
+    font-weight: var(--button-font-weight);
+    box-sizing: border-box;
+    border: 2px solid transparent;
+}
+
+.iButton.muted {
+    background-color: var(--button-muted-bg);
+    color: var(--button-muted-text);
+}
+
+/* Hovered, as ZK's: blue gets lighter (z-button), grey darker (btn-cancel). */
+.iButton:not(.link):not(:disabled):hover {
+    background-color: var(--button-hover-bg);
+}
+
+.iButton.muted:not(:disabled):hover {
+    background-color: var(--button-muted-hover-bg);
+    color: var(--button-muted-hover-text);
+}
+
+/* Pressed: blue goes darker, as ZK's (.z-button:active). */
+.iButton:not(.link):not(.muted):not(:disabled):active {
+    background-color: var(--button-active-bg);
+}
+
+/* Focused, as by a click: a black border, as ZK's theme draws (.z-button:focus). */
+.iButton:not(.link):focus {
+    border-color: var(--button-focus-border);
+}
+
+/* Grey with a white icon or text, whatever its kind, as ZK's disabled button. */
+.iButton:disabled {
+    background-color: var(--button-disabled-bg);
+    color: var(--button-disabled-text);
+    cursor: default;
+}
+
+.iButton.link {
+    min-height: 0;
+    padding: var(--button-link-padding);
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: none;
+    color: var(--button-link-text);
+    font-size: var(--button-link-font-size);
+}
+
+.iButton.link:hover {
+    background: var(--button-link-hover-bg);
+    color: var(--button-link-hover-text);
+}

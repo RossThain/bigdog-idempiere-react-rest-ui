@@ -1,0 +1,29 @@
+{
+  "name": "idempiere-rest-client",
+  "version": "1.0.1",
+  "private": true,
+  "description": "A small builder-style JavaScript client for the iDempiere REST API (/api/v1)",
+  "type": "module",
+  "main": "./src/idempiere.js",
+  "exports": {
+    ".": "./src/idempiere.js",
+    "./*": "./src/*"
+  },
+  "files": [
+    "src"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20.3"
+  },
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "keywords": [
+    "idempiere",
+    "rest",
+    "erp",
+    "client"
+  ],
+  "license": "MIT"
+}

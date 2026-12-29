@@ -1,0 +1,120 @@
+.appShell {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    /* The height a phone's browser leaves with its bars showing. */
+    height: 100dvh;
+}
+
+.appShell-body {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+}
+
+.appShell-side {
+    width: var(--side-panel-width);
+    height: 100%;
+    overflow: hidden;
+    background: var(--side-panel-bg);
+}
+
+.appShell-help {
+    box-sizing: border-box;
+    width: var(--help-panel-width);
+    height: 100%;
+    overflow: hidden;
+    background: var(--side-panel-bg);
+}
+
+/* On a narrow screen it lies over the tabs. */
+.appShell-help.over {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    max-width: 100%;
+    border-left: 1px solid var(--gadget-border);
+}
+
+.appShell-help.over > .appShell-tabTool {
+    align-self: flex-end;
+}
+
+.appShell-tabs {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--shell-content-bg);
+}
+
+.appShell-panes {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+}
+
+.appShell-panes[hidden] {
+    display: none;
+}
+
+.appShell-panes > .iTabPanel {
+    min-width: 0;
+}
+
+/* Side by side: the one worked in has a line along its top. */
+.appShell-panes > .beside {
+    border-top: 2px solid transparent;
+}
+
+.appShell-panes > .beside.selected {
+    border-top-color: var(--color-primary);
+}
+
+.appShell-panes > .beside:not([hidden]) ~ .beside:not([hidden]) {
+    border-left: 1px solid var(--color-border);
+}
+
+.appShell-tabTools {
+    /* Always in sight, over the tabs when there are more than fit. */
+    position: sticky;
+    right: 0;
+    z-index: 1;
+    background: var(--tab-list-bg);
+    display: flex;
+    align-self: center;
+    margin-left: auto;
+    padding-right: var(--spacing-xs);
+}
+
+.appShell-tabTool {
+    width: var(--small-button-width);
+    height: var(--small-button-height);
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--color-text);
+    cursor: pointer;
+}
+
+/* The tab shown stops short of the tools. */
+.appShell-tabs > .iTabList {
+    scroll-padding-right: calc(3 * var(--small-button-width) + var(--spacing-xs));
+}
+
+/* A phone has no room for a second way to the Home tab. */
+@media (max-width: 700px) {
+    .appShell-tabTool.home {
+        display: none;
+    }
+
+    .appShell-tabs > .iTabList {
+        scroll-padding-right: calc(2 * var(--small-button-width) + var(--spacing-xs));
+    }
+}

@@ -1,0 +1,97 @@
+.recordGrid {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    background: var(--record-grid-bg);
+}
+
+/* Each column holds the width it is given, as ZK's, its text cut short if longer. */
+.recordGrid > .iTable {
+    table-layout: fixed;
+    min-width: 0;
+}
+
+/* A narrowed column cuts its heading short, and its width counts its padding, so it can be dragged. */
+.recordGrid .iTableHeaderCell {
+    box-sizing: border-box;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ZK's selection and current row indicator columns: narrow, with no line between them. */
+.recordGrid .recordGrid-check,
+.recordGrid .recordGrid-indicator {
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.recordGrid .recordGrid-check {
+    width: var(--record-grid-check-width);
+    padding: var(--record-grid-check-padding);
+    border-right: 0;
+    box-shadow: none;
+}
+
+/* As ZK's grid check box: 14px. */
+.recordGrid .recordGrid-check .iCheckBox {
+    --checkbox-size: var(--record-grid-check-size);
+    display: block;
+}
+
+.recordGrid .recordGrid-indicator {
+    width: var(--record-grid-indicator-width);
+    padding: 0;
+}
+
+/* 16px square, its icon as large. */
+.recordGrid-edit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--record-grid-indicator-size);
+    height: var(--record-grid-indicator-size);
+    line-height: 1;
+    margin: 0 auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--record-grid-indicator-text);
+    --icon-size: var(--record-grid-indicator-size);
+    cursor: pointer;
+}
+
+.recordGrid.loading {
+    opacity: 0.6;
+}
+
+/* The frozen columns stay while the rest scroll under them, so each is as opaque as its row. */
+.recordGrid.freezes .recordGrid-check,
+.recordGrid.freezes .recordGrid-indicator,
+.recordGrid .recordGrid-frozen {
+    position: sticky;
+    z-index: 1;
+}
+
+.recordGrid.freezes .recordGrid-check {
+    left: 0;
+}
+
+.recordGrid.freezes .recordGrid-indicator {
+    left: var(--record-grid-check-width);
+}
+
+.recordGrid.freezes .iTableHeaderCell.recordGrid-check,
+.recordGrid.freezes .iTableHeaderCell.recordGrid-indicator,
+.recordGrid .iTableHeaderCell.recordGrid-frozen {
+    z-index: 2;
+}
+
+.recordGrid.freezes .iTableCell.recordGrid-check,
+.recordGrid.freezes .iTableCell.recordGrid-indicator,
+.recordGrid .iTableCell.recordGrid-frozen {
+    background-color: inherit;
+}
+
+:where(.recordGrid) .iTableRow {
+    background-color: var(--table-bg);
+}

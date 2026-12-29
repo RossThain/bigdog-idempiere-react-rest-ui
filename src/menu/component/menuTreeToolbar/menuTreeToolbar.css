@@ -1,0 +1,7 @@
+.menuTreeToolbar {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-xs) var(--spacing-lg);
+    border-top: 1px solid var(--color-border-light);
+}

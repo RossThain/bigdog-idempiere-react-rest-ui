@@ -1,0 +1,16 @@
+.processMessage {
+    display: flex;
+    flex-direction: column;
+    gap: var(--process-message-gap);
+    font-size: var(--font-size-sm);
+}
+
+.processMessage-description {
+    margin: 0;
+    font-weight: var(--font-weight-bold);
+}
+
+.processMessage-help {
+    margin: 0;
+    white-space: pre-line;
+}

@@ -1,0 +1,7 @@
+.windowStatusBar {
+    display: flex;
+    justify-content: flex-end;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-top: 1px solid var(--window-breadcrumb-border);
+    background: var(--window-status-bg);
+}

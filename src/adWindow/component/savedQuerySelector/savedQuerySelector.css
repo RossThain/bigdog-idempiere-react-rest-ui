@@ -1,0 +1,10 @@
+/* As ZK's toolbar-searchbox: set apart from the buttons either side. */
+.savedQuerySelector {
+    flex: none;
+    width: var(--window-toolbar-query-width);
+    margin: 0 var(--window-toolbar-query-margin);
+}
+
+.savedQuerySelector > .iSelector {
+    width: 100%;
+}

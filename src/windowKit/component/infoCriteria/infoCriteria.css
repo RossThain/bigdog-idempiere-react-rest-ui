@@ -1,0 +1,32 @@
+/* As ZK's InfoWindow parameter grid: label and editor pairs across the width, right-aligned labels
+   that wrap. How many pairs a row holds follows the browser's width, at ZK's breakpoints
+   (`InfoWindow.getNoOfParameterColumns`, `ClientInfo`). Each column is the whole percentage ZK
+   gives it, rounded down as its integer division does: a label 100 / (3 x pairs) %, an editor
+   200 / (3 x pairs) %, so a row may not fill the width. No gaps: each cell has its own padding. */
+.infoCriteria {
+    --info-criteria-pairs: 6;
+    --info-criteria-label: 5%;
+    --info-criteria-editor: 11%;
+    display: grid;
+    grid-template-columns: repeat(var(--info-criteria-pairs), var(--info-criteria-label) var(--info-criteria-editor));
+    align-items: center;
+    width: var(--info-criteria-width);
+    margin: 0 auto;
+}
+
+@media (max-width: 2559px) { .infoCriteria { --info-criteria-pairs: 5; --info-criteria-label: 6%; --info-criteria-editor: 13%; } }
+@media (max-width: 1919px) { .infoCriteria { --info-criteria-pairs: 4; --info-criteria-label: 8%; --info-criteria-editor: 16%; } }
+@media (max-width: 1365px) { .infoCriteria { --info-criteria-pairs: 3; --info-criteria-label: 11%; --info-criteria-editor: 22%; } }
+@media (max-width: 999px) { .infoCriteria { --info-criteria-pairs: 2; --info-criteria-label: 16%; --info-criteria-editor: 33%; } }
+@media (max-width: 699px) { .infoCriteria { --info-criteria-pairs: 1; --info-criteria-label: 33%; --info-criteria-editor: 66%; } }
+
+/* The label and editor are cells of the grid itself, each padded as ZK's grid cell. */
+.infoCriteria-item {
+    display: contents;
+}
+
+.infoCriteria-item > * {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: var(--info-criteria-cell-padding);
+}

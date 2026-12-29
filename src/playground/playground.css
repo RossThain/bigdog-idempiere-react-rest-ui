@@ -1,0 +1,36 @@
+.playground {
+    display: flex;
+    height: 100dvh;
+}
+
+.playground-list {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    gap: var(--spacing-xs);
+    box-sizing: border-box;
+    width: var(--side-panel-width);
+    padding: var(--spacing-md);
+    overflow: auto;
+    background: var(--side-panel-bg);
+}
+
+.playground-examples {
+    flex: 1;
+    min-width: 0;
+    padding: var(--spacing-md);
+    overflow: auto;
+    background: var(--color-surface);
+}
+
+.playground-example {
+    margin-bottom: var(--spacing-lg);
+}
+
+.playground-replaced {
+    display: contents;
+}
+
+.playground-replaced > * {
+    outline: 2px dashed var(--color-error);
+}

@@ -1,0 +1,10 @@
+.emailEditor {
+    display: flex;
+    gap: var(--spacing-xs);
+    align-items: center;
+}
+
+.emailEditor > .fieldEditor {
+    flex: 1;
+    min-width: 0;
+}

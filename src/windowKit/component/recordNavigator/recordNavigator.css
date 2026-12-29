@@ -1,0 +1,31 @@
+.recordNavigator {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--window-breadcrumb-nav-gap);
+}
+
+.recordNavigator-status,
+.iButton.link.recordNavigator-status {
+    padding: var(--window-breadcrumb-nav-padding);
+    color: inherit;
+    font-size: var(--font-size-sm);
+    white-space: nowrap;
+}
+
+.iToolbarButton.recordNavigator-nav {
+    width: auto;
+    height: auto;
+    padding: var(--window-breadcrumb-nav-padding);
+}
+
+.iToolbarButton.recordNavigator-nav > .iIcon {
+    font-size: var(--window-breadcrumb-nav-icon-size);
+}
+
+/* On a narrow window the path needs the room the first and last record buttons take. */
+@container window (max-width: 640px) {
+    .iToolbarButton.recordNavigator-end {
+        display: none;
+    }
+}

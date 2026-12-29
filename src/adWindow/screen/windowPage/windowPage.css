@@ -1,0 +1,126 @@
+.windowPage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    outline: none;
+    background: var(--window-bg);
+    /* So the detail pane's height can be a share of the window's (cqh). */
+    container-type: size;
+    /* What is in the window lays itself out by the window's own width. */
+    container-name: window;
+}
+
+/* The detail pane's resizable area, its starting height a share of the window's. */
+.windowPage-detail {
+    display: flex;
+    flex-direction: column;
+    height: var(--window-detail-pane-height);
+    min-height: 0;
+    box-sizing: border-box;
+    /* As ZK's: a slight gap around the pane. */
+    padding: var(--window-detail-pane-padding);
+    background: var(--window-detail-pane-bg);
+}
+
+.windowPage-detail > .detailPane {
+    flex: 1;
+}
+
+.windowPage-main {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* A button's process, over the whole window as ZK's process dialog is over its window. */
+.windowPage-process {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    background: var(--color-surface);
+}
+
+/* A window's errors (mandatory fields left empty, a tab that couldn't be read): on the left, in the
+   status line's red and size, lined up with it. */
+.windowPage > .iErrorMessage {
+    padding: var(--window-status-line-padding);
+    color: var(--window-status-line-error-text);
+    font-size: var(--font-size-sm);
+    text-align: left;
+}
+
+.windowPage-top {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.windowPage > .recordDetailSwitch {
+    display: none;
+}
+
+/* No room for the record and its detail tabs together: one shows at a time, the other a tap away. */
+@container window (max-width: 640px) or (max-height: 420px) {
+    .windowPage > .recordDetailSwitch {
+        display: flex;
+    }
+
+    .windowPage > .iResizableDiv.south {
+        display: none;
+    }
+
+    .windowPage.details > .windowPage-main {
+        display: none;
+    }
+
+    .windowPage.details > .iResizableDiv.south {
+        display: flex;
+        flex: 1;
+        min-height: 0;
+    }
+
+    /* Over a height it was dragged to, or its being collapsed, while there was room. */
+    .windowPage > .iResizableDiv.south > .windowPage-detail {
+        display: flex;
+        flex: 1;
+        height: auto !important;
+        padding: 0;
+    }
+
+    .windowPage > .iResizableDiv.south > :not(.windowPage-detail) {
+        display: none;
+    }
+}
+
+/* Short but wide, as a phone on its side: the toolbar and the breadcrumb share a line. */
+@container window (min-width: 641px) and (max-height: 420px) {
+    .windowPage-top {
+        flex-flow: row wrap;
+        background: var(--window-breadcrumb-bg);
+    }
+
+    .windowPage-top > .iToolbar {
+        flex: 0 1 auto;
+        min-width: 0;
+    }
+
+    .windowPage-top > .tabBreadcrumb {
+        flex: 1;
+        min-width: 0;
+        border-bottom: 0;
+    }
+
+    .windowPage-top > .windowStatusLine {
+        flex-basis: 100%;
+    }
+
+    /* The breadcrumb needs its room; Find has the saved queries too. */
+    .windowPage-top .savedQuerySelector {
+        display: none;
+    }
+}

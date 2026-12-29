@@ -1,0 +1,17 @@
+.choiceLists {
+    display: flex;
+    flex: 1;
+    gap: var(--spacing-sm);
+    min-height: 0;
+}
+
+/* On a phone the two lists are one over the other, each scrolling. */
+@media (max-width: 700px) {
+    .choiceLists {
+        flex-direction: column;
+    }
+
+    .choiceLists > .choiceList {
+        min-height: 0;
+    }
+}

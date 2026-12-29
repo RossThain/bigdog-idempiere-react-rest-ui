@@ -1,0 +1,109 @@
+.iToolbar {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: var(--toolbar-gap);
+    padding: var(--toolbar-padding);
+    background: var(--toolbar-bg);
+    /* More buttons than fit: they scroll. */
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.iToolbarButton {
+    margin: 0;
+    font: inherit;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: var(--toolbar-button-size);
+    height: var(--toolbar-button-size);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--toolbar-button-text);
+    cursor: pointer;
+}
+
+.iToolbarButton > .iIcon {
+    font-size: var(--toolbar-icon-size);
+}
+
+.iToolbarButton:hover:not(:disabled),
+.iToolbarButton.pressed {
+    background: var(--toolbar-button-active-bg);
+    color: var(--toolbar-button-active-text);
+}
+
+.iToolbarButton:focus-visible {
+    outline: none;
+    background: var(--toolbar-button-focus-bg);
+    color: var(--toolbar-button-focus-text);
+}
+
+.iToolbarButton:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.iToolbarMenu {
+    display: inline-flex;
+}
+
+/* Floats over the page under its button; as ZK's, it grows to show every item. */
+.iToolbarMenu-list {
+    position: fixed;
+    z-index: var(--selector-list-z-index);
+    margin: var(--selector-list-gap) 0 0;
+    padding: var(--toolbar-menu-padding);
+    list-style: none;
+    box-sizing: border-box;
+    width: max-content;
+    max-width: 100vw;
+    overflow: auto;
+    background: var(--selector-list-bg);
+    border: 1px solid var(--input-border);
+    border-radius: var(--input-radius);
+    box-shadow: var(--selector-list-shadow);
+}
+
+/* As ZK's popup rows: each holds a toolbar button, with a little room around it. */
+.iToolbarMenu-item {
+    display: flex;
+    height: var(--toolbar-menu-item-height);
+    padding: var(--toolbar-menu-item-padding);
+    box-sizing: border-box;
+}
+
+.iToolbarMenu-button {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: var(--toolbar-menu-icon-gap);
+    padding: 0 var(--toolbar-menu-icon-gap);
+    border-radius: var(--radius);
+    color: var(--toolbar-button-text);
+    font-size: var(--input-font-size);
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.iToolbarMenu-button > .iIcon {
+    width: var(--toolbar-icon-size);
+    font-size: var(--toolbar-icon-size);
+    text-align: center;
+}
+
+/* As ZK's, a disabled item shows the hover too. */
+.iToolbarMenu-item > .iToolbarMenu-button:hover {
+    background: var(--toolbar-button-active-bg);
+    color: var(--toolbar-button-active-text);
+}
+
+/* Disabled: faded, as a toolbar button is, with the plain cursor; it still shows the hover. */
+.iToolbarMenu-item.disabled > .iToolbarMenu-button {
+    opacity: 0.3;
+    cursor: default;
+}

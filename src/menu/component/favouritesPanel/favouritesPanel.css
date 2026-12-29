@@ -1,0 +1,19 @@
+.favouritesPanel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+}
+
+.favouritesPanel-entries {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+}
+
+.favouritesPanel-empty {
+    margin: 0;
+    padding: var(--spacing-sm);
+    color: var(--color-muted);
+    font-size: var(--font-size-sm);
+}

@@ -1,0 +1,33 @@
+.recordAccessDialog {
+    width: var(--record-access-dialog-width);
+    max-width: 100%;
+}
+
+.recordAccessDialog-content > .iDialogContent-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: var(--spacing-sm);
+    max-width: none;
+}
+
+.recordAccessDialog-row {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.recordAccessDialog-row > .iSelector {
+    flex: 1;
+}
+
+.recordAccessDialog-end {
+    margin-left: auto;
+}
+
+.recordAccessDialog-flag {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}

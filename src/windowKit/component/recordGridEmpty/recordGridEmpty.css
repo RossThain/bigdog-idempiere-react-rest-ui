@@ -1,0 +1,9 @@
+/* As ZK's empty grid body (.z-grid-emptybody): faint text on white, 9px above and below. */
+.recordGridEmpty {
+    margin: 0;
+    padding: var(--record-grid-empty-padding);
+    font-size: var(--record-grid-empty-font-size);
+    line-height: var(--record-grid-empty-line-height);
+    background: var(--record-grid-empty-bg);
+    color: var(--record-grid-empty-text);
+}

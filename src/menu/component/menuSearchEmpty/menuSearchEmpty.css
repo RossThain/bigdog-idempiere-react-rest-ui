@@ -1,0 +1,5 @@
+.menuSearchEmpty {
+    padding: var(--selector-list-padding);
+    color: var(--input-text);
+    font-size: var(--input-font-size);
+}

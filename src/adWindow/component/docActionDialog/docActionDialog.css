@@ -1,0 +1,27 @@
+/* As ZK's: 600px wide (popup-dialog's width wins over doc-action-dialog's 410px), no wider than the
+   screen. */
+.docActionDialog {
+    width: var(--doc-action-dialog-width);
+    max-width: 100%;
+}
+
+/* ZK's content: its rows set further in, and as tall with the description short or missing. */
+.docActionDialog-content {
+    box-sizing: border-box;
+    min-height: var(--doc-action-dialog-content-min-height);
+    padding: var(--doc-action-dialog-content-padding);
+}
+
+/* Each row of ZK's grid: a control's height with its cell padding. */
+.docActionDialog-line {
+    display: flex;
+    align-items: center;
+    gap: var(--doc-action-dialog-gap);
+    min-height: var(--control-height);
+    padding: var(--doc-action-dialog-line-padding);
+}
+
+/* ZK's list: 200px. */
+.docActionDialog-list {
+    width: var(--doc-action-dialog-list-width);
+}

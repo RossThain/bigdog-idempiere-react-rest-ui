@@ -1,0 +1,56 @@
+.iFormGrid {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    row-gap: var(--form-row-gap);
+    column-gap: var(--form-column-gap);
+}
+
+.iFormField {
+    display: contents;
+}
+
+.iFormField-label {
+    grid-column: 1;
+    align-self: center;
+    text-align: right;
+    color: var(--form-label-text);
+}
+
+.iFormField-control {
+    grid-column: 2;
+    display: flex;
+    align-items: center;
+    min-height: var(--control-height);
+}
+
+.iFormField-control > .iInput,
+.iFormField-control > .iSelector {
+    width: var(--form-field-width);
+    max-width: 100%;
+}
+
+.iFormValue {
+    font-weight: var(--font-weight-bold);
+}
+
+/* On a phone each label is over its field, which takes the width. */
+@media (max-width: 700px) {
+    .iFormGrid {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: var(--spacing-xs);
+    }
+
+    .iFormField-label {
+        margin-top: var(--spacing-sm);
+        text-align: left;
+    }
+
+    .iFormField-control {
+        grid-column: 1;
+    }
+
+    .iFormField-control > .iInput,
+    .iFormField-control > .iSelector {
+        width: 100%;
+    }
+}

@@ -1,0 +1,17 @@
+/* As ZK's: the button sits inside the box's right end, as a search field's. */
+.lookupBox {
+    position: relative;
+    width: 100%;
+}
+
+.lookupBox > .fieldEditor {
+    width: 100%;
+    padding-right: var(--lookup-button-width);
+}
+
+.lookupBox > .lookupSearchButton {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+}

@@ -1,0 +1,23 @@
+.menuTreeTool {
+    display: inline-flex;
+    align-items: center;
+    height: var(--control-height);
+    padding: var(--button-link-padding);
+    border: 0;
+    border-radius: var(--radius);
+    background: none;
+    color: var(--color-text);
+    font-family: var(--font-family);
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+    --icon-size: var(--font-size-sm);
+}
+
+.menuTreeTool:hover {
+    background: var(--tree-item-hover-bg);
+}
+
+.menuTreeTool.pressed {
+    background: var(--button-bg);
+    color: var(--button-text);
+}

@@ -1,0 +1,4 @@
+.confirmDialog-question {
+    --icon-size: var(--dialog-question-icon-size);
+    color: var(--dialog-question-icon-color);
+}

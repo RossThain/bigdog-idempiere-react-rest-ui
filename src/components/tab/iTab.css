@@ -1,0 +1,117 @@
+.iTabList {
+    display: flex;
+    flex-shrink: 0;
+    align-items: flex-end;
+    gap: var(--tab-gap);
+    padding: var(--tab-list-padding);
+    background: var(--tab-list-bg);
+    overflow-x: auto;
+}
+
+/* As ZK's tabs: flat, the selected one underlined. */
+.iTab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    border-bottom: 2px solid transparent;
+    background: var(--tab-bg);
+    color: var(--tab-text);
+    line-height: var(--tab-line-height);
+}
+
+/* As ZK's: a tab not selected is lighter, darker on hover. */
+.iTab:not(.selected):hover {
+    color: var(--tab-hover-text);
+}
+
+.iTab.selected {
+    border-bottom-color: var(--tab-selected-border);
+    background: var(--tab-selected-bg);
+    color: var(--tab-selected-text);
+}
+
+.iTab-icon {
+    margin-right: var(--tab-icon-gap);
+}
+
+.iTab-label,
+.iTab-close {
+    font: inherit;
+    margin: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    font-family: var(--font-family);
+    font-size: var(--font-size-sm);
+}
+
+.iTab-label {
+    padding: var(--tab-padding-y) var(--tab-padding-x);
+    white-space: nowrap;
+}
+
+/* As ZK's: the close icon in a button at the tab's right edge, the label kept clear of it. */
+.iTab.closable .iTab-label {
+    padding-right: calc(var(--tab-padding-x) + var(--tab-close-gap));
+}
+
+.iTab-close {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: var(--tab-close-width);
+    height: 100%;
+    padding: 0;
+    color: var(--tab-close-text);
+}
+
+.iTab-close > .iIcon {
+    font-size: var(--tab-close-size);
+}
+
+.iTab-close:hover {
+    color: var(--tab-close-hover-text);
+}
+
+.iTab.selected .iTab-close {
+    color: var(--tab-selected-text);
+}
+
+.iTabPanel {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+}
+
+.iTabPanel[hidden] {
+    display: none;
+}
+
+/* As ZK's z-tabbox: outlined, a line under the tabs, the content set in a little. */
+.iTabBox {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    border: 1px solid var(--tab-box-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.iTabBox > .iTabPanel:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    padding: var(--tab-box-padding);
+    border-top: 1px solid var(--tab-box-border);
+}
+
+/* On a phone a long title is cut short, so its close button is on the screen with it. */
+@media (max-width: 700px) {
+    .iTab-label {
+        max-width: 65vw;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}

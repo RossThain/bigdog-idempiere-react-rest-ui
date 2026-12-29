@@ -1,0 +1,83 @@
+
+.iResizableDivButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background-color: var(--resize-handle-bg);
+    /* A finger drags it, rather than scrolling. */
+    touch-action: none;
+}
+
+.iResizableDivButton:hover {
+    background-color: var(--resize-handle-bg-hover);
+}
+
+.north .iResizableDivButton {
+    width: 100%;
+    height: var(--resize-handle-size);
+    cursor: ns-resize;
+}
+
+.east .iResizableDivButton {
+    height: 100%;
+    width: var(--resize-handle-size);
+    cursor: ew-resize;
+}
+
+.south .iResizableDivButton {
+    width: 100%;
+    height: var(--resize-handle-size);
+    cursor: ns-resize;
+}
+
+.west .iResizableDivButton {
+    height: 100%;
+    width: var(--resize-handle-size);
+    cursor: ew-resize;
+}
+
+/* ZK's splitter button: dots either side of a caret that collapses the panel. */
+.iResizableDivButton-grip {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--resize-grip-color);
+}
+
+.east .iResizableDivButton-grip,
+.west .iResizableDivButton-grip {
+    flex-direction: column;
+}
+
+.iResizableDivButton-grip .iIcon {
+    font-size: 10px;
+    line-height: 12px;
+}
+
+.iResizableDivButton-collapse {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.iResizableDivButton-collapse:hover {
+    filter: brightness(50%);
+}
+
+.east .iResizableDivButton-collapse,
+.west .iResizableDivButton-collapse {
+    width: var(--resize-handle-size);
+    height: var(--resize-grip-length);
+}
+
+.north .iResizableDivButton-collapse,
+.south .iResizableDivButton-collapse {
+    width: var(--resize-grip-length);
+    height: var(--resize-handle-size);
+}

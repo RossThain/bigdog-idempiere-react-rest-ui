@@ -1,0 +1,53 @@
+.menuSearchResult {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: var(--spacing-xs);
+    --icon-size: var(--font-size-sm);
+    min-width: 0;
+}
+
+.menuSearchResult-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.menuSearchResult-tools {
+    display: flex;
+    align-self: stretch;
+    align-items: center;
+    margin-left: auto;
+}
+
+.menuSearchResult-new {
+    display: flex;
+    align-self: stretch;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: var(--menu-search-tool-width);
+    border-left: 1px solid var(--menu-search-new-border);
+    border-right: 1px solid var(--menu-search-new-border);
+}
+
+.menuSearchResult-match {
+    background: var(--menu-search-highlight-bg);
+    color: inherit;
+}
+
+/* The "+" and star in the text colour, darker than the menu's muted grey; a favourite's star is
+   filled in that colour too. */
+.menuSearchResult-tools .newRecordButton,
+.menuSearchResult-tools .favouriteStar,
+.menuSearchResult-tools .favouriteStar.on {
+    color: var(--color-text);
+}
+
+.menuSearchResult-tools .favouriteStar {
+    width: var(--menu-search-tool-width);
+    padding: 0;
+}
+
+.menuSearchResult-tools .newRecordButton:hover {
+    color: var(--color-primary);
+}

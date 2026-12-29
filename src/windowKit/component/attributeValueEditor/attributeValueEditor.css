@@ -1,0 +1,11 @@
+.attributeValueEditor-choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+.attributeValueEditor-choice {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}

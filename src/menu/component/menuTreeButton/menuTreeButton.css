@@ -1,0 +1,21 @@
+/* ZK's small header button: a blue square with the sitemap icon. */
+.menuTreeButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    height: var(--control-height);
+    padding: var(--menu-button-padding);
+    border: 2px solid transparent;
+    border-radius: var(--button-radius);
+    background: var(--button-bg);
+    color: var(--button-text);
+    cursor: pointer;
+    --icon-size: var(--font-size-sm);
+}
+
+.menuTreeButton.open,
+.menuTreeButton:focus-visible {
+    border-color: var(--color-border-strong);
+    outline: none;
+}

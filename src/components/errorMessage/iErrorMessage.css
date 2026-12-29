@@ -1,0 +1,6 @@
+.iErrorMessage {
+    min-height: 1.4em;
+    margin: 0;
+    color: var(--color-error);
+    text-align: center;
+}

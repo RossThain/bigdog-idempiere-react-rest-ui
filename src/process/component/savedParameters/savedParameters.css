@@ -1,0 +1,30 @@
+.savedParameters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-xs);
+    font-size: var(--font-size-sm);
+}
+
+.savedParameters-name {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.savedParameters-list {
+    width: var(--process-options-list-width);
+}
+
+@media (max-width: 700px) {
+    .savedParameters,
+    .savedParameters-name {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .savedParameters-list {
+        flex: 1;
+        min-width: 0;
+    }
+}

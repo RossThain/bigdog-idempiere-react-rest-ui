@@ -1,0 +1,25 @@
+.findToolbar {
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    border-bottom: 1px solid var(--window-find-border);
+}
+
+.findToolbar > label {
+    color: var(--form-label-text);
+}
+
+/* History sits further apart from the saved query, as ZK's. */
+.findToolbar-historyLabel {
+    margin-left: var(--spacing-sm);
+}
+
+/* On a narrow window each query list takes what its line has left. */
+@container window (max-width: 640px) {
+    .findToolbar > .iSelector {
+        flex: 1 1 var(--window-toolbar-query-width);
+    }
+
+    .findToolbar-historyLabel {
+        margin-left: 0;
+    }
+}

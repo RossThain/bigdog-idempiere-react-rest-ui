@@ -1,0 +1,22 @@
+.menuSearchTabs {
+    display: flex;
+    border: 1px solid var(--menu-search-tabbox-border);
+    border-bottom-color: var(--menu-search-tabbox-border);
+    border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.menuSearchTabs-tab {
+    margin: 0;
+    padding: var(--menu-search-tab-padding);
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: none;
+    color: inherit;
+    font: inherit;
+    line-height: var(--tree-item-line-height);
+    cursor: pointer;
+}
+
+.menuSearchTabs-tab.selected {
+    border-bottom-color: var(--color-primary);
+}

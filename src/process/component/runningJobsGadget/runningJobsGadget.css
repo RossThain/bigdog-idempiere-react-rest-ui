@@ -1,0 +1,20 @@
+.runningJobsGadget {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.runningJobsGadget-job,
+.runningJobsGadget-refresh {
+    padding: var(--gadget-link-padding);
+    border: none;
+    background: none;
+    color: var(--gadget-link-text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.runningJobsGadget-job:hover {
+    text-decoration: underline;
+}

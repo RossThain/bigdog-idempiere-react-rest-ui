@@ -1,0 +1,16 @@
+/* As ZK's: the calculator's button sits inside the box's right end, as a search field's. */
+.numberEditor-box {
+    position: relative;
+    width: 100%;
+}
+
+.numberEditor-box > .fieldEditor {
+    padding-right: var(--lookup-button-width);
+}
+
+.numberEditor-box > .lookupSearchButton {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+}

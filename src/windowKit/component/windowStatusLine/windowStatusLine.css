@@ -1,0 +1,20 @@
+.windowStatusLine {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    min-height: var(--window-status-line-height);
+    padding: var(--window-status-line-padding);
+    color: var(--window-status-line-text);
+    font-size: var(--font-size-sm);
+    background: var(--window-status-bg);
+}
+
+/* Floating just above the line's message, over what is there: out of the line's flow, whatever order
+   the notification's own styles load in. */
+.windowStatusLine > .iNotification.windowStatusLine-notification {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    z-index: var(--window-status-popup-z-index);
+}

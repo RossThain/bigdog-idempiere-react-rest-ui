@@ -1,0 +1,60 @@
+/* As ZK's notification: white, rounded and shadowed, a bar of its colour down the left, the icon,
+   then the text, a close button at the top right. */
+.iNotification {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--notification-gap);
+    box-sizing: border-box;
+    width: var(--notification-width);
+    max-width: 90vw;
+    padding: var(--notification-padding);
+    border-left: var(--notification-bar-width) solid var(--notification-color);
+    border-radius: var(--radius);
+    background: var(--notification-bg);
+    box-shadow: var(--dialog-shadow);
+    color: var(--notification-text);
+    font-family: var(--font-family);
+    font-size: var(--font-size-sm);
+}
+
+.iNotification.error {
+    --notification-color: var(--notification-error);
+}
+
+.iNotification.info {
+    --notification-color: var(--notification-info);
+}
+
+.iNotification-icon {
+    --icon-size: var(--notification-icon-size);
+    color: var(--notification-color);
+}
+
+/* Fading out, as it goes once its time is up. */
+.iNotification.fading {
+    animation: iNotification-fade var(--notification-fade-duration) ease-in forwards;
+}
+
+@keyframes iNotification-fade {
+    to {
+        opacity: 0;
+    }
+}
+
+.iNotification-text {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.iNotification-close {
+    position: absolute;
+    top: var(--notification-close-inset);
+    right: var(--notification-close-inset);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--notification-text);
+    cursor: pointer;
+}

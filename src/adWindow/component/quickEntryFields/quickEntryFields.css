@@ -1,0 +1,10 @@
+.quickEntryFields-tab {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.quickEntryFields-heading {
+    padding-bottom: var(--spacing-xs);
+    border-bottom: 1px solid var(--tab-box-border);
+}

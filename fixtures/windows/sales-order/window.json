@@ -1,0 +1,191 @@
+{
+  "windows": [
+    {
+      "id": 143,
+      "uid": "05af08b6-ca81-4f0b-b0f0-3e1e3d9a3a2e",
+      "Name": "Sales Order ",
+      "Description": "Enter and change sales orders",
+      "Help": "The Order Window allows you to enter and modify Sales Orders.  ",
+      "WindowType": {
+        "propertyLabel": "WindowType",
+        "id": "T",
+        "identifier": "Transaction",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_window",
+      "slug": "sales-order",
+      "tabs": [
+        {
+          "id": 186,
+          "uid": "17975188-da39-4d15-aa68-190c99e971c3",
+          "Name": "Order",
+          "Description": "Order Header",
+          "Help": "The Order Header Tab defines the parameters of an Order. Changing the Organization, Business Partner, Warehouse, Date Promised, etc. changes these values on all the lines.",
+          "SeqNo": 10,
+          "IsSingleRow": true,
+          "AD_Table_ID": {
+            "propertyLabel": "Table",
+            "id": 259,
+            "identifier": "C_Order_Order",
+            "model-name": "ad_table"
+          },
+          "IsInfoTab": false,
+          "IsTranslationTab": false,
+          "IsReadOnly": false,
+          "WhereClause": "issotrx = 'Y'",
+          "OrderByClause": "dateordered DESC",
+          "TabLevel": 0,
+          "IsSortTab": false,
+          "EntityType": {
+            "propertyLabel": "Entity Type",
+            "id": "D",
+            "identifier": "Dictionary",
+            "model-name": "ad_entitytype"
+          },
+          "IsInsertRecord": true,
+          "IsAdvancedTab": false,
+          "model-name": "ad_tab",
+          "slug": "order"
+        },
+        {
+          "id": 187,
+          "uid": "19ad3d0e-3cd1-445e-8128-9870ee6f0980",
+          "Name": "Order Line",
+          "Description": "Order Line",
+          "Help": "The Order Line Tab defines the individual line items that comprise an Order.",
+          "SeqNo": 20,
+          "IsSingleRow": false,
+          "AD_Table_ID": {
+            "propertyLabel": "Table",
+            "id": 260,
+            "identifier": "C_OrderLine_Sales Order Line",
+            "model-name": "ad_table"
+          },
+          "IsInfoTab": false,
+          "IsTranslationTab": false,
+          "IsReadOnly": false,
+          "TabLevel": 1,
+          "IsSortTab": false,
+          "EntityType": {
+            "propertyLabel": "Entity Type",
+            "id": "D",
+            "identifier": "Dictionary",
+            "model-name": "ad_entitytype"
+          },
+          "ReadOnlyLogic": "@Processed@=Y",
+          "IsInsertRecord": true,
+          "IsAdvancedTab": false,
+          "model-name": "ad_tab",
+          "slug": "order-line"
+        },
+        {
+          "id": 236,
+          "uid": "c4bc9129-7148-4df8-a3b3-1df95810c808",
+          "Name": "Order Tax",
+          "Description": "Order Tax",
+          "Help": "The Order Tax Tab displays the tax amount for an Order based on the lines entered.",
+          "SeqNo": 30,
+          "IsSingleRow": true,
+          "AD_Table_ID": {
+            "propertyLabel": "Table",
+            "id": 314,
+            "identifier": "C_OrderTax_Order Tax",
+            "model-name": "ad_table"
+          },
+          "IsInfoTab": false,
+          "IsTranslationTab": false,
+          "IsReadOnly": true,
+          "AD_Column_ID": {
+            "propertyLabel": "Column",
+            "id": 3355,
+            "identifier": "C_Order_ID_Order",
+            "model-name": "ad_column"
+          },
+          "TabLevel": 1,
+          "IsSortTab": false,
+          "EntityType": {
+            "propertyLabel": "Entity Type",
+            "id": "D",
+            "identifier": "Dictionary",
+            "model-name": "ad_entitytype"
+          },
+          "IsInsertRecord": false,
+          "IsAdvancedTab": false,
+          "model-name": "ad_tab",
+          "slug": "order-tax"
+        },
+        {
+          "id": 53374,
+          "uid": "4f92f8a7-1695-4d82-9130-5d62c0e0a372",
+          "Name": "Payment Schedule",
+          "Description": "Order Payment Schedule",
+          "SeqNo": 40,
+          "IsSingleRow": true,
+          "AD_Table_ID": {
+            "propertyLabel": "Table",
+            "id": 53296,
+            "identifier": "C_OrderPaySchedule_Order Payment Schedule",
+            "model-name": "ad_table"
+          },
+          "IsInfoTab": false,
+          "IsTranslationTab": false,
+          "IsReadOnly": false,
+          "AD_Column_ID": {
+            "propertyLabel": "Column",
+            "id": 60137,
+            "identifier": "C_Order_ID_Order",
+            "model-name": "ad_column"
+          },
+          "TabLevel": 1,
+          "IsSortTab": false,
+          "EntityType": {
+            "propertyLabel": "Entity Type",
+            "id": "D",
+            "identifier": "Dictionary",
+            "model-name": "ad_entitytype"
+          },
+          "IsInsertRecord": true,
+          "IsAdvancedTab": false,
+          "model-name": "ad_tab",
+          "slug": "payment-schedule"
+        },
+        {
+          "id": 200016,
+          "uid": "b29acba2-af8e-4c28-a889-2a7131c5848c",
+          "Name": "POS Payment",
+          "SeqNo": 50,
+          "IsSingleRow": true,
+          "AD_Table_ID": {
+            "propertyLabel": "Table",
+            "id": 200016,
+            "identifier": "C_POSPayment_POS Payment",
+            "model-name": "ad_table"
+          },
+          "IsInfoTab": false,
+          "IsTranslationTab": false,
+          "IsReadOnly": false,
+          "AD_Column_ID": {
+            "propertyLabel": "Column",
+            "id": 200442,
+            "identifier": "C_Order_ID_Order",
+            "model-name": "ad_column"
+          },
+          "TabLevel": 1,
+          "IsSortTab": false,
+          "EntityType": {
+            "propertyLabel": "Entity Type",
+            "id": "D",
+            "identifier": "Dictionary",
+            "model-name": "ad_entitytype"
+          },
+          "ReadOnlyLogic": "@Processed@=Y",
+          "DisplayLogic": "@PaymentRule@=M",
+          "IsInsertRecord": true,
+          "IsAdvancedTab": false,
+          "model-name": "ad_tab",
+          "slug": "pos-payment"
+        }
+      ]
+    }
+  ]
+}

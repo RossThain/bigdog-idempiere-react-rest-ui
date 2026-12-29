@@ -1,0 +1,13 @@
+.favouriteStar {
+    flex: none;
+    padding: 0 var(--spacing-xs);
+    border: none;
+    background: none;
+    color: var(--color-muted);
+    cursor: pointer;
+    --icon-size: var(--font-size-sm);
+}
+
+.favouriteStar.on {
+    color: var(--color-primary);
+}

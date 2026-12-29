@@ -1,0 +1,16 @@
+.lookupSearchButton {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--lookup-button-width);
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    border: none;
+    background: transparent;
+    color: var(--selector-arrow);
+    font: inherit;
+    cursor: pointer;
+    --icon-size: var(--lookup-button-icon-size);
+}

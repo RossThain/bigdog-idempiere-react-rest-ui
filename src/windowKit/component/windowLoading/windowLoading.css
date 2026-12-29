@@ -1,0 +1,5 @@
+.windowLoading {
+    margin: 0;
+    padding: var(--spacing-md);
+    font-size: var(--font-size-sm);
+}

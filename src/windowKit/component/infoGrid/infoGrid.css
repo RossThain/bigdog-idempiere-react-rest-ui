@@ -1,0 +1,33 @@
+.infoGrid {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    border: 1px solid var(--info-grid-border);
+    /* The table's look, as ZK's info window listbox. */
+    --table-row-height: var(--info-grid-row-height);
+    --table-cell-border: var(--info-grid-row-border);
+    --table-header-font-weight: var(--info-grid-header-font-weight);
+    --table-header-line-height: var(--info-grid-header-line-height);
+    --table-column-border: var(--info-grid-column-border);
+    --table-row-selected-bg: var(--info-grid-row-selected-bg);
+}
+
+/* Loading the next page or a sort: the rows fade; the headings stay as they are. */
+.infoGrid.loading tbody {
+    opacity: 0.6;
+}
+
+/* The check box or radio button column, as narrow as ZK's. */
+.infoGrid .infoGrid-check {
+    width: var(--info-grid-check-width);
+    min-width: var(--info-grid-check-width);
+    box-sizing: border-box;
+    text-align: center;
+}
+
+/* The box centred in its cell, not sitting on the text baseline. */
+.infoGrid .infoGrid-check .iCheckBox,
+.infoGrid .infoGrid-check .iRadio {
+    display: block;
+    margin: 0 auto;
+}

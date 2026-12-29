@@ -1,0 +1,120 @@
+/* Drawn like ZK's combobox: a text box (an IInput) with an arrow button over its right end, and the
+   list in a popup just under it. */
+.iSelector {
+    position: relative;
+    display: inline-block;
+    box-sizing: border-box;
+    height: var(--control-height);
+}
+
+.iSelector .iSelector-input {
+    width: 100%;
+    height: 100%;
+    padding-right: calc(var(--selector-button-width) + var(--input-padding-x));
+}
+
+.iSelector-button {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--selector-button-width);
+    box-sizing: border-box;
+    border: 1px solid var(--input-border);
+    border-radius: 0 var(--input-radius) var(--input-radius) 0;
+    background: var(--selector-button-bg);
+    color: var(--selector-arrow);
+    cursor: pointer;
+}
+
+/* The text box runs under the button, so its focus border is hidden there: the button's left edge
+   carries it, outlining just the box. */
+.iSelector-input:focus + .iSelector-button {
+    border-left-color: var(--input-border-focus);
+}
+
+/* Open from the arrow or by typing: the box and the button are outlined together. */
+.iSelector.open .iSelector-button {
+    border-color: var(--input-border-focus);
+}
+
+/* A solid down triangle, like ZK's caret icon. */
+.iSelector-arrow {
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid currentColor;
+}
+
+.iSelector.disabled .iSelector-input {
+    background: var(--input-bg-disabled);
+    color: var(--input-text-disabled);
+}
+
+.iSelector.disabled .iSelector-button {
+    background: var(--input-bg-disabled);
+    color: var(--selector-arrow-disabled);
+    cursor: default;
+}
+
+.iSelectorList {
+    position: absolute;
+    top: calc(100% + var(--selector-list-gap));
+    left: 0;
+    right: 0;
+    z-index: 10;
+    box-sizing: border-box;
+    max-height: var(--selector-list-max-height);
+    overflow-y: auto;
+    margin: 0;
+    padding: var(--selector-list-padding);
+    list-style: none;
+    background: var(--selector-list-bg);
+    border: 1px solid var(--input-border-focus);
+    border-radius: var(--input-radius);
+    box-shadow: var(--selector-list-shadow);
+}
+
+/* An ISelector's own list floats over the page, placed by the selector, so a scrolling container
+   can't cut it off. As ZK's popup: as wide as its longest option, never narrower than the box (the
+   selector sets that), and never wider than the window less 20px. */
+.iSelectorList.floating {
+    position: fixed;
+    top: auto;
+    right: auto;
+    width: max-content;
+    min-width: var(--popup-box-width);
+    max-width: calc(100vw - 20px);
+    margin-top: var(--selector-list-gap);
+    z-index: var(--selector-list-z-index);
+}
+
+.iSelectorList.floating.above {
+    margin-top: 0;
+    margin-bottom: var(--selector-list-gap);
+}
+
+.iSelectorOption {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: var(--control-height);
+    padding: var(--selector-list-padding);
+    border-radius: var(--input-radius);
+    color: var(--input-text);
+    font-size: var(--input-font-size);
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.iSelectorOption.active {
+    background: var(--selector-option-active-bg);
+}
+
+.iSelectorOption.selected {
+    color: var(--selector-option-selected-text);
+}

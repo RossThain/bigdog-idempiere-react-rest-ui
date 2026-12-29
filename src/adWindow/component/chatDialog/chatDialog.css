@@ -1,0 +1,53 @@
+/* As ZK's chat dialog: 500px wide, most of the screen's height. */
+.chatDialog {
+    display: flex;
+    flex-direction: column;
+    width: var(--chat-dialog-width);
+    max-width: 100%;
+    height: var(--chat-dialog-height);
+}
+
+.chatDialog-content {
+    flex: 1;
+    min-height: 0;
+}
+
+.chatDialog-content > .iDialogContent-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    height: 100%;
+    max-width: none;
+    max-height: none;
+}
+
+.chatDialog-entries {
+    flex: 1;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: auto;
+    list-style: none;
+}
+
+.chatDialog-entry {
+    padding: var(--spacing-xs) 0;
+}
+
+.chatDialog-user {
+    font-weight: var(--font-weight-bold);
+}
+
+.chatDialog-text {
+    white-space: pre-line;
+}
+
+.chatDialog-time {
+    margin-left: var(--spacing-sm);
+    font-size: var(--font-size-sm);
+}
+
+.chatDialog-new {
+    box-sizing: border-box;
+    width: 100%;
+}

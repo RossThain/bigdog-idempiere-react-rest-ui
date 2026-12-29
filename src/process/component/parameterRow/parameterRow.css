@@ -1,0 +1,46 @@
+.parameterRow {
+    display: grid;
+    grid-template-columns: var(--window-find-label-width) minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--window-form-column-gap);
+    padding: calc(var(--window-form-row-gap) / 2) 0;
+}
+
+.parameterRow.range {
+    grid-template-columns: var(--window-find-label-width) minmax(0, 1fr) auto minmax(0, 1fr);
+}
+
+.parameterRow-to {
+    font-size: var(--font-size-sm);
+    color: var(--form-label-text);
+}
+
+/* What its menu's Value Preference did, under the editor. */
+.parameterRow-message {
+    grid-column: 2 / -1;
+}
+
+/* On a phone the label is over its field, and a range's two fields share the line under it. */
+@media (max-width: 700px) {
+    .parameterRow {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: var(--window-form-row-gap);
+    }
+
+    .parameterRow.range {
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    }
+
+    .parameterRow > span:empty {
+        display: none;
+    }
+
+    .parameterRow > .formLabel {
+        grid-column: 1 / -1;
+        text-align: left;
+    }
+
+    .parameterRow-message {
+        grid-column: 1 / -1;
+    }
+}

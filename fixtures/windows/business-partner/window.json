@@ -1,0 +1,556 @@
+{
+  "windows": [
+    {
+      "id": 123,
+      "uid": "8cd5c0e7-77b5-48a4-a994-35403831e37f",
+      "Name": "Business Partner",
+      "Description": "Maintain Business Partners",
+      "Help": "The Business Partner window allows you do define any party with whom you transact.  This includes customers, vendors and employees.  Prior to entering or importing products, you must define your vendors.  Prior to generating Orders you must define your customers.  This window holds all information about your business partner and the values entered will be used to generate all document transactions",
+      "WindowType": {
+        "propertyLabel": "WindowType",
+        "id": "M",
+        "identifier": "Maintain",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_window",
+      "slug": "business-partner",
+      "tabs": [
+        {
+          "id": 220,
+          "uid": "19844f09-cdd5-44bf-b004-e998ca578420",
+          "Name": "Business Partner",
+          "Description": "Business Partner",
+          "Help": "The Business Partner Tab defines any Entity with whom an organization transacts.",
+          "SeqNo": 10,
+          "IsSingleRow": true,
+          "AD_Table_ID": {
+            "propertyLabel": "Table",
+            "id": 291,
+            "identifier": "C_BPartner_Business Partner",
+            "model-name": "ad_table"
+          },
+          "IsInfoTab": false,
+          "IsTranslationTab": false,
+          "IsReadOnly": false,
+          "TabLevel": 0,
+          "IsSortTab": false,
+          "EntityType": {
+            "propertyLabel": "Entity Type",
+            "id": "D",
+            "identifier": "Dictionary",
+            "model-name": "ad_entitytype"
+          },
+          "IsInsertRecord": true,
+          "IsAdvancedTab": false,
+          "model-name": "ad_tab",
+          "slug": "business-partner"
+        },
+        {
+          "id": 496,
+          "uid": "e205a167-b658-4efb-9df7-8488816d56fb",
+          "Name": "Contact (User)",
+          "Description": "Maintain User within the system - Internal or Business Partner Contact",
+          "Help": "The User identifies a unique user in the system. This could be an internal user or a business partner contact",
+          "SeqNo": 20,
+          "IsSingleRow": true,
+          "AD_Table_ID": {
+            "propertyLabel": "Table",
+            "id": 114,
+            "identifier": "AD_User_User/Contact",
+            "model-name": "ad_table"
+          },
+          "IsInfoTab": false,
+          "IsTranslationTab": false,
+          "IsReadOnly": false,
+          "AD_Column_ID": {
+            "propertyLabel": "Column",
+            "id": 5844,
+            "identifier": "C_BPartner_ID_Business Partner",
+            "model-name": "ad_column"
+          },
+          "TabLevel": 1,
+          "IsSortTab": false,
+          "EntityType": {
+            "propertyLabel": "Entity Type",
+            "id": "D",
+            "identifier": "Dictionary",
+            "model-name": "ad_entitytype"
+          },
+          "IsInsertRecord": true,
+          "IsAdvancedTab": false,
+          "model-name": "ad_tab",
+          "slug": "contact-user"
+        },
+        {
+          "id": 439,
+          "uid": "a34259ad-913b-4ca8-8c65-30a35d6accd2",
+          "Name": "Interest Area",
+          "Description": "Business Partner Contact Interest Area",
+          "Help": "Interest Area can be used for Marketing Campaigns",
+          "SeqNo": 30,
+          "IsSingleRow": true,
+          "AD_Table_ID": {
+            "propertyLabel": "Table",
+            "id": 528,
+            "identifier": "R_ContactInterest_R_ContactInterest",
+            "model-name": "ad_table"
+          },
+          "IsInfoTab": false,
+          "IsTranslationTab": false,
+          "IsReadOnly": false,
+          "AD_Column_ID": {
+            "propertyLabel": "Column",
+            "id": 7761,
+            "identifier": "AD_User_ID_User/Contact",
+            "model-name": "ad_column"
+          },
+          "TabLevel": 2,
+          "IsSortTab": false,
+          "EntityType": {
+            "propertyLabel": "Entity Type",
+            "id": "D",
+            "identifier": "Dictionary",
+            "model-name": "ad_entitytype"
+          },
+          "IsInsertRecord": true,
+          "IsAdvancedTab": false,
+          "model-name": "ad_tab",
+          "slug": "interest-area"
+        },
+        {
+          "id": 756,
+          "uid": "3bb0e374-52ff-4bcd-b5e6-a878f5dbd91d",
+          "Name": "BP Access",
+          "Description": "Access of the User/Contact to Business Partner information and resources",
+          "Help": "If on User level, \"Full BP Access\" is NOT selected, you need to give access explicitly here. ",
+          "SeqNo": 40,
+          "IsSingleRow": true,
+          "AD_Table_ID": {
+            "propertyLabel": "Table",
+            "id": 813,
+            "identifier": "AD_UserBPAccess_User BP Access",
+            "model-name": "ad_table"
+          },
+          "IsInfoTab": false,
+          "IsTranslationTab": false,
+          "IsReadOnly": false,
+          "TabLevel": 2,
+          "IsSortTab": false,
+          "EntityType": {
+            "propertyLabel": "Entity Type",
+            "id": "D",
+            "identifier": "Dictionary",
+            "model-name": "ad_entitytype"
+          },
+          "ReadOnlyLogic": "@IsFullBPAccess@!Y",
+          "IsInsertRecord": true,
+          "IsAdvancedTab": false,
+          "model-name": "ad_tab",
+          "slug": "bp-access"
+        },
+        {
+          "id": 222,
+          "uid": "c32df14a-8c72-4769-b91c-b42536ae1130",
+          "Name": "Location",
+          "Description": "Define Location",
+          "Help": "The Location Tab defines the physical location of a business partner.  A business partner may have multiple location records.",
+          "SeqNo": 50,
+          "IsSingleRow": true,
+          "AD_Table_ID": {
+            "propertyLabel": "Table",
+            "id": 293,
+            "identifier": "C_BPartner_Location_Partner Location",
+            "model-name": "ad_table"
+          },
+          "IsInfoTab": false,
+          "IsTranslationTab": false,
+          "IsReadOnly": false,
+          "TabLevel": 1,
+          "IsSortTab": false,
+          "EntityType": {
+            "propertyLabel": "Entity Type",
+            "id": "D",
+            "identifier": "Dictionary",
+            "model-name": "ad_entitytype"
+          },
+          "IsInsertRecord": true,
+          "IsAdvancedTab": false,
+          "model-name": "ad_tab",
+          "slug": "location"
+        },
+        {
+          "id": 226,
+          "uid": "60780abe-8a6e-4d64-96d5-41ef8e4ad46f",
+          "Name": "Bank Account",
+          "Description": "Define Bank Account",
+          "Help": "The Define Bank Account Tab defines the banking information for this business partner.  This data is used for processing payments and remittances.",
+          "SeqNo": 60,
+          "IsSingleRow": true,
+          "AD_Table_ID": {
+            "propertyLabel": "Table",
+            "id": 298,
+            "identifier": "C_BP_BankAccount_Partner Bank Account",
+            "model-name": "ad_table"
+          },
+          "IsInfoTab": false,
+          "IsTranslationTab": false,
+          "IsReadOnly": false,
+          "TabLevel": 1,
+          "IsSortTab": false,
+          "EntityType": {
+            "propertyLabel": "Entity Type",
+            "id": "D",
+            "identifier": "Dictionary",
+            "model-name": "ad_entitytype"
+          },
+          "IsInsertRecord": true,
+          "IsAdvancedTab": false,
+          "model-name": "ad_tab",
+          "slug": "bank-account"
+        },
+        {
+          "id": 200040,
+          "uid": "ca286fea-b45a-43f6-b4c1-73d8b89657dd",
+          "Name": "Shipping Accounts",
+          "SeqNo": 70,
+          "IsSingleRow": true,
+          "AD_Table_ID": {
+            "propertyLabel": "Table",
+            "id": 200043,
+            "identifier": "C_BP_ShippingAcct_Business Partner Shipping Account",
+            "model-name": "ad_table"
+          },
+          "IsInfoTab": false,
+          "IsTranslationTab": false,
+          "IsReadOnly": false,
+          "TabLevel": 1,
+          "IsSortTab": false,
+          "EntityType": {
+            "propertyLabel": "Entity Type",
+            "id": "D",
+            "identifier": "Dictionary",
+            "model-name": "ad_entitytype"
+          },
+          "IsInsertRecord": true,
+          "IsAdvancedTab": false,
+          "model-name": "ad_tab",
+          "slug": "shipping-accounts"
+        },
+        {
+          "id": 212,
+          "uid": "41edc5cf-0385-4367-80dd-bf8cab27059a",
+          "Name": "Customer Accounting",
+          "Description": "Define Customer Accounting",
+          "Help": "The Customer Accounting Tab defines the default accounts to use when this business partner is referenced on an accounts receivable transaction.",
+          "SeqNo": 80,
+          "IsSingleRow": true,
+          "AD_Table_ID": {
+            "propertyLabel": "Table",
+            "id": 183,
+            "identifier": "C_BP_Customer_Acct_C_BP_Customer_Acct",
+            "model-name": "ad_table"
+          },
+          "IsInfoTab": true,
+          "IsTranslationTab": false,
+          "IsReadOnly": false,
+          "AD_Column_ID": {
+            "propertyLabel": "Column",
+            "id": 2756,
+            "identifier": "C_BPartner_ID_Business Partner",
+            "model-name": "ad_column"
+          },
+          "TabLevel": 1,
+          "IsSortTab": false,
+          "EntityType": {
+            "propertyLabel": "Entity Type",
+            "id": "D",
+            "identifier": "Dictionary",
+            "model-name": "ad_entitytype"
+          },
+          "IsInsertRecord": false,
+          "IsAdvancedTab": false,
+          "model-name": "ad_tab",
+          "slug": "customer-accounting"
+        },
+        {
+          "id": 213,
+          "uid": "8e282b57-f3fd-4196-8532-ff121c834ea5",
+          "Name": "Vendor Accounting",
+          "Description": "Define Vendor Accounting",
+          "Help": "The Vendor Accounting Tab defines the default accounts to use when this business partner is referenced in an accounts payable transaction.",
+          "SeqNo": 90,
+          "IsSingleRow": true,
+          "AD_Table_ID": {
+            "propertyLabel": "Table",
+            "id": 185,
+            "identifier": "C_BP_Vendor_Acct_C_BP_Vendor_Acct",
+            "model-name": "ad_table"
+          },
+          "IsInfoTab": true,
+          "IsTranslationTab": false,
+          "IsReadOnly": false,
+          "AD_Column_ID": {
+            "propertyLabel": "Column",
+            "id": 2758,
+            "identifier": "C_BPartner_ID_Business Partner",
+            "model-name": "ad_column"
+          },
+          "TabLevel": 1,
+          "IsSortTab": false,
+          "EntityType": {
+            "propertyLabel": "Entity Type",
+            "id": "D",
+            "identifier": "Dictionary",
+            "model-name": "ad_entitytype"
+          },
+          "IsInsertRecord": false,
+          "IsAdvancedTab": false,
+          "model-name": "ad_tab",
+          "slug": "vendor-accounting"
+        },
+        {
+          "id": 214,
+          "uid": "b0b55a88-1f80-44cf-893c-98dda1f8c682",
+          "Name": "Employee Accounting",
+          "Description": "Define Employee Accounting",
+          "Help": "The Employee Accounting Tab defines the default accounts to use when this business partner is referenced on a expense reimbursement.",
+          "SeqNo": 100,
+          "IsSingleRow": true,
+          "AD_Table_ID": {
+            "propertyLabel": "Table",
+            "id": 184,
+            "identifier": "C_BP_Employee_Acct_C_BP_Employee_Acct",
+            "model-name": "ad_table"
+          },
+          "IsInfoTab": true,
+          "IsTranslationTab": false,
+          "IsReadOnly": false,
+          "AD_Column_ID": {
+            "propertyLabel": "Column",
+            "id": 2757,
+            "identifier": "C_BPartner_ID_Business Partner",
+            "model-name": "ad_column"
+          },
+          "TabLevel": 1,
+          "IsSortTab": false,
+          "EntityType": {
+            "propertyLabel": "Entity Type",
+            "id": "D",
+            "identifier": "Dictionary",
+            "model-name": "ad_entitytype"
+          },
+          "IsInsertRecord": false,
+          "IsAdvancedTab": false,
+          "model-name": "ad_tab",
+          "slug": "employee-accounting"
+        },
+        {
+          "id": 223,
+          "uid": "61010982-ab1d-4bfd-8d28-7209867b220a",
+          "Name": "Customer",
+          "Description": "Define Customer Parameters",
+          "Help": "The Customer Tab defines a Business Partner who is a customer of this organization.  If the Customer check box is selected then the necessary fields will display. ",
+          "SeqNo": 110,
+          "IsSingleRow": true,
+          "AD_Table_ID": {
+            "propertyLabel": "Table",
+            "id": 291,
+            "identifier": "C_BPartner_Business Partner",
+            "model-name": "ad_table"
+          },
+          "IsInfoTab": false,
+          "IsTranslationTab": false,
+          "IsReadOnly": false,
+          "AD_Column_ID": {
+            "propertyLabel": "Column",
+            "id": 2893,
+            "identifier": "C_BPartner_ID_Business Partner",
+            "model-name": "ad_column"
+          },
+          "TabLevel": 1,
+          "IsSortTab": false,
+          "EntityType": {
+            "propertyLabel": "Entity Type",
+            "id": "D",
+            "identifier": "Dictionary",
+            "model-name": "ad_entitytype"
+          },
+          "IsInsertRecord": false,
+          "IsAdvancedTab": false,
+          "model-name": "ad_tab",
+          "slug": "customer"
+        },
+        {
+          "id": 224,
+          "uid": "b4d2c68b-893d-4675-864d-c3dcfc389bca",
+          "Name": "Vendor",
+          "Description": "Define Vendor Parameters",
+          "Help": "The Vendor Tab defines a Business Partner that is a Vendor for this Organization.  If the Vendor check box is selected the necessary fields will display.",
+          "SeqNo": 120,
+          "IsSingleRow": true,
+          "AD_Table_ID": {
+            "propertyLabel": "Table",
+            "id": 291,
+            "identifier": "C_BPartner_Business Partner",
+            "model-name": "ad_table"
+          },
+          "IsInfoTab": false,
+          "IsTranslationTab": false,
+          "IsReadOnly": false,
+          "AD_Column_ID": {
+            "propertyLabel": "Column",
+            "id": 2893,
+            "identifier": "C_BPartner_ID_Business Partner",
+            "model-name": "ad_column"
+          },
+          "TabLevel": 1,
+          "IsSortTab": false,
+          "EntityType": {
+            "propertyLabel": "Entity Type",
+            "id": "D",
+            "identifier": "Dictionary",
+            "model-name": "ad_entitytype"
+          },
+          "IsInsertRecord": false,
+          "IsAdvancedTab": false,
+          "model-name": "ad_tab",
+          "slug": "vendor"
+        },
+        {
+          "id": 225,
+          "uid": "0001092d-83bb-4ca7-b75e-e6742c5f06b1",
+          "Name": "Employee",
+          "Description": "Define Employee Parameters",
+          "Help": "The Employee Tab defines a Business Partner who is an Employee of this organization.  If the Employee is also a Sales Representative then the check box should be selected.",
+          "SeqNo": 130,
+          "IsSingleRow": true,
+          "AD_Table_ID": {
+            "propertyLabel": "Table",
+            "id": 291,
+            "identifier": "C_BPartner_Business Partner",
+            "model-name": "ad_table"
+          },
+          "IsInfoTab": false,
+          "IsTranslationTab": false,
+          "IsReadOnly": false,
+          "AD_Column_ID": {
+            "propertyLabel": "Column",
+            "id": 2893,
+            "identifier": "C_BPartner_ID_Business Partner",
+            "model-name": "ad_column"
+          },
+          "TabLevel": 1,
+          "IsSortTab": false,
+          "EntityType": {
+            "propertyLabel": "Entity Type",
+            "id": "D",
+            "identifier": "Dictionary",
+            "model-name": "ad_entitytype"
+          },
+          "IsInsertRecord": false,
+          "IsAdvancedTab": false,
+          "model-name": "ad_tab",
+          "slug": "employee"
+        },
+        {
+          "id": 200193,
+          "uid": "5b0f4a1b-4627-48a4-95a5-a4dcddb047a9",
+          "Name": "Activity",
+          "Description": "Contact Activity",
+          "SeqNo": 140,
+          "IsSingleRow": false,
+          "AD_Table_ID": {
+            "propertyLabel": "Table",
+            "id": 200178,
+            "identifier": "C_ContactActivity_v_C_ContactActivity_v",
+            "model-name": "ad_table"
+          },
+          "IsInfoTab": false,
+          "IsTranslationTab": false,
+          "IsReadOnly": true,
+          "OrderByClause": "Created Desc",
+          "TabLevel": 1,
+          "IsSortTab": false,
+          "EntityType": {
+            "propertyLabel": "Entity Type",
+            "id": "D",
+            "identifier": "Dictionary",
+            "model-name": "ad_entitytype"
+          },
+          "IsInsertRecord": false,
+          "IsAdvancedTab": false,
+          "model-name": "ad_tab",
+          "slug": "activity"
+        },
+        {
+          "id": 200198,
+          "uid": "e39d4a47-c8d0-4260-8f6e-0c19efdc1f6e",
+          "Name": "Attendees",
+          "SeqNo": 150,
+          "IsSingleRow": true,
+          "AD_Table_ID": {
+            "propertyLabel": "Table",
+            "id": 200182,
+            "identifier": "C_ContactActivity_Attendees_C_ContactActivity_Attendees_ID",
+            "model-name": "ad_table"
+          },
+          "IsInfoTab": false,
+          "IsTranslationTab": false,
+          "IsReadOnly": false,
+          "AD_Column_ID": {
+            "propertyLabel": "Column",
+            "id": 212328,
+            "identifier": "C_ContactActivity_ID_Contact Activity",
+            "model-name": "ad_column"
+          },
+          "TabLevel": 2,
+          "IsSortTab": false,
+          "EntityType": {
+            "propertyLabel": "Entity Type",
+            "id": "D",
+            "identifier": "Dictionary",
+            "model-name": "ad_entitytype"
+          },
+          "IsInsertRecord": true,
+          "IsAdvancedTab": false,
+          "model-name": "ad_tab",
+          "slug": "attendees"
+        },
+        {
+          "id": 200197,
+          "uid": "798cb81d-6fb4-4939-9636-b59aea95b8db",
+          "Name": "Schedule Activity",
+          "SeqNo": 160,
+          "IsSingleRow": true,
+          "AD_Table_ID": {
+            "propertyLabel": "Table",
+            "id": 200186,
+            "identifier": "C_ContactActivity_Schedule_Contact Activity Schedule",
+            "model-name": "ad_table"
+          },
+          "IsInfoTab": false,
+          "IsTranslationTab": false,
+          "IsReadOnly": false,
+          "AD_Column_ID": {
+            "propertyLabel": "Column",
+            "id": 212406,
+            "identifier": "C_BPartner_ID_Business Partner",
+            "model-name": "ad_column"
+          },
+          "TabLevel": 1,
+          "IsSortTab": false,
+          "EntityType": {
+            "propertyLabel": "Entity Type",
+            "id": "D",
+            "identifier": "Dictionary",
+            "model-name": "ad_entitytype"
+          },
+          "IsInsertRecord": true,
+          "IsAdvancedTab": false,
+          "model-name": "ad_tab",
+          "slug": "schedule-activity"
+        }
+      ]
+    }
+  ]
+}

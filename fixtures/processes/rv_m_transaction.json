@@ -1,0 +1,168 @@
+{
+    "id": 161,
+    "uid": "d835047e-0f76-4a17-83f6-dd6477c2b60a",
+    "Name": "Product Transaction Value",
+    "Description": "Product Transaction Value",
+    "Help": "The report shows product transactions with current vendor prices",
+    "IsReport": true,
+    "Value": "RV_M_Transaction",
+    "AD_ReportView_ID": {
+        "propertyLabel": "Report View",
+        "id": 122,
+        "identifier": "RV_M_Transaction",
+        "model-name": "ad_reportview"
+    },
+    "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+    },
+    "model-name": "ad_process",
+    "slug": "rv_m_transaction",
+    "parameters": [
+        {
+            "id": 188,
+            "uid": "b96ccb1c-7a72-444f-9767-48c6c721b38f",
+            "Name": "Movement Date",
+            "Description": "Date a product was moved in or out of inventory",
+            "Help": "The Movement Date indicates the date that a product moved in or out of inventory.  This is the result of a shipment, receipt or inventory movement.",
+            "SeqNo": 10,
+            "AD_Reference_ID": {
+                "propertyLabel": "Reference",
+                "id": 15,
+                "identifier": "Date",
+                "model-name": "ad_reference"
+            },
+            "IsRange": true,
+            "IsMandatory": false,
+            "EntityType": {
+                "propertyLabel": "Entity Type",
+                "id": "D",
+                "identifier": "Dictionary",
+                "model-name": "ad_entitytype"
+            },
+            "Placeholder2": "To",
+            "IsAutocomplete": false,
+            "DateRangeOption": {
+                "propertyLabel": "Date Range Option",
+                "id": "D",
+                "identifier": "Date Editor and Range Picker",
+                "model-name": "ad_ref_list"
+            },
+            "IsShowNegateButton": true,
+            "model-name": "ad_process_para",
+            "parameterName": "MovementDate"
+        },
+        {
+            "id": 189,
+            "uid": "cb07c985-40ad-44e0-931b-b08180a0997b",
+            "Name": "Product Category",
+            "Description": "Category of a Product",
+            "Help": "Identifies the category which this product belongs to.  Product categories are used for pricing and selection.",
+            "SeqNo": 20,
+            "AD_Reference_ID": {
+                "propertyLabel": "Reference",
+                "id": 200162,
+                "identifier": "Chosen Multiple Selection Table",
+                "model-name": "ad_reference"
+            },
+            "AD_Reference_Value_ID": {
+                "propertyLabel": "Reference Key",
+                "id": 163,
+                "identifier": "M_Product Category",
+                "model-name": "ad_reference"
+            },
+            "IsRange": false,
+            "IsMandatory": false,
+            "DefaultValue": "-1",
+            "EntityType": {
+                "propertyLabel": "Entity Type",
+                "id": "D",
+                "identifier": "Dictionary",
+                "model-name": "ad_entitytype"
+            },
+            "IsAutocomplete": false,
+            "DateRangeOption": {
+                "propertyLabel": "Date Range Option",
+                "id": "D",
+                "identifier": "Date Editor and Range Picker",
+                "model-name": "ad_ref_list"
+            },
+            "IsShowNegateButton": true,
+            "model-name": "ad_process_para",
+            "parameterName": "M_Product_Category_ID"
+        },
+        {
+            "id": 190,
+            "uid": "1ce97e4a-5ed6-437c-8e13-df1b70164be1",
+            "Name": "Business Partner",
+            "Description": "Identifies a Business Partner",
+            "Help": "A Business Partner is anyone with whom you transact.  This can include Vendor, Customer, Employee or Salesperson",
+            "SeqNo": 30,
+            "AD_Reference_ID": {
+                "propertyLabel": "Reference",
+                "id": 200162,
+                "identifier": "Chosen Multiple Selection Table",
+                "model-name": "ad_reference"
+            },
+            "AD_Reference_Value_ID": {
+                "propertyLabel": "Reference Key",
+                "id": 223,
+                "identifier": "C_BPartner Vendors Avtive",
+                "model-name": "ad_reference"
+            },
+            "IsRange": false,
+            "IsMandatory": false,
+            "EntityType": {
+                "propertyLabel": "Entity Type",
+                "id": "D",
+                "identifier": "Dictionary",
+                "model-name": "ad_entitytype"
+            },
+            "IsAutocomplete": false,
+            "DateRangeOption": {
+                "propertyLabel": "Date Range Option",
+                "id": "D",
+                "identifier": "Date Editor and Range Picker",
+                "model-name": "ad_ref_list"
+            },
+            "IsShowNegateButton": true,
+            "model-name": "ad_process_para",
+            "parameterName": "C_BPartner_ID"
+        },
+        {
+            "id": 191,
+            "uid": "2199595d-3f51-4f51-a0e9-afbc99ff19f8",
+            "Name": "Search Key",
+            "Description": "Search key for the record in the format required - must be unique",
+            "Help": "A search key allows you a fast method of finding a particular record.\nIf you leave the search key empty, the system automatically creates a numeric number.  The document sequence used for this fallback number is defined in the \"Maintain Sequence\" window with the name \"DocumentNo_<TableName>\", where TableName is the actual name of the table (e.g. C_Order).",
+            "SeqNo": 40,
+            "AD_Reference_ID": {
+                "propertyLabel": "Reference",
+                "id": 10,
+                "identifier": "String",
+                "model-name": "ad_reference"
+            },
+            "IsRange": true,
+            "IsMandatory": false,
+            "EntityType": {
+                "propertyLabel": "Entity Type",
+                "id": "D",
+                "identifier": "Dictionary",
+                "model-name": "ad_entitytype"
+            },
+            "Placeholder2": "To",
+            "IsAutocomplete": false,
+            "DateRangeOption": {
+                "propertyLabel": "Date Range Option",
+                "id": "D",
+                "identifier": "Date Editor and Range Picker",
+                "model-name": "ad_ref_list"
+            },
+            "IsShowNegateButton": true,
+            "model-name": "ad_process_para",
+            "parameterName": "Value"
+        }
+    ]
+}

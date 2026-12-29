@@ -1,0 +1,68 @@
+/* As ZK's: the criteria, the transactions taking what is left, and the buttons and status bar under them. */
+.materialTransactions {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    box-sizing: border-box;
+    padding: 0 var(--spacing-sm);
+    /* What is in it lays itself out by its width, as in a window. */
+    container-type: size;
+    container-name: window;
+}
+
+.materialTransactions-criteria {
+    box-sizing: border-box;
+    overflow: auto;
+}
+
+/* Three criteria to a row, each cell a sixth of it, as the form's own grid rather than an info window's. */
+.materialTransactions-criteria > .infoCriteria {
+    --info-criteria-pairs: 3;
+    --info-criteria-label: calc(100% / 6);
+    --info-criteria-editor: calc(100% / 6);
+    width: 100%;
+}
+
+@container window (max-width: 1023px) {
+    .materialTransactions-criteria > .infoCriteria {
+        --info-criteria-pairs: 2;
+        --info-criteria-label: 25%;
+        --info-criteria-editor: 25%;
+    }
+}
+
+@container window (max-width: 639px) {
+    .materialTransactions-criteria > .infoCriteria {
+        --info-criteria-pairs: 1;
+        --info-criteria-label: 40%;
+        --info-criteria-editor: 60%;
+    }
+}
+
+.materialTransactions-records {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.materialTransactions-toGrid {
+    align-self: flex-start;
+}
+
+/* Its own height: in a dialog's footer the panel fills the line. */
+.materialTransactions > .materialTransactions-buttons {
+    flex: none;
+    padding: var(--spacing-xs) 0;
+}
+
+.materialTransactions-status {
+    display: flex;
+    justify-content: flex-end;
+    min-height: var(--window-status-line-height);
+    box-sizing: border-box;
+    padding: var(--window-status-line-padding);
+    border: 1px solid var(--window-breadcrumb-border);
+    font-size: var(--font-size-sm);
+}

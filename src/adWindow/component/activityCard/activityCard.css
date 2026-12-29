@@ -1,0 +1,12 @@
+/* As ZK's: a thin border, heavier along the bottom. */
+.activityCard {
+    padding: var(--spacing-sm);
+    border: 1px solid var(--activity-card-border);
+    border-bottom-width: 2px;
+    border-radius: var(--radius);
+    overflow-wrap: anywhere;
+}
+
+.activityCard-date {
+    margin-top: var(--spacing-sm);
+}

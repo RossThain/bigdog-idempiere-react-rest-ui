@@ -1,0 +1,52 @@
+/* As ZK's z-menupopup. */
+.iContextMenu {
+    position: fixed;
+    z-index: var(--selector-list-z-index);
+    box-sizing: border-box;
+    max-width: 100vw;
+    max-height: 100vh;
+    margin: 0;
+    padding: var(--context-menu-padding);
+    overflow: auto;
+    list-style: none;
+    border: 1px solid var(--context-menu-border);
+    border-radius: var(--radius);
+    background: var(--selector-list-bg);
+    box-shadow: var(--selector-list-shadow);
+    outline: none;
+}
+
+.iContextMenu-item {
+    display: flex;
+    align-items: center;
+    gap: var(--context-menu-icon-gap);
+    width: 100%;
+    height: var(--context-menu-item-height);
+    margin: 0;
+    padding: var(--context-menu-item-padding);
+    border: 0;
+    background: none;
+    color: var(--context-menu-text);
+    font-family: var(--font-family);
+    font-size: var(--context-menu-font-size);
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.iContextMenu-item:hover:not(:disabled),
+.iContextMenu-item:focus-visible {
+    outline: none;
+    background: var(--toolbar-button-active-bg);
+    color: var(--toolbar-button-active-text);
+}
+
+.iContextMenu-item:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.iContextMenu-icon {
+    width: var(--context-menu-icon-width);
+    text-align: center;
+}

@@ -1,0 +1,6 @@
+.windowMessage {
+    margin: 0;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: var(--font-size-sm);
+    background: var(--window-status-bg);
+}

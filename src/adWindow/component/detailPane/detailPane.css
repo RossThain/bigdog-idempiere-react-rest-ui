@@ -1,0 +1,31 @@
+.detailPane {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    /* As ZK's region: bordered all round, with the standard radius. */
+    border: 1px solid var(--window-detail-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--window-detail-bg);
+}
+
+.detailPane-head {
+    display: flex;
+    align-items: flex-end;
+    background: var(--tab-list-bg);
+}
+
+.detailPane-head > .iTabList {
+    flex: 1;
+}
+
+/* As ZK's: a 26px line, its buttons fitted inside the padding. */
+.detailPane-toolbar {
+    --toolbar-button-size: var(--window-detail-toolbar-button-size);
+    --toolbar-icon-size: var(--window-detail-toolbar-icon-size);
+    --toolbar-gap: var(--window-detail-toolbar-gap);
+    box-sizing: border-box;
+    height: var(--window-detail-toolbar-height);
+    padding: var(--window-detail-toolbar-padding);
+    background: var(--window-detail-toolbar-bg);
+}

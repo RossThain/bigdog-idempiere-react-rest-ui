@@ -1,0 +1,19 @@
+.reportView {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.reportView-save {
+    align-self: flex-start;
+    font-size: var(--font-size-sm);
+    color: var(--color-primary);
+}
+
+.reportView-frame {
+    flex: 1;
+    min-height: var(--window-detail-height);
+    border: 1px solid var(--window-detail-border);
+}

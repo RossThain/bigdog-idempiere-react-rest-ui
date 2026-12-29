@@ -1,0 +1,9 @@
+.htmlText {
+    display: block;
+    width: 100%;
+    height: 0;
+    border: none;
+    color: var(--color-text);
+    font-family: var(--font-family);
+    font-size: var(--font-size-sm);
+}

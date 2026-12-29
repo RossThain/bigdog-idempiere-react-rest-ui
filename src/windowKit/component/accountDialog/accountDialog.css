@@ -1,0 +1,39 @@
+.accountDialog {
+    width: var(--account-dialog-width);
+}
+
+.accountDialog-top {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.accountDialog-parameters {
+    flex: 1;
+    min-width: 0;
+}
+
+.accountDialog-tools {
+    flex: none;
+    align-self: flex-start;
+}
+
+.accountDialog-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--account-dialog-field-width)), 1fr));
+    gap: var(--spacing-sm);
+}
+
+.accountDialog-description {
+    min-height: 1.5em;
+    margin-top: var(--spacing-sm);
+}
+
+.accountDialog .accountDialog-grid {
+    flex: none;
+    height: var(--account-dialog-grid-height);
+}
+
+.accountDialog-status {
+    display: flex;
+    justify-content: space-between;
+}

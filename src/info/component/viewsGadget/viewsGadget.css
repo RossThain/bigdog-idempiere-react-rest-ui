@@ -1,0 +1,36 @@
+.viewsGadget {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.viewsGadget-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    box-sizing: border-box;
+    height: var(--gadget-link-height);
+    padding: var(--gadget-link-padding);
+    border: none;
+    background: none;
+    color: var(--gadget-link-text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.viewsGadget-link:hover {
+    text-decoration: underline;
+}
+
+.viewsGadget-icon {
+    width: 20px;
+    font-size: 16px;
+    text-align: center;
+}
+
+.viewsGadget-message {
+    margin: 0;
+    color: var(--color-text);
+    opacity: 0.6;
+}

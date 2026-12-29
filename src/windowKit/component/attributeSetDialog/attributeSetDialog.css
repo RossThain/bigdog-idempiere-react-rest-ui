@@ -1,0 +1,39 @@
+.attributeSetDialog {
+    width: var(--attribute-set-dialog-width);
+    max-width: 100%;
+}
+
+.attributeSetDialog-content > .iDialogContent-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    max-width: none;
+}
+
+.attributeSetDialog-choose {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.attributeSetDialog-choose > .iSelector,
+.attributeSetDialog-choose > .iButton {
+    flex: 1;
+}
+
+.attributeSetDialog-edit {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.attributeSetDialog-fields {
+    display: grid;
+    grid-template-columns: 30% 1fr;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.attributeSetDialog-fields .fieldEditor {
+    width: 100%;
+}

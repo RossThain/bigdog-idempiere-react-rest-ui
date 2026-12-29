@@ -1,0 +1,25 @@
+
+.iInput {
+    display: block;
+    margin: 0;
+    border: 1px solid var(--input-border);
+    box-sizing: border-box;
+    padding: var(--input-padding-y) var(--input-padding-x);
+    background: var(--input-bg);
+    color: var(--input-text);
+    font-family: var(--font-family);
+    font-size: var(--input-font-size);
+    border-radius: var(--input-radius);
+    height: var(--control-height);
+}
+
+.iInput:focus {
+    border-color: var(--input-border-focus);
+    background-color: var(--input-bg-focus);
+    outline: none;
+}
+
+.iInput:read-only {
+    background: var(--input-bg-disabled);
+    color: var(--input-text-disabled);
+}

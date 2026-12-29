@@ -1,0 +1,23 @@
+/* As ZK's status bar: selected rows, then the status line, and the count at the far right. Wraps
+   on a narrow window. */
+.infoStatusBar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--spacing-md);
+    font-size: var(--font-size-sm);
+}
+
+.infoStatusBar-line {
+    flex: 1;
+}
+
+/* A pipe between the selected rows and the status line. */
+.infoStatusBar-selected::after {
+    content: "|";
+    margin-left: var(--spacing-md);
+}
+
+.infoStatusBar-count {
+    margin-left: auto;
+}

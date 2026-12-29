@@ -1,0 +1,22 @@
+/* As ZK's popup-dialog: 600px wide, no wider than the screen, as high as its panel. */
+.processDialog {
+    display: flex;
+    flex-direction: column;
+    width: var(--process-dialog-width);
+    max-width: 100%;
+    max-height: var(--process-dialog-max-height);
+}
+
+.processDialog.maximized {
+    width: 100%;
+    max-height: none;
+}
+
+.processDialog .processPanel {
+    flex: 1 1 auto;
+    height: auto;
+}
+
+.processDialog-message {
+    padding: var(--process-page-padding);
+}

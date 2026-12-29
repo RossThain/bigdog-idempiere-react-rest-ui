@@ -1,0 +1,15 @@
+.attachmentDialog {
+    width: min(32rem, 90vw);
+}
+
+.attachmentDialog-entries {
+    max-height: 50vh;
+    margin: 0;
+    padding: 0;
+    overflow: auto;
+    list-style: none;
+}
+
+.attachmentDialog-file {
+    display: none;
+}

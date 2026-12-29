@@ -1,0 +1,23 @@
+/* As ZK's, which opens maximized. */
+.quickForm {
+    display: flex;
+    flex-direction: column;
+    width: var(--quick-form-width);
+    height: var(--quick-form-height);
+}
+
+.quickForm-grid {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+}
+
+.quickForm-status {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.quickForm-status > .windowStatusLine {
+    flex: 1;
+}

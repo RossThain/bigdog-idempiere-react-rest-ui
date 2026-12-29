@@ -1,0 +1,59 @@
+.choiceList {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    border: 1px solid var(--table-header-border);
+}
+
+.choiceList-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--table-cell-padding);
+    border-bottom: 1px solid var(--table-header-border);
+    background: var(--table-header-bg);
+    font-weight: var(--table-header-font-weight);
+}
+
+.choiceList-buttons {
+    display: flex;
+    gap: var(--spacing-xs);
+}
+
+.choiceList-items {
+    flex: 1;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: auto;
+    list-style: none;
+    user-select: none;
+}
+
+.choiceList-item {
+    padding: var(--table-cell-padding);
+    border-bottom: 1px solid var(--table-cell-border);
+    cursor: default;
+}
+
+.choiceList-item:hover {
+    background: var(--table-row-hover-bg);
+}
+
+.choiceList-item.selected {
+    background: var(--table-row-selected-bg);
+}
+
+/* Rows a finger can pick. */
+@media (pointer: coarse) {
+    .choiceList {
+        --button-padding-x: var(--button-phone-padding-x);
+    }
+
+    .choiceList-item {
+        display: flex;
+        align-items: center;
+        min-height: var(--control-height);
+    }
+}

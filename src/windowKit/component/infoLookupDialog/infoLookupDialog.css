@@ -1,0 +1,48 @@
+/* Sized and framed as ZK's info window popup: the title bar, the criteria, the results taking what
+   is left, and a footer of buttons. */
+.infoLookupDialog {
+    display: flex;
+    flex-direction: column;
+    width: var(--info-lookup-dialog-width);
+    height: var(--info-lookup-dialog-height);
+    box-sizing: border-box;
+    font-size: var(--font-size-sm);
+}
+
+.infoLookupDialog-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    padding: var(--info-lookup-dialog-padding);
+}
+
+.infoLookupDialog-results {
+    flex: 1;
+    min-height: 0;
+}
+
+.infoLookupDialog-footer {
+    padding: var(--info-lookup-dialog-padding);
+}
+
+.infoLookupDialog-status {
+    padding: var(--info-lookup-dialog-padding);
+}
+
+.infoLookupDialog-paging {
+    margin: 0;
+}
+
+/* On a small screen the criteria can leave the results no room, so the two scroll together. */
+@media (max-width: 700px), (max-height: 500px) {
+    .infoLookupDialog-body {
+        overflow: auto;
+    }
+
+    .infoLookupDialog .infoLookupDialog-results {
+        flex: 1 0 auto;
+        height: var(--info-grid-short-height);
+    }
+}

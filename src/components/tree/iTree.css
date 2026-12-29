@@ -1,0 +1,65 @@
+/* Drawn like ZK's tree: full-width rows split by a faint line, each level indented, a caret before
+   a folder's name. */
+.iTree,
+.iTreeItem-group {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.iTreeItem-label {
+    font: inherit;
+    margin: 0;
+    border: 0;
+    border-top: 1px solid var(--tree-item-border);
+    display: flex;
+    align-items: center;
+    gap: var(--tree-item-gap);
+    box-sizing: border-box;
+    width: 100%;
+    padding: var(--tree-item-padding-y) var(--tree-item-padding-x);
+    padding-left: calc(var(--tree-item-padding-x) + var(--tree-depth, 0) * var(--tree-indent));
+    background: none;
+    color: var(--tree-item-text);
+    font-family: var(--font-family);
+    font-size: var(--font-size-sm);
+    line-height: var(--tree-item-line-height);
+    text-align: left;
+    cursor: pointer;
+}
+
+.iTreeItem:not(.folder) > .iTreeItem-label {
+    padding-left: calc(var(--tree-item-padding-x) + var(--tree-leaf-offset) + var(--tree-depth, 0) * var(--tree-indent));
+}
+
+.iTreeItem-label:hover {
+    background: var(--tree-item-hover-bg);
+}
+
+.iTreeItem.selected > .iTreeItem-label {
+    background: var(--tree-item-selected-bg);
+}
+
+.iTreeItem {
+    position: relative;
+}
+
+.iTreeItem-actions {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: var(--tree-item-padding-x);
+    display: flex;
+    align-items: center;
+}
+
+.iTreeItem-marker {
+    width: var(--tree-marker-size);
+    --icon-size: var(--font-size-sm);
+}
+
+.iTreeItem-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}

@@ -1,0 +1,10 @@
+.locatorDialog {
+    width: var(--locator-dialog-width);
+}
+
+.locatorDialog-create {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-left: calc(30% + var(--spacing-sm));
+}

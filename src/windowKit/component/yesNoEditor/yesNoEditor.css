@@ -1,0 +1,23 @@
+.yesNoEditor {
+    /* As ZK's check box: the box and its name flow as one line of text, so a long name wraps
+       under the box, the box staying on the first line. Padded so one line sits in the middle of
+       a field's height. */
+    display: inline-block;
+    box-sizing: border-box;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    min-height: var(--control-height);
+    padding: calc((var(--control-height) - var(--yes-no-editor-line-height)) / 2) 0;
+    line-height: var(--yes-no-editor-line-height);
+    font-size: var(--font-size-sm);
+    color: var(--form-label-text);
+}
+
+.yesNoEditor > .iCheckBox {
+    margin-right: var(--spacing-xs);
+    vertical-align: middle;
+}
+
+.yesNoEditor > span {
+    vertical-align: middle;
+}

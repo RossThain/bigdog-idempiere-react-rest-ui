@@ -1,0 +1,25 @@
+.infoPage {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    height: 100%;
+    min-height: 0;
+    box-sizing: border-box;
+    padding: var(--spacing-sm);
+}
+
+.infoPage-paging {
+    margin: 0;
+}
+
+/* On a small screen the criteria can leave the results no room, so the page scrolls. */
+@media (max-width: 700px), (max-height: 500px) {
+    .infoPage {
+        overflow: auto;
+    }
+
+    .infoPage > .infoGrid {
+        flex: 1 0 auto;
+        height: var(--info-grid-short-height);
+    }
+}

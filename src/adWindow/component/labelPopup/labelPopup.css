@@ -1,0 +1,73 @@
+/* As ZK's label popup: a 200px window under the button, the search box at the top (8px round,
+   5px above) and the record's labels below as pills. */
+.labelPopup {
+    display: inline-flex;
+}
+
+.labelPopup-panel {
+    position: fixed;
+    z-index: var(--selector-list-z-index);
+    box-sizing: border-box;
+    width: var(--label-popup-width);
+    margin-top: var(--selector-list-gap);
+    padding: var(--label-popup-padding);
+    background: var(--selector-list-bg);
+    border: 1px solid var(--input-border);
+    border-radius: var(--input-radius);
+    box-shadow: var(--selector-list-shadow);
+}
+
+.labelPopup-search {
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.labelPopup-choices {
+    margin: var(--spacing-xs) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.labelPopup-choice {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-xs);
+    cursor: pointer;
+}
+
+.labelPopup-choice.selected {
+    background: var(--label-popup-selected-bg);
+}
+
+.labelPopup-choice.disabled {
+    cursor: default;
+}
+
+.labelPopup-used {
+    color: var(--label-popup-muted);
+}
+
+.labelPopup-mark {
+    margin-left: auto;
+}
+
+.labelPopup-pills {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: var(--spacing-xs);
+}
+
+/* As ZK's LabelPill: the name, and a small grey x raised beside it. */
+.labelPopup-pill {
+    padding: 0 4px 6px;
+}
+
+.labelPopup-remove {
+    margin: 3px;
+    color: var(--label-popup-muted);
+    font-size: 10px;
+    font-weight: bold;
+    vertical-align: super;
+    cursor: pointer;
+}

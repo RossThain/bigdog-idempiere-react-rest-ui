@@ -1,0 +1,12 @@
+.findButtons {
+    display: flex;
+    gap: var(--spacing-sm);
+    padding: var(--window-find-padding);
+    border-top: 1px solid var(--window-find-border);
+}
+
+@container window (max-width: 640px) {
+    .findButtons {
+        --button-padding-x: var(--button-phone-padding-x);
+    }
+}

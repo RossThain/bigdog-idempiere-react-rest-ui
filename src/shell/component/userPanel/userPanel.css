@@ -1,0 +1,25 @@
+.userPanel {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    min-width: 0;
+    font-size: var(--shell-header-font-size);
+}
+
+.userPanel-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+/* A bar between links, as ZK's vertical separators. */
+.userPanel-links > * + * {
+    border-left: 1px solid var(--color-border-light);
+}
+
+.userPanel-links .iButton.link {
+    white-space: nowrap;
+    font-size: var(--shell-header-font-size);
+}

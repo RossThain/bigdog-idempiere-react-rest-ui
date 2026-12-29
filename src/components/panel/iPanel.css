@@ -1,0 +1,30 @@
+.iPanel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+    padding: var(--panel-padding);
+    background: var(--panel-bg);
+    border-radius: var(--panel-radius);
+}
+
+.iPanelHeading {
+    position: relative;
+    display: inline-block;
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0;
+    padding: var(--panel-heading-padding);
+    text-align: left;
+    line-height: normal;
+    color: var(--panel-heading-text);
+    font-size: var(--panel-heading-font-size);
+    font-weight: var(--font-weight-bold);
+}
+
+.iPanelButtons {
+    align-self: stretch;
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--spacing-xs);
+}

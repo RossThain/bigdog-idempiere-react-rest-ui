@@ -1,0 +1,74 @@
+/* As ZK's Archive Viewer: the archives on the left, the chosen PDF filling the rest. */
+.archiveDialog {
+    display: flex;
+    flex-direction: column;
+    width: var(--archive-dialog-width);
+    height: var(--archive-dialog-height);
+}
+
+.archiveDialog-content {
+    flex: 1;
+    min-height: 0;
+}
+
+.archiveDialog-content > .iDialogContent-body {
+    display: flex;
+    gap: var(--spacing-sm);
+    height: 100%;
+    max-width: none;
+    max-height: none;
+}
+
+.archiveDialog-list {
+    flex: 0 0 var(--archive-dialog-list-width);
+    margin: 0;
+    padding: 0;
+    overflow: auto;
+    list-style: none;
+    border: 1px solid var(--color-border);
+}
+
+.archiveDialog-entry {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.archiveDialog-entry:hover:not(:disabled),
+.archiveDialog-entry.selected {
+    background: var(--color-primary);
+    color: var(--color-text-inverse);
+}
+
+.archiveDialog-entry:disabled {
+    opacity: .5;
+    cursor: default;
+}
+
+.archiveDialog-created {
+    font-size: var(--font-size-sm);
+}
+
+.archiveDialog-frame {
+    flex: 1;
+    border: 1px solid var(--color-border);
+}
+
+/* On a phone the archives are above the PDF. */
+@media (max-width: 700px) {
+    .archiveDialog-content > .iDialogContent-body {
+        flex-direction: column;
+    }
+
+    .archiveDialog-list {
+        flex: 0 1 auto;
+        max-height: 40%;
+    }
+}

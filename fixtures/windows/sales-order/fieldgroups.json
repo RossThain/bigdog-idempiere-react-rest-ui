@@ -1,0 +1,123 @@
+{
+  "page-count": 1,
+  "records-size": 1000,
+  "skip-records": 0,
+  "row-count": 6,
+  "records": [
+    {
+      "id": 101,
+      "uid": "f59ba796-bb48-4940-afef-23b4a77c0054",
+      "Name": "Status",
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "FieldGroupType": {
+        "propertyLabel": "Field Group Type",
+        "id": "C",
+        "identifier": "Collapse",
+        "model-name": "ad_ref_list"
+      },
+      "IsCollapsedByDefault": false,
+      "model-name": "ad_fieldgroup"
+    },
+    {
+      "id": 102,
+      "uid": "e1d6684c-1d4f-4a97-8cf5-116c06108a06",
+      "Name": "Quantities",
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "FieldGroupType": {
+        "propertyLabel": "Field Group Type",
+        "id": "C",
+        "identifier": "Collapse",
+        "model-name": "ad_ref_list"
+      },
+      "IsCollapsedByDefault": false,
+      "model-name": "ad_fieldgroup"
+    },
+    {
+      "id": 103,
+      "uid": "f2cce10a-aa1a-4afc-9f33-31418ad9fba5",
+      "Name": "Amounts",
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "FieldGroupType": {
+        "propertyLabel": "Field Group Type",
+        "id": "C",
+        "identifier": "Collapse",
+        "model-name": "ad_ref_list"
+      },
+      "IsCollapsedByDefault": false,
+      "model-name": "ad_fieldgroup"
+    },
+    {
+      "id": 104,
+      "uid": "d2fab342-b9cb-410c-af4a-2848e6077117",
+      "Name": "Reference",
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "FieldGroupType": {
+        "propertyLabel": "Field Group Type",
+        "id": "C",
+        "identifier": "Collapse",
+        "model-name": "ad_ref_list"
+      },
+      "IsCollapsedByDefault": false,
+      "model-name": "ad_fieldgroup"
+    },
+    {
+      "id": 130,
+      "uid": "52fc410a-9a5a-4089-b5c5-aaa697b605c5",
+      "Name": "Delivery",
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "FieldGroupType": {
+        "propertyLabel": "Field Group Type",
+        "id": "C",
+        "identifier": "Collapse",
+        "model-name": "ad_ref_list"
+      },
+      "IsCollapsedByDefault": false,
+      "model-name": "ad_fieldgroup"
+    },
+    {
+      "id": 131,
+      "uid": "46e63dd4-aa2c-4904-99ed-61f33ce0cc52",
+      "Name": "Invoicing",
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "FieldGroupType": {
+        "propertyLabel": "Field Group Type",
+        "id": "C",
+        "identifier": "Collapse",
+        "model-name": "ad_ref_list"
+      },
+      "IsCollapsedByDefault": false,
+      "model-name": "ad_fieldgroup"
+    }
+  ],
+  "array-count": 6
+}

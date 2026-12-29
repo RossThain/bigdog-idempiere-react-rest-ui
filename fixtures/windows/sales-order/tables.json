@@ -1,0 +1,74 @@
+{
+  "page-count": 1,
+  "records-size": 1000,
+  "skip-records": 0,
+  "row-count": 5,
+  "records": [
+    {
+      "id": 259,
+      "uid": "45ae7b81-2051-47ee-a5ac-278dac67b7cb",
+      "TableName": "C_Order",
+      "IsHighVolume": true,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "model-name": "ad_table"
+    },
+    {
+      "id": 260,
+      "uid": "fbab5be2-21b0-4f4f-b070-cd9d77efa238",
+      "TableName": "C_OrderLine",
+      "IsHighVolume": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "model-name": "ad_table"
+    },
+    {
+      "id": 314,
+      "uid": "6fe4dea0-5bac-4094-bc62-b76a240b01fd",
+      "TableName": "C_OrderTax",
+      "IsHighVolume": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "model-name": "ad_table"
+    },
+    {
+      "id": 53296,
+      "uid": "ec0c9ead-801e-4ed9-9230-f41dd5730adb",
+      "TableName": "C_OrderPaySchedule",
+      "IsHighVolume": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "model-name": "ad_table"
+    },
+    {
+      "id": 200016,
+      "uid": "d7912f1c-6e30-4b00-aa23-76e298f10803",
+      "TableName": "C_POSPayment",
+      "IsHighVolume": true,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "model-name": "ad_table"
+    }
+  ],
+  "array-count": 5
+}

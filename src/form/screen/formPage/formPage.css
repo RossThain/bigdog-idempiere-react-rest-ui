@@ -1,0 +1,13 @@
+.formPage {
+    height: 100%;
+    min-height: 0;
+    box-sizing: border-box;
+    overflow: auto;
+}
+
+.formPage-message {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    padding: var(--window-form-padding);
+}

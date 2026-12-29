@@ -1,0 +1,104 @@
+{
+  "page-count": 1,
+  "records-size": 1000,
+  "skip-records": 0,
+  "row-count": 5,
+  "records": [
+    {
+      "id": 104,
+      "uid": "d2fab342-b9cb-410c-af4a-2848e6077117",
+      "Name": "Reference",
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "FieldGroupType": {
+        "propertyLabel": "Field Group Type",
+        "id": "C",
+        "identifier": "Collapse",
+        "model-name": "ad_ref_list"
+      },
+      "IsCollapsedByDefault": false,
+      "model-name": "ad_fieldgroup"
+    },
+    {
+      "id": 200005,
+      "uid": "31ad652e-e78f-45dd-a52a-046f832bac38",
+      "Name": "Customer Information",
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "FieldGroupType": {
+        "propertyLabel": "Field Group Type",
+        "id": "C",
+        "identifier": "Collapse",
+        "model-name": "ad_ref_list"
+      },
+      "IsCollapsedByDefault": false,
+      "model-name": "ad_fieldgroup"
+    },
+    {
+      "id": 200006,
+      "uid": "6914d89d-1684-4b46-8915-5c8c9f00e08c",
+      "Name": "Vendor Information",
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "FieldGroupType": {
+        "propertyLabel": "Field Group Type",
+        "id": "C",
+        "identifier": "Collapse",
+        "model-name": "ad_ref_list"
+      },
+      "IsCollapsedByDefault": false,
+      "model-name": "ad_fieldgroup"
+    },
+    {
+      "id": 200007,
+      "uid": "89bf2f37-5d35-4689-a2d8-150703ddfbdb",
+      "Name": "Sales Information",
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "FieldGroupType": {
+        "propertyLabel": "Field Group Type",
+        "id": "C",
+        "identifier": "Collapse",
+        "model-name": "ad_ref_list"
+      },
+      "IsCollapsedByDefault": true,
+      "model-name": "ad_fieldgroup"
+    },
+    {
+      "id": 200008,
+      "uid": "0b53eb77-b9d6-4879-a024-3e824cd27657",
+      "Name": "Document Preferences",
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "FieldGroupType": {
+        "propertyLabel": "Field Group Type",
+        "id": "C",
+        "identifier": "Collapse",
+        "model-name": "ad_ref_list"
+      },
+      "IsCollapsedByDefault": true,
+      "model-name": "ad_fieldgroup"
+    }
+  ],
+  "array-count": 5
+}

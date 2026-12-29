@@ -1,0 +1,10 @@
+.processLogDialog {
+    width: var(--process-dialog-width);
+    max-width: 100%;
+}
+
+.processLogDialog-content {
+    box-sizing: border-box;
+    padding: var(--process-page-padding);
+    overflow: auto;
+}

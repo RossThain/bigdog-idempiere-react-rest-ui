@@ -1,0 +1,34 @@
+.recentItemsGadget {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.recentItemsGadget-item,
+.recentItemsGadget-refresh {
+    box-sizing: border-box;
+    max-width: 100%;
+    padding: var(--gadget-link-padding);
+    border: none;
+    background: none;
+    color: var(--gadget-link-text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.recentItemsGadget-item {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.recentItemsGadget-item:hover {
+    text-decoration: underline;
+}
+
+.recentItemsGadget-message {
+    margin: 0;
+    color: var(--color-text);
+    opacity: 0.6;
+}

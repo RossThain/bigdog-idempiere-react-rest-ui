@@ -1,0 +1,42 @@
+.gadgetPanel.maximized {
+    flex: 1;
+    min-height: 0;
+}
+
+/* As ZK's, the help button shows while the pointer is over the caption. */
+.gadgetPanel > .iFoldPanel-caption .gadgetPanel-helpButton {
+    visibility: hidden;
+}
+
+.gadgetPanel > .iFoldPanel-caption:hover .gadgetPanel-helpButton,
+.gadgetPanel-helpButton:focus-visible,
+.gadgetPanel-helpButton[aria-expanded="true"] {
+    visibility: visible;
+}
+
+.gadgetPanel-help {
+    position: absolute;
+    top: 100%;
+    left: var(--spacing-sm);
+    right: var(--spacing-sm);
+    z-index: 1;
+    padding: var(--spacing-sm);
+    border: 1px solid var(--gadget-head-border);
+    border-radius: var(--radius);
+    background: var(--gadget-body-bg);
+    color: var(--color-text);
+    white-space: pre-line;
+}
+
+.gadgetPanel-message {
+    margin: 0;
+    color: var(--color-text);
+    opacity: 0.6;
+}
+
+/* No pointer to hover with. */
+@media (hover: none) {
+    .gadgetPanel > .iFoldPanel-caption .gadgetPanel-helpButton {
+        visibility: visible;
+    }
+}

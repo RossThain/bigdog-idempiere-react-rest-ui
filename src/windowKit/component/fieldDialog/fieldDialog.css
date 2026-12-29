@@ -1,0 +1,20 @@
+.fieldDialog {
+    width: var(--field-dialog-width);
+    max-width: 100%;
+}
+
+.fieldDialog-content > .iDialogContent-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    min-width: 0;
+    max-width: none;
+}
+
+.iOverlay.fieldDialog-over {
+    background: transparent;
+}
+
+.fieldDialog-over > .fieldDialog {
+    position: fixed;
+}

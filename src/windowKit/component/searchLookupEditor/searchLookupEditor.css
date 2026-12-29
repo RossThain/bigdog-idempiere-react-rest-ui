@@ -1,0 +1,18 @@
+.searchLookupEditor {
+    position: relative;
+    width: 100%;
+}
+
+/* As ZK's search editor: the text box keeps its whole border, and the button sits inside its
+   right end, so the box's border (and its focus and mandatory colours) goes round both. */
+.searchLookupEditor > .fieldEditor {
+    width: 100%;
+    padding-right: var(--lookup-button-width);
+}
+
+.searchLookupEditor > .lookupSearchButton {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+}

@@ -1,0 +1,27 @@
+.exportDialog {
+    width: var(--export-dialog-width);
+    max-width: 100%;
+}
+
+.exportDialog-content > .iDialogContent-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    max-width: none;
+}
+
+.exportDialog-type {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.exportDialog-type > .iSelector {
+    flex: 1;
+}
+
+.exportDialog-choice {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}

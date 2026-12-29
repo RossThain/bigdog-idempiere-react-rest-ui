@@ -1,0 +1,26 @@
+.shellHeader {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    flex-shrink: 0;
+    box-sizing: border-box;
+    height: var(--shell-header-height);
+    padding: var(--shell-header-padding);
+    background: var(--shell-header-bg);
+    color: var(--shell-header-text);
+    border-bottom: 1px solid var(--shell-header-border);
+}
+
+.shellHeader-left {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding-left: var(--spacing-xs);
+}
+
+.shellHeader-tools {
+    display: flex;
+    align-items: center;
+    gap: var(--shell-header-tools-gap);
+}

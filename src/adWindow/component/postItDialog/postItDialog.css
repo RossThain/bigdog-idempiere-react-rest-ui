@@ -1,0 +1,24 @@
+/* As ZK's: the note 700px wide, 500px high, no bigger than the screen. */
+.postItDialog {
+    max-width: 100%;
+}
+
+.postItDialog-content > .iDialogContent-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    max-width: none;
+    max-height: none;
+}
+
+.postItDialog-text {
+    box-sizing: border-box;
+    width: var(--note-dialog-text-width);
+    max-width: 90vw;
+    height: var(--note-dialog-text-height);
+    max-height: 60vh;
+}
+
+.postItDialog-status {
+    margin-top: var(--spacing-sm);
+}

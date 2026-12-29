@@ -1,0 +1,123 @@
+/* As ZK's help window: nearly the whole screen, scrolling inside. */
+.helpDialog {
+    display: flex;
+    flex-direction: column;
+    width: var(--help-dialog-width);
+    height: var(--help-dialog-height);
+}
+
+.helpDialog-body {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+}
+
+.helpDialog h3, .helpDialog h4, .helpDialog h5, .helpDialog p {
+    margin: 0;
+}
+
+.helpDialog-help {
+    white-space: pre-line;
+}
+
+.helpDialog-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    padding: var(--help-dialog-header-padding);
+}
+
+.helpDialog-title {
+    color: var(--help-dialog-title-color);
+}
+
+.helpDialog-tabsHeading, .helpDialog-fieldName {
+    color: var(--help-dialog-tabs-color);
+}
+
+/* The tabs on the left, a fifth of the width; their help on the right. */
+.helpDialog-content {
+    display: grid;
+    grid-template-columns: 1fr 4fr;
+    border-top: 1px solid var(--help-dialog-border-color);
+}
+
+.helpDialog-tabList {
+    margin: 0;
+    padding: var(--help-dialog-section-padding);
+    list-style: none;
+}
+
+.helpDialog-tabList a {
+    color: var(--help-dialog-left-link-color);
+    text-decoration: none;
+}
+
+.helpDialog-tabs {
+    border-left: 1px solid var(--help-dialog-border-color);
+    padding: var(--help-dialog-tabs-padding);
+}
+
+.helpDialog-tabs a {
+    color: var(--help-dialog-link-color);
+}
+
+.helpDialog-tabs a:hover {
+    text-decoration: none;
+}
+
+.helpDialog-tab {
+    border-bottom: 1px solid var(--help-dialog-border-color);
+}
+
+.helpDialog-tabHeader {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    align-items: center;
+    background: var(--help-dialog-tab-header-bg);
+}
+
+.helpDialog-tabName {
+    padding: var(--help-dialog-tab-name-padding);
+    color: var(--help-dialog-tab-name-color);
+}
+
+.helpDialog-tabDescription {
+    padding: var(--help-dialog-tab-description-padding);
+}
+
+.helpDialog-tabHelp {
+    padding: var(--help-dialog-section-padding);
+}
+
+.helpDialog-fields {
+    border-bottom: 1px solid var(--help-dialog-border-color);
+    color: var(--help-dialog-fields-color);
+    padding: var(--help-dialog-section-padding);
+}
+
+.helpDialog-fieldLinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+.helpDialog-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    border-bottom: 1px solid var(--help-dialog-border-color);
+    padding: var(--help-dialog-section-padding);
+}
+
+/* On a phone the list of tabs is above their help. */
+@media (max-width: 700px) {
+    .helpDialog-content,
+    .helpDialog-tabHeader {
+        grid-template-columns: 1fr;
+    }
+
+    .helpDialog-tabs {
+        border-left: 0;
+    }
+}

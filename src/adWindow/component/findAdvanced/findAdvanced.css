@@ -1,0 +1,50 @@
+/* As ZK's advanced panel: its toolbar, then the rows. The Find panel's fields area scrolls them;
+   they don't scroll on their own, so a dropdown's list can open below the last row, over the space
+   the fields area keeps (a scrolling box cuts off whatever overflows it, whatever its z-index). */
+.findAdvanced-toolbar {
+    padding: var(--window-find-padding);
+}
+
+/* ZK's column widths: fixed for the joins, brackets and operator, shares of the rest for the others. */
+.findAdvanced-table.iTable {
+    table-layout: fixed;
+    width: 100%;
+    min-width: var(--window-find-advanced-min-width);
+    /* ZK's advanced panel is a listbox: its chosen row is blue, as the info window's. */
+    --table-row-selected-bg: var(--window-find-advanced-row-selected-bg);
+}
+
+.findAdvanced-table .iTableCell {
+    padding: var(--window-find-advanced-cell-padding);
+    /* Its cells hold editors, not text: a dropdown's list opens below its box, so it isn't cut
+       off at the cell's edge as the table's text is. */
+    overflow: visible;
+    max-width: none;
+}
+
+.findAdvanced-table .iSelector,
+.findAdvanced-table .iInput,
+.findAdvanced-table .searchLookupEditor {
+    width: 100%;
+}
+
+.findAdvanced-andOr {
+    width: var(--window-find-advanced-and-or-width);
+}
+
+.findAdvanced-bracket {
+    width: var(--window-find-advanced-bracket-width);
+    text-align: center;
+}
+
+.findAdvanced-field {
+    width: var(--window-find-advanced-field-width);
+}
+
+.findAdvanced-operator {
+    width: var(--window-find-advanced-operator-width);
+}
+
+.findAdvanced-value {
+    width: var(--window-find-advanced-value-width);
+}

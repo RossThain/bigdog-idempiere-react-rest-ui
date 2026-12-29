@@ -1,0 +1,26 @@
+/* As a check box, but round, with a dot when selected. */
+.iRadio {
+    appearance: none;
+    margin: 0;
+    height: var(--checkbox-size);
+    width: var(--checkbox-size);
+
+    cursor: pointer;
+    background-color: var(--input-bg);
+    border: 1px solid var(--checkbox-border);
+    border-radius: 50%;
+}
+
+.iRadio:hover {
+    border-color: var(--checkbox-border-hover);
+}
+
+.iRadio:checked {
+    background-image: radial-gradient(closest-side, var(--checkbox-checked-bg) 72%, transparent 76%);
+    border-color: var(--checkbox-checked-bg);
+}
+
+.iRadio:disabled {
+    opacity: 0.5;
+    cursor: default;
+}

@@ -1,0 +1,19 @@
+.binaryDialog {
+    width: var(--media-dialog-width);
+}
+
+.binaryDialog-tools {
+    display: flex;
+    gap: var(--spacing-xs);
+}
+
+.binaryDialog-preview {
+    display: flex;
+    align-items: flex-start;
+    height: var(--media-dialog-preview-height);
+}
+
+.binaryDialog-preview > img {
+    max-width: 100%;
+    max-height: 100%;
+}

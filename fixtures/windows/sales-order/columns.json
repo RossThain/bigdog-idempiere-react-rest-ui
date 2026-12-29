@@ -1,0 +1,6783 @@
+{
+  "page-count": 1,
+  "records-size": 1000,
+  "skip-records": 0,
+  "row-count": 193,
+  "records": [
+    {
+      "id": 2161,
+      "uid": "58a2a4a3-3b74-4b2b-a05f-85a3ba4cc7d7",
+      "ColumnName": "C_Order_ID",
+      "FieldLength": 22,
+      "IsKey": true,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 13,
+        "identifier": "ID",
+        "model-name": "ad_reference"
+      },
+      "Callout": "org.compiere.model.CalloutOrder.priceListReadOnly",
+      "IsUpdateable": false,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2162,
+      "uid": "d5a1c6b1-9af9-487e-801a-f33bdc7bcafd",
+      "AD_Val_Rule_ID": {
+        "propertyLabel": "Dynamic Validation",
+        "id": 129,
+        "identifier": "AD_Client Trx Security validation",
+        "model-name": "ad_val_rule"
+      },
+      "ColumnName": "AD_Client_ID",
+      "DefaultValue": "@#AD_Client_ID@",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 19,
+        "identifier": "Table Direct",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": false,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2163,
+      "uid": "23791ef0-0fb5-4d2c-b46c-735430654796",
+      "AD_Val_Rule_ID": {
+        "propertyLabel": "Dynamic Validation",
+        "id": 130,
+        "identifier": "AD_Org Trx Security validation",
+        "model-name": "ad_val_rule"
+      },
+      "ColumnName": "AD_Org_ID",
+      "DefaultValue": "@#AD_Org_ID@",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 19,
+        "identifier": "Table Direct",
+        "model-name": "ad_reference"
+      },
+      "Callout": "org.compiere.model.CalloutOrder.organization",
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2164,
+      "uid": "5d0212b9-e668-404a-a668-c6bba9b03cb0",
+      "ColumnName": "IsActive",
+      "DefaultValue": "Y",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 20,
+        "identifier": "Yes-No",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2169,
+      "uid": "c334f1f0-274a-44ce-8e27-52e2ea3f44d4",
+      "ColumnName": "DocumentNo",
+      "FieldLength": 30,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": true,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 10,
+        "identifier": "String",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": false,
+      "IsSelectionColumn": true,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2170,
+      "uid": "c0cd1638-8013-44fa-8fc7-12f514ee73b6",
+      "ColumnName": "DocStatus",
+      "DefaultValue": "DR",
+      "FieldLength": 2,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 17,
+        "identifier": "List",
+        "model-name": "ad_reference"
+      },
+      "AD_Reference_Value_ID": {
+        "propertyLabel": "Reference Key",
+        "id": 131,
+        "identifier": "_Document Status",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2171,
+      "uid": "31c4e3aa-c43a-428a-bd10-0fe2c5cd7fdc",
+      "ColumnName": "DocAction",
+      "DefaultValue": "CO",
+      "FieldLength": 2,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 28,
+        "identifier": "Button",
+        "model-name": "ad_reference"
+      },
+      "AD_Reference_Value_ID": {
+        "propertyLabel": "Reference Key",
+        "id": 135,
+        "identifier": "_Document Action",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "AD_Process_ID": {
+        "propertyLabel": "Process",
+        "id": 104,
+        "identifier": "Process Order_C_Order Process",
+        "model-name": "ad_process"
+      },
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "B",
+        "identifier": "Both",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2172,
+      "uid": "dfcf4c6c-b1c0-491b-9e17-c6f4321ec222",
+      "AD_Val_Rule_ID": {
+        "propertyLabel": "Dynamic Validation",
+        "id": 200096,
+        "identifier": "C_DocType PO or SO",
+        "model-name": "ad_val_rule"
+      },
+      "ColumnName": "C_DocType_ID",
+      "DefaultValue": "0",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 19,
+        "identifier": "Table Direct",
+        "model-name": "ad_reference"
+      },
+      "AD_Reference_Value_ID": {
+        "propertyLabel": "Reference Key",
+        "id": 170,
+        "identifier": "C_DocType",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": false,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2173,
+      "uid": "6aab2e7c-9388-4e56-b1a9-f7b4a06b6c8a",
+      "AD_Val_Rule_ID": {
+        "propertyLabel": "Dynamic Validation",
+        "id": 133,
+        "identifier": "C_DocTypeTarget PO or SO",
+        "model-name": "ad_val_rule"
+      },
+      "ColumnName": "C_DocTypeTarget_ID",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 18,
+        "identifier": "Table",
+        "model-name": "ad_reference"
+      },
+      "AD_Reference_Value_ID": {
+        "propertyLabel": "Reference Key",
+        "id": 170,
+        "identifier": "C_DocType",
+        "model-name": "ad_reference"
+      },
+      "Callout": "org.compiere.model.CalloutOrder.docType",
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2174,
+      "uid": "2b3f188e-b9bf-4b4f-90bc-c6431792ee86",
+      "ColumnName": "Description",
+      "FieldLength": 255,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 14,
+        "identifier": "Text",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": true,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": true,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2175,
+      "uid": "2f108eee-c596-4e3b-b3a8-aee42d2f160e",
+      "ColumnName": "IsApproved",
+      "DefaultValue": "N",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 20,
+        "identifier": "Yes-No",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": false,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2176,
+      "uid": "4824ca22-62bb-49bb-8f8d-36d3d9224407",
+      "ColumnName": "IsCreditApproved",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 20,
+        "identifier": "Yes-No",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": false,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2177,
+      "uid": "9d65afec-c6dd-49d7-b9db-eb35fbecd0a4",
+      "ColumnName": "IsDelivered",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 20,
+        "identifier": "Yes-No",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": false,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2178,
+      "uid": "abc3348f-0d28-4556-858b-040dead60a22",
+      "ColumnName": "IsInvoiced",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 20,
+        "identifier": "Yes-No",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": false,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2179,
+      "uid": "836cf819-1594-4756-acf3-940326845292",
+      "ColumnName": "IsPrinted",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 20,
+        "identifier": "Yes-No",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": false,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2180,
+      "uid": "05198e49-11f6-4b35-afc5-1898815486ec",
+      "ColumnName": "IsTransferred",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 20,
+        "identifier": "Yes-No",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": false,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2181,
+      "uid": "6f007980-558f-4a4a-93d5-0e4d24a39db7",
+      "ColumnName": "DateOrdered",
+      "DefaultValue": "@#Date@",
+      "FieldLength": 7,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": true,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 15,
+        "identifier": "Date",
+        "model-name": "ad_reference"
+      },
+      "Callout": "org.compiere.model.CalloutEngine.dateAcct; org.compiere.model.CalloutOrder.priceList",
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2182,
+      "uid": "09483993-bc53-4358-b69b-611f9c1a93f7",
+      "ColumnName": "DatePromised",
+      "FieldLength": 7,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 15,
+        "identifier": "Date",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "MandatoryLogic": "@ISSOTrx@ = 'Y'",
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2183,
+      "uid": "b0da4c21-8daa-4886-a8b3-326894f09683",
+      "ColumnName": "DateAcct",
+      "DefaultValue": "@#Date@",
+      "FieldLength": 7,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 15,
+        "identifier": "Date",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2186,
+      "uid": "41204a7a-00e9-4282-84e9-0e426175b494",
+      "AD_Val_Rule_ID": {
+        "propertyLabel": "Dynamic Validation",
+        "id": 200025,
+        "identifier": "AD_User - SalesRep",
+        "model-name": "ad_val_rule"
+      },
+      "ColumnName": "SalesRep_ID",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 18,
+        "identifier": "Table",
+        "model-name": "ad_reference"
+      },
+      "AD_Reference_Value_ID": {
+        "propertyLabel": "Reference Key",
+        "id": 110,
+        "identifier": "AD_User",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": true,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2187,
+      "uid": "2cfda86f-ec8d-4146-a86f-2291d7fc3b20",
+      "AD_Val_Rule_ID": {
+        "propertyLabel": "Dynamic Validation",
+        "id": 52098,
+        "identifier": "Payment Term based on IsSOTrx",
+        "model-name": "ad_val_rule"
+      },
+      "ColumnName": "C_PaymentTerm_ID",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 19,
+        "identifier": "Table Direct",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2191,
+      "uid": "6595857d-29c1-4b71-b2b4-eb003ad2f96c",
+      "ColumnName": "C_Currency_ID",
+      "DefaultValue": "@C_Currency_ID@",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 19,
+        "identifier": "Table Direct",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": false,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2192,
+      "uid": "b054a714-51fe-491f-9fa6-f3a8fa2e1f24",
+      "ColumnName": "InvoiceRule",
+      "DefaultValue": "I",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 17,
+        "identifier": "List",
+        "model-name": "ad_reference"
+      },
+      "AD_Reference_Value_ID": {
+        "propertyLabel": "Reference Key",
+        "id": 150,
+        "identifier": "C_Order InvoiceRule",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2195,
+      "uid": "73249d10-95ac-484b-8d66-2ffada29d574",
+      "ColumnName": "FreightAmt",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 12,
+        "identifier": "Amount",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2196,
+      "uid": "b21b7da6-0797-40d4-ab7a-8f157114fb9f",
+      "ColumnName": "DeliveryViaRule",
+      "DefaultValue": "P",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 17,
+        "identifier": "List",
+        "model-name": "ad_reference"
+      },
+      "AD_Reference_Value_ID": {
+        "propertyLabel": "Reference Key",
+        "id": 152,
+        "identifier": "C_Order DeliveryViaRule",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2197,
+      "uid": "620cfb48-96f6-493a-983f-33cefed0b9f5",
+      "ColumnName": "M_Shipper_ID",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 18,
+        "identifier": "Table",
+        "model-name": "ad_reference"
+      },
+      "AD_Reference_Value_ID": {
+        "propertyLabel": "Reference Key",
+        "id": 200037,
+        "identifier": "M_Shipper",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "MandatoryLogic": "@DeliveryViaRule@='T'",
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2198,
+      "uid": "ffcffd33-4795-45d3-bb89-fb2e524e6fbc",
+      "ColumnName": "PriorityRule",
+      "DefaultValue": "5",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 17,
+        "identifier": "List",
+        "model-name": "ad_reference"
+      },
+      "AD_Reference_Value_ID": {
+        "propertyLabel": "Reference Key",
+        "id": 154,
+        "identifier": "_PriorityRule",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2200,
+      "uid": "6d961ce5-124c-4929-ac76-84944ce49b1c",
+      "ColumnName": "TotalLines",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 12,
+        "identifier": "Amount",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": false,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2201,
+      "uid": "ca406cda-d315-4db1-9cbb-6a2305bb3d29",
+      "ColumnName": "GrandTotal",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 12,
+        "identifier": "Amount",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": false,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2202,
+      "uid": "80c3110e-294c-49de-bcbf-9c73f919a701",
+      "AD_Val_Rule_ID": {
+        "propertyLabel": "Dynamic Validation",
+        "id": 189,
+        "identifier": "M_Warehouse Org",
+        "model-name": "ad_val_rule"
+      },
+      "ColumnName": "M_Warehouse_ID",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 19,
+        "identifier": "Table Direct",
+        "model-name": "ad_reference"
+      },
+      "Callout": "org.compiere.model.CalloutOrder.warehouse",
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "ReadOnlyLogic": "@IsDropShip@=Y",
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2204,
+      "uid": "ba0c9a0f-bb7a-45e4-aa74-4e3ef0ead6d8",
+      "AD_Val_Rule_ID": {
+        "propertyLabel": "Dynamic Validation",
+        "id": 271,
+        "identifier": "M_PriceList is SO/PO",
+        "model-name": "ad_val_rule"
+      },
+      "ColumnName": "M_PriceList_ID",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 19,
+        "identifier": "Table Direct",
+        "model-name": "ad_reference"
+      },
+      "Callout": "org.compiere.model.CalloutOrder.priceList",
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2205,
+      "uid": "c3ab23dd-49f6-4727-8481-6429e062c3ab",
+      "ColumnName": "C_OrderLine_ID",
+      "FieldLength": 22,
+      "IsKey": true,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 13,
+        "identifier": "ID",
+        "model-name": "ad_reference"
+      },
+      "Callout": "org.compiere.model.CalloutOrder.navigateOrderLine",
+      "IsUpdateable": false,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2206,
+      "uid": "e0d149a2-0657-456c-a360-ef5a1dc09e12",
+      "AD_Val_Rule_ID": {
+        "propertyLabel": "Dynamic Validation",
+        "id": 129,
+        "identifier": "AD_Client Trx Security validation",
+        "model-name": "ad_val_rule"
+      },
+      "ColumnName": "AD_Client_ID",
+      "DefaultValue": "@AD_Client_ID@",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 19,
+        "identifier": "Table Direct",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": false,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2207,
+      "uid": "07080873-aa91-4328-963d-675dda7306ac",
+      "AD_Val_Rule_ID": {
+        "propertyLabel": "Dynamic Validation",
+        "id": 130,
+        "identifier": "AD_Org Trx Security validation",
+        "model-name": "ad_val_rule"
+      },
+      "ColumnName": "AD_Org_ID",
+      "DefaultValue": "@AD_Org_ID@",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 19,
+        "identifier": "Table Direct",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2208,
+      "uid": "dff8134f-3970-4a3b-a424-182cd58fbf29",
+      "ColumnName": "IsActive",
+      "DefaultValue": "Y",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 20,
+        "identifier": "Yes-No",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2213,
+      "uid": "c4996f89-eb16-4f77-b10c-014790c47c33",
+      "ColumnName": "C_Order_ID",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": true,
+      "IsMandatory": true,
+      "IsIdentifier": true,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 30,
+        "identifier": "Search",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": false,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2214,
+      "uid": "b5538084-cfe7-4ac7-b0df-e8a9d6e322ab",
+      "ColumnName": "Line",
+      "DefaultValue": "@SQL=SELECT COALESCE(MAX(Line),0)+10 AS DefaultValue FROM C_OrderLine WHERE C_Order_ID=@C_Order_ID@",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": true,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 11,
+        "identifier": "Integer",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2216,
+      "uid": "5d024d21-1a84-4028-9252-19a819389810",
+      "ColumnName": "DateOrdered",
+      "DefaultValue": "@DateOrdered@",
+      "FieldLength": 7,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 15,
+        "identifier": "Date",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2217,
+      "uid": "dcde9096-a473-4290-bf47-35f1b5d6fdc0",
+      "ColumnName": "DatePromised",
+      "DefaultValue": "@DatePromised@",
+      "FieldLength": 7,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 15,
+        "identifier": "Date",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2218,
+      "uid": "df7314fc-c377-4010-bf7f-06b8f1001328",
+      "ColumnName": "DateDelivered",
+      "FieldLength": 7,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 15,
+        "identifier": "Date",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": false,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2219,
+      "uid": "d6d5fc2c-aafa-4a22-941d-ad8920e1f91e",
+      "ColumnName": "DateInvoiced",
+      "FieldLength": 7,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 15,
+        "identifier": "Date",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": false,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2220,
+      "uid": "6cfe9e72-e258-4067-ab7b-c17eb99237b6",
+      "ColumnName": "Description",
+      "FieldLength": 255,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 14,
+        "identifier": "Text",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": true,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": true,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2221,
+      "uid": "e68bbdfd-d174-475d-a98d-8a9b0e3518e7",
+      "AD_Val_Rule_ID": {
+        "propertyLabel": "Dynamic Validation",
+        "id": 231,
+        "identifier": "M_Product (Trx)",
+        "model-name": "ad_val_rule"
+      },
+      "ColumnName": "M_Product_ID",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 30,
+        "identifier": "Search",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "ReadOnlyLogic": "@S_ResourceAssignment_ID@!0 | @C_Charge_ID@!0",
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2222,
+      "uid": "119c61aa-9c43-43c2-8676-7645c4687d09",
+      "AD_Val_Rule_ID": {
+        "propertyLabel": "Dynamic Validation",
+        "id": 1000000,
+        "identifier": "C_UOM Product Options (Only Product Conversion)",
+        "model-name": "ad_val_rule"
+      },
+      "ColumnName": "C_UOM_ID",
+      "DefaultValue": "@#C_UOM_ID@",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 19,
+        "identifier": "Table Direct",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2223,
+      "uid": "0634f099-9033-4634-8a5c-af3d629ecfe0",
+      "AD_Val_Rule_ID": {
+        "propertyLabel": "Dynamic Validation",
+        "id": 189,
+        "identifier": "M_Warehouse Org",
+        "model-name": "ad_val_rule"
+      },
+      "ColumnName": "M_Warehouse_ID",
+      "DefaultValue": "@M_Warehouse_ID@",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 18,
+        "identifier": "Table",
+        "model-name": "ad_reference"
+      },
+      "AD_Reference_Value_ID": {
+        "propertyLabel": "Reference Key",
+        "id": 197,
+        "identifier": "M_Warehouse of Client",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "ReadOnlyLogic": "@OrderType@!'SO'",
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2224,
+      "uid": "7960a44c-fcdf-43b9-bffa-5dccdea3ed52",
+      "ColumnName": "QtyOrdered",
+      "DefaultValue": "1",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 29,
+        "identifier": "Quantity",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2225,
+      "uid": "63a473e9-5323-47b7-b6e9-58e2f1dd5c44",
+      "ColumnName": "QtyReserved",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 29,
+        "identifier": "Quantity",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": false,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2226,
+      "uid": "bc40001b-5782-4af6-971a-bd9720631bac",
+      "ColumnName": "QtyDelivered",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 29,
+        "identifier": "Quantity",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": false,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2227,
+      "uid": "d963843c-023a-4676-9c2f-3834fc1be5c1",
+      "ColumnName": "QtyInvoiced",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 29,
+        "identifier": "Quantity",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": false,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2229,
+      "uid": "7f69e9cf-40ee-469e-b2a1-332ecadf0121",
+      "ColumnName": "M_Shipper_ID",
+      "DefaultValue": "@M_Shipper_ID@",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 18,
+        "identifier": "Table",
+        "model-name": "ad_reference"
+      },
+      "AD_Reference_Value_ID": {
+        "propertyLabel": "Reference Key",
+        "id": 200037,
+        "identifier": "M_Shipper",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2230,
+      "uid": "c4e7500c-9ec0-4c72-a8d7-9983871756e9",
+      "ColumnName": "C_Currency_ID",
+      "DefaultValue": "@C_Currency_ID@",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 19,
+        "identifier": "Table Direct",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": false,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2231,
+      "uid": "4d537640-ed2f-4845-9081-9989136ccaee",
+      "ColumnName": "PriceList",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 37,
+        "identifier": "Costs+Prices",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2232,
+      "uid": "545caf2c-e794-4988-9ae3-eafa1d01f3f2",
+      "ColumnName": "PriceActual",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 37,
+        "identifier": "Costs+Prices",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": false,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2235,
+      "uid": "2552294c-1370-4e01-bc2d-2223e4a1fb9b",
+      "ColumnName": "C_Tax_ID",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 19,
+        "identifier": "Table Direct",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2453,
+      "uid": "adc88552-7f3b-4d3a-98a0-09e04606e89d",
+      "ColumnName": "Processing",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 28,
+        "identifier": "Button",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "AD_Process_ID": {
+        "propertyLabel": "Process",
+        "id": 104,
+        "identifier": "Process Order_C_Order Process",
+        "model-name": "ad_process"
+      },
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "Y",
+        "identifier": "Toolbar",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2454,
+      "uid": "e5d8c338-eca4-4ec8-acdc-1a9c8be08cdb",
+      "AD_Val_Rule_ID": {
+        "propertyLabel": "Dynamic Validation",
+        "id": 236,
+        "identifier": "C_Campaign (Trx)",
+        "model-name": "ad_val_rule"
+      },
+      "ColumnName": "C_Campaign_ID",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 19,
+        "identifier": "Table Direct",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2762,
+      "uid": "63fc548f-9c25-4864-bdbd-17ad4beeb8ca",
+      "AD_Val_Rule_ID": {
+        "propertyLabel": "Dynamic Validation",
+        "id": 230,
+        "identifier": "C_BPartner (Trx)",
+        "model-name": "ad_val_rule"
+      },
+      "ColumnName": "C_BPartner_ID",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 30,
+        "identifier": "Search",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": true,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2763,
+      "uid": "8b430d16-c194-4655-9d0d-4c8076c29fd9",
+      "AD_Val_Rule_ID": {
+        "propertyLabel": "Dynamic Validation",
+        "id": 1000001,
+        "identifier": "c_order Ship Contact",
+        "model-name": "ad_val_rule"
+      },
+      "ColumnName": "AD_User_ID",
+      "DefaultValue": "-1",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 19,
+        "identifier": "Table Direct",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 2764,
+      "uid": "19e80c73-13fe-4c3b-b413-8c1c13a79bc6",
+      "AD_Val_Rule_ID": {
+        "propertyLabel": "Dynamic Validation",
+        "id": 230,
+        "identifier": "C_BPartner (Trx)",
+        "model-name": "ad_val_rule"
+      },
+      "ColumnName": "C_BPartner_ID",
+      "DefaultValue": "@SQL=SELECT C_BPartner_ID AS DefaultValue FROM C_Order WHERE C_Order_ID=@C_Order_ID:0@",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 30,
+        "identifier": "Search",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": false,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 3045,
+      "uid": "2b78dee0-5681-4356-a667-1e1389eff14a",
+      "ColumnName": "POReference",
+      "FieldLength": 20,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 10,
+        "identifier": "String",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": true,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 3046,
+      "uid": "4d55cca8-26ea-46ca-a1ab-fd1106345725",
+      "ColumnName": "C_Charge_ID",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 18,
+        "identifier": "Table",
+        "model-name": "ad_reference"
+      },
+      "AD_Reference_Value_ID": {
+        "propertyLabel": "Reference Key",
+        "id": 200,
+        "identifier": "C_Charge",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 3047,
+      "uid": "ebb8d034-0dc0-4411-be0d-6fb97b346fbc",
+      "ColumnName": "ChargeAmt",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 12,
+        "identifier": "Amount",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 3049,
+      "uid": "74922ac6-a4fd-4126-af3a-54a3b2595130",
+      "ColumnName": "FreightAmt",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 12,
+        "identifier": "Amount",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 3050,
+      "uid": "1a6a969c-5b4f-4fed-82eb-c63d66ebcc23",
+      "AD_Val_Rule_ID": {
+        "propertyLabel": "Dynamic Validation",
+        "id": 52030,
+        "identifier": "C_Charge by Doc Type Target",
+        "model-name": "ad_val_rule"
+      },
+      "ColumnName": "C_Charge_ID",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 19,
+        "identifier": "Table Direct",
+        "model-name": "ad_reference"
+      },
+      "Callout": "org.compiere.model.CalloutOrder.charge",
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "ReadOnlyLogic": "@M_Product_ID@!0",
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 3348,
+      "uid": "e8033ac5-4cc8-42c6-81c2-8159795e31a8",
+      "AD_Val_Rule_ID": {
+        "propertyLabel": "Dynamic Validation",
+        "id": 129,
+        "identifier": "AD_Client Trx Security validation",
+        "model-name": "ad_val_rule"
+      },
+      "ColumnName": "AD_Client_ID",
+      "DefaultValue": "@AD_Client_ID@",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 19,
+        "identifier": "Table Direct",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": false,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 3349,
+      "uid": "afa31e2d-3161-4aa8-9854-0bfa680d37ac",
+      "AD_Val_Rule_ID": {
+        "propertyLabel": "Dynamic Validation",
+        "id": 130,
+        "identifier": "AD_Org Trx Security validation",
+        "model-name": "ad_val_rule"
+      },
+      "ColumnName": "AD_Org_ID",
+      "DefaultValue": "@AD_Org_ID@",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 19,
+        "identifier": "Table Direct",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": false,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 3350,
+      "uid": "3f26682f-1009-4dc3-9448-bef1de15bf4d",
+      "ColumnName": "IsActive",
+      "DefaultValue": "Y",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 20,
+        "identifier": "Yes-No",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 3355,
+      "uid": "12c19b6b-cdc1-4d9d-956d-efad324dfbfb",
+      "ColumnName": "C_Order_ID",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": true,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 30,
+        "identifier": "Search",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": false,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 3356,
+      "uid": "48cb56a2-3a03-4ee7-8880-040f83cef629",
+      "ColumnName": "C_Tax_ID",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": true,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 19,
+        "identifier": "Table Direct",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": false,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 3398,
+      "uid": "0d2cc897-e169-4be1-8fa6-178bbb2bbb46",
+      "ColumnName": "Processed",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 20,
+        "identifier": "Yes-No",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": false,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 3400,
+      "uid": "d85e787d-2aef-478a-b90c-1d99be3404a1",
+      "AD_Val_Rule_ID": {
+        "propertyLabel": "Dynamic Validation",
+        "id": 167,
+        "identifier": "C_BPartner_Loc Ship To",
+        "model-name": "ad_val_rule"
+      },
+      "ColumnName": "C_BPartner_Location_ID",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 19,
+        "identifier": "Table Direct",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 3402,
+      "uid": "79dfb12e-1f3c-4c7a-a92b-376ae9ec56a2",
+      "AD_Val_Rule_ID": {
+        "propertyLabel": "Dynamic Validation",
+        "id": 227,
+        "identifier": "C_Project of BPartner",
+        "model-name": "ad_val_rule"
+      },
+      "ColumnName": "C_Project_ID",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 19,
+        "identifier": "Table Direct",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 3403,
+      "uid": "56768d2c-8b79-4565-8973-44932f9cb1a8",
+      "AD_Val_Rule_ID": {
+        "propertyLabel": "Dynamic Validation",
+        "id": 235,
+        "identifier": "C_Activity (Trx)",
+        "model-name": "ad_val_rule"
+      },
+      "ColumnName": "C_Activity_ID",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 19,
+        "identifier": "Table Direct",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 3404,
+      "uid": "5a7ce7d4-99fe-4bca-bcde-ebafecd2de51",
+      "AD_Val_Rule_ID": {
+        "propertyLabel": "Dynamic Validation",
+        "id": 167,
+        "identifier": "C_BPartner_Loc Ship To",
+        "model-name": "ad_val_rule"
+      },
+      "ColumnName": "C_BPartner_Location_ID",
+      "DefaultValue": "@C_BPartner_Location_ID@",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 19,
+        "identifier": "Table Direct",
+        "model-name": "ad_reference"
+      },
+      "Callout": "org.compiere.model.CalloutOrder.tax",
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 3718,
+      "uid": "74569d8c-5448-476e-a393-e4b81b10d89c",
+      "ColumnName": "IsSOTrx",
+      "DefaultValue": "@IsSOTrx@",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 20,
+        "identifier": "Yes-No",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 3719,
+      "uid": "ce8b728d-1ac9-4c29-a1ac-b0b3134be2f3",
+      "ColumnName": "DatePrinted",
+      "FieldLength": 7,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 15,
+        "identifier": "Date",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 3721,
+      "uid": "23120b57-3676-4ead-a406-fd1b7948d403",
+      "ColumnName": "DeliveryRule",
+      "DefaultValue": "F",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 17,
+        "identifier": "List",
+        "model-name": "ad_reference"
+      },
+      "AD_Reference_Value_ID": {
+        "propertyLabel": "Reference Key",
+        "id": 151,
+        "identifier": "C_Order DeliveryRule",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 3722,
+      "uid": "e4c3e3f3-83ae-42c9-8691-de59d7e96461",
+      "ColumnName": "FreightCostRule",
+      "DefaultValue": "I",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 17,
+        "identifier": "List",
+        "model-name": "ad_reference"
+      },
+      "AD_Reference_Value_ID": {
+        "propertyLabel": "Reference Key",
+        "id": 153,
+        "identifier": "C_Order FreightCostRule",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 3723,
+      "uid": "21688a26-6372-45f4-85e8-0d7a49bfdacd",
+      "ColumnName": "LineNetAmt",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": true,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 12,
+        "identifier": "Amount",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": false,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 3766,
+      "uid": "4e004d83-dcdc-41a1-aee4-36c86f94ff40",
+      "ColumnName": "TaxBaseAmt",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 12,
+        "identifier": "Amount",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": false,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 3767,
+      "uid": "4e63a6d8-3282-47a8-acdb-ee1be6766c82",
+      "ColumnName": "TaxAmt",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 12,
+        "identifier": "Amount",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": false,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 4019,
+      "uid": "2e83d26f-617f-43a7-8cfc-e0205891550c",
+      "ColumnName": "PaymentRule",
+      "DefaultValue": "B",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 200012,
+        "identifier": "Payment",
+        "model-name": "ad_reference"
+      },
+      "AD_Reference_Value_ID": {
+        "propertyLabel": "Reference Key",
+        "id": 195,
+        "identifier": "_Payment Rule",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "ReadOnlyLogic": "@OrderType@='WP'",
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": true,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 4022,
+      "uid": "88e897d1-ffad-4fab-8751-875c77323fae",
+      "ColumnName": "PriceLimit",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 37,
+        "identifier": "Costs+Prices",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 4031,
+      "uid": "55e30ae2-89be-4dbc-afe1-f70cf4770510",
+      "ColumnName": "Discount",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 22,
+        "identifier": "Number",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 4298,
+      "uid": "10ec6f36-d3c4-47eb-bc09-6e9771fd8db6",
+      "ColumnName": "IsDiscountPrinted",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 20,
+        "identifier": "Yes-No",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 4650,
+      "uid": "fcbaf363-c246-4b6f-8b76-f804e7793193",
+      "ColumnName": "Posted",
+      "DefaultValue": "N",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 28,
+        "identifier": "Button",
+        "model-name": "ad_reference"
+      },
+      "AD_Reference_Value_ID": {
+        "propertyLabel": "Reference Key",
+        "id": 234,
+        "identifier": "_Posted Status",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 4651,
+      "uid": "e65e1f8f-0cf5-4e9e-86e7-c59549c36323",
+      "ColumnName": "IsTaxIncluded",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 20,
+        "identifier": "Yes-No",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 4699,
+      "uid": "ff6114fd-11e5-4d15-85b3-603cf181afbb",
+      "ColumnName": "IsSelected",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 20,
+        "identifier": "Yes-No",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 5348,
+      "uid": "17e9b02f-da50-4ce9-bb86-df7e6e14cfb4",
+      "ColumnName": "C_Payment_ID",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 30,
+        "identifier": "Search",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 5349,
+      "uid": "5736683b-e8fb-481b-84cd-0e2d010c66b5",
+      "ColumnName": "C_CashLine_ID",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 30,
+        "identifier": "Search",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 6775,
+      "uid": "766e091a-3b59-44ab-91a6-0b61ef27191e",
+      "ColumnName": "S_ResourceAssignment_ID",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 33,
+        "identifier": "Assignment",
+        "model-name": "ad_reference"
+      },
+      "Callout": "org.compiere.model.CalloutAssignment.product",
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "ReadOnlyLogic": "@C_Charge_ID@!0",
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 7812,
+      "uid": "21be4b9f-998d-4491-b385-6d26ac1b10b1",
+      "ColumnName": "Ref_OrderLine_ID",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 30,
+        "identifier": "Search",
+        "model-name": "ad_reference"
+      },
+      "AD_Reference_Value_ID": {
+        "propertyLabel": "Reference Key",
+        "id": 271,
+        "identifier": "C_OrderLine",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 8166,
+      "uid": "1f220ca1-daeb-4dad-be43-ac2b988819cb",
+      "ColumnName": "SendEMail",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 20,
+        "identifier": "Yes-No",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 8763,
+      "uid": "5b983030-4e3f-4f9e-90e6-9bda062e5eec",
+      "AD_Val_Rule_ID": {
+        "propertyLabel": "Dynamic Validation",
+        "id": 1000002,
+        "identifier": "c_order Bill Contact",
+        "model-name": "ad_val_rule"
+      },
+      "ColumnName": "Bill_User_ID",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 18,
+        "identifier": "Table",
+        "model-name": "ad_reference"
+      },
+      "AD_Reference_Value_ID": {
+        "propertyLabel": "Reference Key",
+        "id": 110,
+        "identifier": "AD_User",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 8764,
+      "uid": "cf8bd0e8-def6-4c86-9ff1-cbc053ac6de6",
+      "AD_Val_Rule_ID": {
+        "propertyLabel": "Dynamic Validation",
+        "id": 192,
+        "identifier": "C_BPartner Bill",
+        "model-name": "ad_val_rule"
+      },
+      "ColumnName": "Bill_BPartner_ID",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 30,
+        "identifier": "Search",
+        "model-name": "ad_reference"
+      },
+      "AD_Reference_Value_ID": {
+        "propertyLabel": "Reference Key",
+        "id": 138,
+        "identifier": "C_BPartner (Trx)",
+        "model-name": "ad_reference"
+      },
+      "Callout": "org.compiere.model.CalloutOrder.bPartnerBill",
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 8765,
+      "uid": "829e21f6-f248-45cf-8264-a256159f830e",
+      "ColumnName": "CopyFrom",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 28,
+        "identifier": "Button",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "AD_Process_ID": {
+        "propertyLabel": "Process",
+        "id": 211,
+        "identifier": "Copy Lines_C_Order CopyFrom",
+        "model-name": "ad_process"
+      },
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "Y",
+        "identifier": "Toolbar",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 8766,
+      "uid": "f10816ea-6b37-4c9f-8c73-bc5c916d7ff1",
+      "AD_Val_Rule_ID": {
+        "propertyLabel": "Dynamic Validation",
+        "id": 119,
+        "identifier": "C_BPartner_Loc BillTo - Bill BPartner",
+        "model-name": "ad_val_rule"
+      },
+      "ColumnName": "Bill_Location_ID",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 18,
+        "identifier": "Table",
+        "model-name": "ad_reference"
+      },
+      "AD_Reference_Value_ID": {
+        "propertyLabel": "Reference Key",
+        "id": 159,
+        "identifier": "C_BPartner Location",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 8767,
+      "uid": "8fb0e79c-e066-4582-ac15-2880180da3f5",
+      "ColumnName": "M_AttributeSetInstance_ID",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 35,
+        "identifier": "Product Attribute",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "ReadOnlyLogic": "@C_Charge_ID@!0",
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 8832,
+      "uid": "cfb1f182-f5d4-4494-84f5-835fc78890e3",
+      "ColumnName": "IsSelfService",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 20,
+        "identifier": "Yes-No",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 9331,
+      "uid": "6f6d9aa4-e047-413d-b3c3-9e9a3933ab36",
+      "ColumnName": "AD_OrgTrx_ID",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 18,
+        "identifier": "Table",
+        "model-name": "ad_reference"
+      },
+      "AD_Reference_Value_ID": {
+        "propertyLabel": "Reference Key",
+        "id": 130,
+        "identifier": "AD_Org (Trx)",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 9568,
+      "uid": "36136f59-c4bc-45dd-a902-ffaa7deb69db",
+      "ColumnName": "User2_ID",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 30,
+        "identifier": "Search",
+        "model-name": "ad_reference"
+      },
+      "AD_Reference_Value_ID": {
+        "propertyLabel": "Reference Key",
+        "id": 137,
+        "identifier": "Account_ID - User2",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 9569,
+      "uid": "4157730e-2e50-49ca-8b4d-1898694aca10",
+      "ColumnName": "User1_ID",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 30,
+        "identifier": "Search",
+        "model-name": "ad_reference"
+      },
+      "AD_Reference_Value_ID": {
+        "propertyLabel": "Reference Key",
+        "id": 134,
+        "identifier": "Account_ID - User1",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 9868,
+      "uid": "89c6c62a-69a8-4a27-acc4-be053c5e503e",
+      "ColumnName": "IsDescription",
+      "DefaultValue": "N",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 20,
+        "identifier": "Yes-No",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 10297,
+      "uid": "47d8705b-9d41-405b-aa2f-dc906408902f",
+      "ColumnName": "C_ConversionType_ID",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 19,
+        "identifier": "Table Direct",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 10924,
+      "uid": "56c22077-b29d-4896-b358-23e3598bca74",
+      "ColumnName": "Pay_Location_ID",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 13,
+        "identifier": "ID",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 10925,
+      "uid": "e35e4856-8dd2-415f-a634-7fa5617609e6",
+      "ColumnName": "Pay_BPartner_ID",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 13,
+        "identifier": "ID",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 10926,
+      "uid": "33f650b9-3fc9-4b3b-b7bb-5c289550be59",
+      "ColumnName": "Ref_Order_ID",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 30,
+        "identifier": "Search",
+        "model-name": "ad_reference"
+      },
+      "AD_Reference_Value_ID": {
+        "propertyLabel": "Reference Key",
+        "id": 290,
+        "identifier": "C_Order",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 11580,
+      "uid": "b1e23756-5004-4926-883b-aa51c05a0459",
+      "ColumnName": "IsDropShip",
+      "DefaultValue": "N",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 20,
+        "identifier": "Yes-No",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 12061,
+      "uid": "fe1fcb7b-d990-40c3-ad62-4271a6660aa1",
+      "ColumnName": "Processed",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 20,
+        "identifier": "Yes-No",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 12069,
+      "uid": "8a8ff055-224b-4f89-84fd-586537f06d71",
+      "ColumnName": "Processed",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 20,
+        "identifier": "Yes-No",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 12875,
+      "uid": "ae074ae6-da53-4a96-a7a0-ebd03c2c9322",
+      "ColumnName": "PriceEntered",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 37,
+        "identifier": "Costs+Prices",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 12876,
+      "uid": "22b7d415-58c9-4492-995a-9abeff96575f",
+      "ColumnName": "QtyEntered",
+      "DefaultValue": "1",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 29,
+        "identifier": "Quantity",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 13041,
+      "uid": "e80f7671-6055-4485-bcc2-88eaa7aaf1e4",
+      "ColumnName": "IsTaxIncluded",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 20,
+        "identifier": "Yes-No",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 14092,
+      "uid": "7c5fe84b-3dd7-409b-ae5d-43af8a7008e9",
+      "AD_Val_Rule_ID": {
+        "propertyLabel": "Dynamic Validation",
+        "id": 227,
+        "identifier": "C_Project of BPartner",
+        "model-name": "ad_val_rule"
+      },
+      "ColumnName": "C_Project_ID",
+      "FieldLength": 10,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 19,
+        "identifier": "Table Direct",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 14200,
+      "uid": "fe1e325d-3f34-4f97-b1ae-eefa215953ba",
+      "ColumnName": "PriceCost",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 37,
+        "identifier": "Costs+Prices",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 14206,
+      "uid": "b2d3c4c5-6810-4acc-8f94-e8a1ec0f6dfe",
+      "ColumnName": "QtyLostSales",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 29,
+        "identifier": "Quantity",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 15457,
+      "uid": "e28f649a-8da7-44d1-8014-b6935802d97b",
+      "AD_Val_Rule_ID": {
+        "propertyLabel": "Dynamic Validation",
+        "id": 262,
+        "identifier": "C_ProjectPhase (nq) of Project",
+        "model-name": "ad_val_rule"
+      },
+      "ColumnName": "C_ProjectPhase_ID",
+      "FieldLength": 10,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 19,
+        "identifier": "Table Direct",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": false,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 15458,
+      "uid": "9fd8b82f-3143-405b-a52a-adfb4d96d93c",
+      "AD_Val_Rule_ID": {
+        "propertyLabel": "Dynamic Validation",
+        "id": 263,
+        "identifier": "C_ProjectTask (nq) of ProjectPhase",
+        "model-name": "ad_val_rule"
+      },
+      "ColumnName": "C_ProjectTask_ID",
+      "FieldLength": 10,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 19,
+        "identifier": "Table Direct",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": false,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 15459,
+      "uid": "0169c217-579c-4d96-83d0-2c77a4e408b9",
+      "ColumnName": "RRStartDate",
+      "FieldLength": 7,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 16,
+        "identifier": "Date+Time",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 15460,
+      "uid": "46884159-a871-4ceb-a680-7bc58935be65",
+      "ColumnName": "RRAmt",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 12,
+        "identifier": "Amount",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 15847,
+      "uid": "51476c80-e57f-43bc-a5e7-1d6d1f2c058d",
+      "AD_Val_Rule_ID": {
+        "propertyLabel": "Dynamic Validation",
+        "id": 236,
+        "identifier": "C_Campaign (Trx)",
+        "model-name": "ad_val_rule"
+      },
+      "ColumnName": "C_Campaign_ID",
+      "FieldLength": 10,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 19,
+        "identifier": "Table Direct",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 15848,
+      "uid": "ecb50145-2673-4951-90ee-e3fd9fc4ec00",
+      "AD_Val_Rule_ID": {
+        "propertyLabel": "Dynamic Validation",
+        "id": 235,
+        "identifier": "C_Activity (Trx)",
+        "model-name": "ad_val_rule"
+      },
+      "ColumnName": "C_Activity_ID",
+      "FieldLength": 10,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 19,
+        "identifier": "Table Direct",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 15849,
+      "uid": "07df49de-6da4-4e0a-8fe0-db0e71d5b301",
+      "ColumnName": "User1_ID",
+      "FieldLength": 10,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 30,
+        "identifier": "Search",
+        "model-name": "ad_reference"
+      },
+      "AD_Reference_Value_ID": {
+        "propertyLabel": "Reference Key",
+        "id": 134,
+        "identifier": "Account_ID - User1",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 15850,
+      "uid": "5698a0c2-e9e4-47ad-99bd-c9f3cf23232a",
+      "ColumnName": "User2_ID",
+      "FieldLength": 10,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 30,
+        "identifier": "Search",
+        "model-name": "ad_reference"
+      },
+      "AD_Reference_Value_ID": {
+        "propertyLabel": "Reference Key",
+        "id": 137,
+        "identifier": "Account_ID - User2",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 15861,
+      "uid": "a1cae57f-1c35-4e35-a226-5a14c98cb600",
+      "ColumnName": "AD_OrgTrx_ID",
+      "FieldLength": 10,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 18,
+        "identifier": "Table",
+        "model-name": "ad_reference"
+      },
+      "AD_Reference_Value_ID": {
+        "propertyLabel": "Reference Key",
+        "id": 130,
+        "identifier": "AD_Org (Trx)",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 15899,
+      "uid": "976712a3-deda-4d97-987a-c0b9b7f2aa68",
+      "ColumnName": "Volume",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 22,
+        "identifier": "Number",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 15900,
+      "uid": "62ca052f-923f-4a38-81fd-2cdc9b279ed5",
+      "ColumnName": "Weight",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 22,
+        "identifier": "Number",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 52064,
+      "uid": "2e358501-0fb0-4d68-a54f-ac4e02c476d2",
+      "ColumnName": "AmountTendered",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 12,
+        "identifier": "Amount",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 52065,
+      "uid": "dbb619c1-3d14-4608-8e6d-266cd6b49781",
+      "ColumnName": "AmountRefunded",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 12,
+        "identifier": "Amount",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 52070,
+      "uid": "e6cc5d27-d2a4-4878-a3c8-194047ff578d",
+      "ColumnName": "C_POS_ID",
+      "FieldLength": 10,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 30,
+        "identifier": "Search",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 55314,
+      "uid": "328da5ec-c672-4c6a-8522-7753e2822efa",
+      "AD_Val_Rule_ID": {
+        "propertyLabel": "Dynamic Validation",
+        "id": 230,
+        "identifier": "C_BPartner (Trx)",
+        "model-name": "ad_val_rule"
+      },
+      "ColumnName": "DropShip_BPartner_ID",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 30,
+        "identifier": "Search",
+        "model-name": "ad_reference"
+      },
+      "AD_Reference_Value_ID": {
+        "propertyLabel": "Reference Key",
+        "id": 138,
+        "identifier": "C_BPartner (Trx)",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 55315,
+      "uid": "5ae7180e-04ea-40d2-ac09-8adb1ee26626",
+      "AD_Val_Rule_ID": {
+        "propertyLabel": "Dynamic Validation",
+        "id": 52022,
+        "identifier": "C_BPartner_Loc Ship - Drop Ship BPartner",
+        "model-name": "ad_val_rule"
+      },
+      "ColumnName": "DropShip_Location_ID",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 18,
+        "identifier": "Table",
+        "model-name": "ad_reference"
+      },
+      "AD_Reference_Value_ID": {
+        "propertyLabel": "Reference Key",
+        "id": 159,
+        "identifier": "C_BPartner Location",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 55316,
+      "uid": "04e52a7d-de25-4833-81bc-54b879c348bb",
+      "AD_Val_Rule_ID": {
+        "propertyLabel": "Dynamic Validation",
+        "id": 168,
+        "identifier": "AD_User BPartner Drop",
+        "model-name": "ad_val_rule"
+      },
+      "ColumnName": "DropShip_User_ID",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 18,
+        "identifier": "Table",
+        "model-name": "ad_reference"
+      },
+      "AD_Reference_Value_ID": {
+        "propertyLabel": "Reference Key",
+        "id": 110,
+        "identifier": "AD_User",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 55322,
+      "uid": "b13b855f-7c85-48d3-bdb0-6bd6903e3708",
+      "ColumnName": "Link_Order_ID",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 30,
+        "identifier": "Search",
+        "model-name": "ad_reference"
+      },
+      "AD_Reference_Value_ID": {
+        "propertyLabel": "Reference Key",
+        "id": 290,
+        "identifier": "C_Order",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": false,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 55323,
+      "uid": "cf323841-f145-4173-810a-25eb5a39cd24",
+      "ColumnName": "Link_OrderLine_ID",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 30,
+        "identifier": "Search",
+        "model-name": "ad_reference"
+      },
+      "AD_Reference_Value_ID": {
+        "propertyLabel": "Reference Key",
+        "id": 271,
+        "identifier": "C_OrderLine",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": false,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 56376,
+      "uid": "b09ed5b3-198c-4d67-a777-25888d12d2d7",
+      "AD_Val_Rule_ID": {
+        "propertyLabel": "Dynamic Validation",
+        "id": 52034,
+        "identifier": "M_FreightCategory of Shipper",
+        "model-name": "ad_val_rule"
+      },
+      "ColumnName": "M_FreightCategory_ID",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 30,
+        "identifier": "Search",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "ReadOnlyLogic": "@DocStatus@!CO",
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": true,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 57127,
+      "uid": "b4f078c9-00df-496a-860f-789a5eac8cc3",
+      "ColumnName": "PromotionCode",
+      "FieldLength": 30,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 10,
+        "identifier": "String",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 58409,
+      "uid": "f47eddd6-672f-487a-bec7-96c415611d48",
+      "ColumnName": "C_OrderSource_ID",
+      "FieldLength": 10,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 30,
+        "identifier": "Search",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 59038,
+      "uid": "cb7926b1-8d23-431a-be49-e32c865ebc3f",
+      "ColumnName": "ProcessedOn",
+      "FieldLength": 20,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 22,
+        "identifier": "Number",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 60135,
+      "uid": "0b80e343-7d67-4650-bc15-5768cc9866e4",
+      "AD_Val_Rule_ID": {
+        "propertyLabel": "Dynamic Validation",
+        "id": 129,
+        "identifier": "AD_Client Trx Security validation",
+        "model-name": "ad_val_rule"
+      },
+      "ColumnName": "AD_Client_ID",
+      "DefaultValue": "@AD_Client_ID@",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 19,
+        "identifier": "Table Direct",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": false,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 60136,
+      "uid": "b6c4888c-9e4c-419a-9d4b-65643afd7067",
+      "AD_Val_Rule_ID": {
+        "propertyLabel": "Dynamic Validation",
+        "id": 104,
+        "identifier": "AD_Org Security validation",
+        "model-name": "ad_val_rule"
+      },
+      "ColumnName": "AD_Org_ID",
+      "DefaultValue": "@AD_Org_ID@",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 19,
+        "identifier": "Table Direct",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": false,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 60137,
+      "uid": "77bb651b-504b-438c-a0af-78714c830320",
+      "ColumnName": "C_Order_ID",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": true,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 30,
+        "identifier": "Search",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": false,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 60138,
+      "uid": "173e1d36-66d3-471d-b1fe-1cfa1f7d7678",
+      "ColumnName": "C_OrderPaySchedule_ID",
+      "FieldLength": 22,
+      "IsKey": true,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 13,
+        "identifier": "ID",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": false,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 60139,
+      "uid": "5a2b7b40-6733-4832-963d-b8a4c0befdcf",
+      "ColumnName": "C_PaySchedule_ID",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 19,
+        "identifier": "Table Direct",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": false,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 60142,
+      "uid": "67df1c2e-89f3-42d7-ae6c-5949d86cf30c",
+      "ColumnName": "DiscountAmt",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 12,
+        "identifier": "Amount",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 60143,
+      "uid": "f0f8f873-0d00-4ef1-aa0a-78a37c379541",
+      "ColumnName": "DiscountDate",
+      "FieldLength": 7,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": true,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 15,
+        "identifier": "Date",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 60144,
+      "uid": "95eaef31-9f75-4ef6-a007-9d893aaffbdf",
+      "ColumnName": "DueAmt",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": true,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 12,
+        "identifier": "Amount",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 60145,
+      "uid": "024d5f22-2dcd-43c1-b730-fc878b114ad0",
+      "ColumnName": "DueDate",
+      "FieldLength": 7,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 15,
+        "identifier": "Date",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 60146,
+      "uid": "c413a9a1-570f-41e7-9368-9c9a80b6ba8c",
+      "ColumnName": "IsActive",
+      "DefaultValue": "Y",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 20,
+        "identifier": "Yes-No",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 60147,
+      "uid": "2c448828-cac2-44a7-ac15-d22218e6e7b3",
+      "ColumnName": "IsValid",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 20,
+        "identifier": "Yes-No",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 60148,
+      "uid": "e04a5688-cfe9-4961-abda-f6907134ee2b",
+      "ColumnName": "Processed",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 20,
+        "identifier": "Yes-No",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 60149,
+      "uid": "8d8e0d6d-fc7b-43d2-904c-4fc0bbef20b3",
+      "ColumnName": "Processing",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 28,
+        "identifier": "Button",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "AD_Process_ID": {
+        "propertyLabel": "Process",
+        "id": 53245,
+        "identifier": "Validate_C_OrderPaySchedule Validate",
+        "model-name": "ad_process"
+      },
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 60152,
+      "uid": "126e9f7c-f78c-41b8-8620-dcf748c969ac",
+      "ColumnName": "IsPayScheduleValid",
+      "DefaultValue": "N",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 20,
+        "identifier": "Yes-No",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 60237,
+      "uid": "29ae32f6-9d25-463e-8580-78651ce70d21",
+      "AD_Val_Rule_ID": {
+        "propertyLabel": "Dynamic Validation",
+        "id": 52100,
+        "identifier": "CashFlow_Same IsSOTrx",
+        "model-name": "ad_val_rule"
+      },
+      "ColumnName": "C_CashPlanLine_ID",
+      "FieldLength": 10,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 30,
+        "identifier": "Search",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": true,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 60715,
+      "uid": "c5ed55b1-65d3-4b8d-9ac1-972ffb8eae0f",
+      "ColumnName": "C_Order_UU",
+      "FieldLength": 36,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 200231,
+        "identifier": "UUID",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 60716,
+      "uid": "dfd23a0a-820b-4f5a-b45a-19ba1de666e3",
+      "ColumnName": "C_OrderLine_UU",
+      "FieldLength": 36,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 200231,
+        "identifier": "UUID",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 60717,
+      "uid": "8fd0a014-5ee7-4911-b828-fc0661297bb5",
+      "ColumnName": "C_OrderPaySchedule_UU",
+      "FieldLength": 36,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 200231,
+        "identifier": "UUID",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 60719,
+      "uid": "454a278b-4f44-4a19-8f4f-b07925346fef",
+      "ColumnName": "C_OrderTax_UU",
+      "FieldLength": 36,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 200231,
+        "identifier": "UUID",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 62180,
+      "uid": "d86db02a-c8d7-4466-9e83-ce98cdecb89b",
+      "ColumnName": "C_Opportunity_ID",
+      "FieldLength": 10,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 30,
+        "identifier": "Search",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 200252,
+      "uid": "eeeb71ea-8ee1-4e7b-bf4b-dc6662f04652",
+      "ColumnName": "CreateProduction",
+      "DefaultValue": "N",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 28,
+        "identifier": "Button",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "AD_Process_ID": {
+        "propertyLabel": "Process",
+        "id": 200006,
+        "identifier": "OrderLine Create Production_C_OrderLine_CreateProduction",
+        "model-name": "ad_process"
+      },
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": true,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "Y",
+        "identifier": "Toolbar",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 200253,
+      "uid": "225becbb-1224-461b-a47e-d7710ebcb8be",
+      "ColumnName": "CreateShipment",
+      "DefaultValue": "N",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 28,
+        "identifier": "Button",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "AD_Process_ID": {
+        "propertyLabel": "Process",
+        "id": 200007,
+        "identifier": "OrderLine Create Shipment_C_OrderLine_CreateShipment",
+        "model-name": "ad_process"
+      },
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": true,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "Y",
+        "identifier": "Toolbar",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 200427,
+      "uid": "f86cf498-84e0-4d0a-9368-9084a42af34a",
+      "AD_Val_Rule_ID": {
+        "propertyLabel": "Dynamic Validation",
+        "id": 129,
+        "identifier": "AD_Client Trx Security validation",
+        "model-name": "ad_val_rule"
+      },
+      "ColumnName": "AD_Client_ID",
+      "DefaultValue": "@#AD_Client_ID@",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 19,
+        "identifier": "Table Direct",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": false,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 200428,
+      "uid": "45405de8-9b08-44be-8fec-440321efdaa4",
+      "AD_Val_Rule_ID": {
+        "propertyLabel": "Dynamic Validation",
+        "id": 104,
+        "identifier": "AD_Org Security validation",
+        "model-name": "ad_val_rule"
+      },
+      "ColumnName": "AD_Org_ID",
+      "DefaultValue": "@#AD_Org_ID@",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 19,
+        "identifier": "Table Direct",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": false,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 200431,
+      "uid": "dccf6294-b7f6-4763-9b1c-863d048526ce",
+      "ColumnName": "AccountNo",
+      "FieldLength": 20,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 10,
+        "identifier": "String",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 200432,
+      "uid": "bcc60dbc-3633-4053-804c-1569f48f0e47",
+      "ColumnName": "A_Name",
+      "FieldLength": 60,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 10,
+        "identifier": "String",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 200433,
+      "uid": "45dc3448-ac37-4bd4-b25d-add178c46ee1",
+      "ColumnName": "IsActive",
+      "DefaultValue": "Y",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 20,
+        "identifier": "Yes-No",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 200434,
+      "uid": "fd4c4cf7-ce66-4398-9fe7-6898ddde780d",
+      "ColumnName": "C_POSPayment_ID",
+      "FieldLength": 22,
+      "IsKey": true,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 13,
+        "identifier": "ID",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": false,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 200435,
+      "uid": "7a9a3d69-ced3-4a00-a047-d54a0062ab71",
+      "ColumnName": "C_POSPayment_UU",
+      "FieldLength": 36,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 200231,
+        "identifier": "UUID",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 200436,
+      "uid": "c237cf78-e636-479d-8f10-2a81ddfcac85",
+      "ColumnName": "CreditCardNumber",
+      "FieldLength": 20,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 10,
+        "identifier": "String",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 200439,
+      "uid": "bdde2799-30ea-4cc0-a612-bdc66b879874",
+      "ColumnName": "VoiceAuthCode",
+      "FieldLength": 20,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 10,
+        "identifier": "String",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 200440,
+      "uid": "ed842774-860b-46f5-b298-54ade73ec37f",
+      "ColumnName": "CheckNo",
+      "FieldLength": 20,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 10,
+        "identifier": "String",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "SeqNoSelection": 0,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 200441,
+      "uid": "067cd337-25f8-4cb1-b56e-f7458c688005",
+      "ColumnName": "CheckStatus",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 17,
+        "identifier": "List",
+        "model-name": "ad_reference"
+      },
+      "AD_Reference_Value_ID": {
+        "propertyLabel": "Reference Key",
+        "id": 200007,
+        "identifier": "Check Status",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "SeqNoSelection": 0,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 200442,
+      "uid": "e72fe624-6b9e-44d1-a692-870ee7f99c33",
+      "ColumnName": "C_Order_ID",
+      "FieldLength": 10,
+      "IsKey": false,
+      "IsParent": true,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 30,
+        "identifier": "Search",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": false,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "SeqNoSelection": 0,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 200443,
+      "uid": "e6085000-5517-4123-90e1-245b64a82f41",
+      "ColumnName": "C_Payment_ID",
+      "FieldLength": 10,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 30,
+        "identifier": "Search",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "SeqNoSelection": 0,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 200444,
+      "uid": "2c5bc26a-824d-4fc3-8a2f-0d6295c418be",
+      "ColumnName": "CreditCardType",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 17,
+        "identifier": "List",
+        "model-name": "ad_reference"
+      },
+      "AD_Reference_Value_ID": {
+        "propertyLabel": "Reference Key",
+        "id": 149,
+        "identifier": "C_Payment CreditCard Type",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "SeqNoSelection": 0,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 200445,
+      "uid": "40b1282a-10e0-481a-9b7a-11bfc9c5bc11",
+      "ColumnName": "DatePromised",
+      "FieldLength": 10,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 15,
+        "identifier": "Date",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "SeqNoSelection": 0,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 200446,
+      "uid": "41c98c39-2603-421c-a96a-134b13921487",
+      "ColumnName": "DepositGroup",
+      "FieldLength": 20,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 10,
+        "identifier": "String",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "SeqNoSelection": 0,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 200447,
+      "uid": "b3d26d0e-f321-4aa5-a748-211a0e3a97de",
+      "ColumnName": "Help",
+      "FieldLength": 2000,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 14,
+        "identifier": "Text",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "SeqNoSelection": 0,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 200448,
+      "uid": "148148c9-8b30-41dd-bbf4-765ab059b19d",
+      "ColumnName": "C_POSTenderType_ID",
+      "FieldLength": 10,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 19,
+        "identifier": "Table Direct",
+        "model-name": "ad_reference"
+      },
+      "Callout": "org.compiere.model.CalloutOrder.SalesOrderTenderType",
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "SeqNoSelection": 0,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 200449,
+      "uid": "28867a6d-ade2-41ff-a460-a5d80bd044f6",
+      "ColumnName": "IsPostDated",
+      "DefaultValue": "N",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 20,
+        "identifier": "Yes-No",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "SeqNoSelection": 0,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 200450,
+      "uid": "1600b9d8-f999-409f-8372-6a8377d09504",
+      "ColumnName": "Micr",
+      "FieldLength": 20,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 10,
+        "identifier": "String",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "SeqNoSelection": 0,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 200451,
+      "uid": "0b3a28bc-b082-431b-837d-f70415ad69cb",
+      "ColumnName": "PayAmt",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 12,
+        "identifier": "Amount",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "SeqNoSelection": 0,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 200452,
+      "uid": "b6fb4114-5981-4d7f-9d5a-10baffa615a3",
+      "ColumnName": "Processed",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 20,
+        "identifier": "Yes-No",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "SeqNoSelection": 0,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 200453,
+      "uid": "2e4032f9-26df-478c-b348-d4800feee2a2",
+      "ColumnName": "RoutingNo",
+      "FieldLength": 20,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 10,
+        "identifier": "String",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "SeqNoSelection": 0,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 200454,
+      "uid": "2f217389-f95a-4f33-8f56-2be85dc86933",
+      "ColumnName": "TenderType",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 17,
+        "identifier": "List",
+        "model-name": "ad_reference"
+      },
+      "AD_Reference_Value_ID": {
+        "propertyLabel": "Reference Key",
+        "id": 214,
+        "identifier": "C_Payment Tender Type",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "SeqNoSelection": 0,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 200819,
+      "uid": "f0bc7f90-eca2-412b-ae6f-da8fe38b08d3",
+      "ColumnName": "QuotationOrder_ID",
+      "FieldLength": 10,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 30,
+        "identifier": "Search",
+        "model-name": "ad_reference"
+      },
+      "AD_Reference_Value_ID": {
+        "propertyLabel": "Reference Key",
+        "id": 290,
+        "identifier": "C_Order",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "SeqNoSelection": 0,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 206766,
+      "uid": "e4c05cf7-7cbb-4d07-b48f-e60d1a8a278c",
+      "ColumnName": "ShippingRateInquiry",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 28,
+        "identifier": "Button",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "AD_Process_ID": {
+        "propertyLabel": "Process",
+        "id": 200030,
+        "identifier": "Online Shipping Sales Order Rate Inquiry_Shipping_Sales_Order_Rate_Inquiry",
+        "model-name": "ad_process"
+      },
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "SeqNoSelection": 0,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "Y",
+        "identifier": "Toolbar",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 208596,
+      "uid": "32ed29cc-e0a4-4148-b53b-a05dfe53e537",
+      "ColumnName": "IsPriviledgedRate",
+      "DefaultValue": "N",
+      "FieldLength": 1,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": true,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 20,
+        "identifier": "Yes-No",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "SeqNoSelection": 0,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 210725,
+      "uid": "a145d153-fa77-41f5-9e36-0556c1729baa",
+      "ColumnName": "C_TaxProvider_ID",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 19,
+        "identifier": "Table Direct",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": false,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "SeqNoSelection": 0,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 216933,
+      "uid": "d13f95b3-d55d-477e-b997-796015367d29",
+      "ColumnName": "C_Department_ID",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 19,
+        "identifier": "Table Direct",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "SeqNoSelection": 0,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 216934,
+      "uid": "af7053d4-09f2-4e90-b29a-7e319bbdf3fd",
+      "ColumnName": "C_CostCenter_ID",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 19,
+        "identifier": "Table Direct",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "SeqNoSelection": 0,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 216935,
+      "uid": "4a4b4343-3e16-44d2-b658-a0d3ef73e3bb",
+      "ColumnName": "C_Department_ID",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 19,
+        "identifier": "Table Direct",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "SeqNoSelection": 0,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    },
+    {
+      "id": 216936,
+      "uid": "51996f71-f666-4377-b631-93358b81dd5a",
+      "ColumnName": "C_CostCenter_ID",
+      "FieldLength": 22,
+      "IsKey": false,
+      "IsParent": false,
+      "IsMandatory": false,
+      "IsIdentifier": false,
+      "AD_Reference_ID": {
+        "propertyLabel": "Reference",
+        "id": 19,
+        "identifier": "Table Direct",
+        "model-name": "ad_reference"
+      },
+      "IsUpdateable": true,
+      "IsSelectionColumn": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "IsAlwaysUpdateable": false,
+      "SeqNoSelection": 0,
+      "IsToolbarButton": {
+        "propertyLabel": "Toolbar Button",
+        "id": "N",
+        "identifier": "Window",
+        "model-name": "ad_ref_list"
+      },
+      "model-name": "ad_column"
+    }
+  ],
+  "array-count": 193
+}

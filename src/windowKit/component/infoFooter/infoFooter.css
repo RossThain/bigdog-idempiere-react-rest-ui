@@ -1,0 +1,20 @@
+.infoFooter {
+    /* Its buttons hold only an icon, so they are as high as ZK's with no padding above and below. */
+    --button-height: var(--info-lookup-dialog-button-height);
+    --button-padding-y: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.infoFooter > .iPanelButtons {
+    margin: 0;
+}
+
+@media (max-width: 700px), (max-height: 500px) {
+    .infoFooter {
+        --button-padding-x: var(--button-phone-padding-x);
+        flex-wrap: wrap;
+        gap: var(--spacing-xs);
+    }
+}

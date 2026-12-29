@@ -1,0 +1,9 @@
+.sidePanel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    box-sizing: border-box;
+    height: 100%;
+    overflow: auto;
+    padding: var(--spacing-xs);
+}

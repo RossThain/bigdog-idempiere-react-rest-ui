@@ -1,0 +1,32 @@
+/* As ZK's paging bar (z-paging): grey, padded. */
+.iPaging {
+    padding: var(--paging-padding);
+    background: var(--paging-bg);
+    display: flex;
+    align-items: center;
+    gap: var(--toolbar-gap);
+    font-family: var(--font-family);
+    font-size: var(--font-size-sm);
+}
+
+/* Its icons are 12px, as ZK's paging bar's. */
+.iPaging .iToolbarButton > .iIcon {
+    font-size: var(--paging-icon-size);
+}
+
+/* The page number box, 42px as ZK's. */
+.iPaging .iPaging-input {
+    width: var(--paging-input-width);
+    text-align: center;
+}
+
+.iPaging-count {
+    padding-right: var(--spacing-sm);
+    white-space: nowrap;
+}
+
+/* The rows shown, at the far right. */
+.iPaging-rows {
+    margin-left: auto;
+    white-space: nowrap;
+}

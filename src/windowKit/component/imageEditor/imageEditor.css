@@ -1,0 +1,28 @@
+.imageEditor {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* With no image, a small empty box, as ZK's. */
+    width: var(--control-height);
+    height: var(--control-height);
+    padding: 0;
+    border: 1px solid var(--input-border);
+    border-radius: var(--input-radius);
+    background: var(--input-bg);
+    color: var(--input-text);
+    cursor: pointer;
+}
+
+.imageEditor.withImage {
+    width: var(--image-editor-size);
+    height: var(--image-editor-size);
+}
+
+.imageEditor:disabled {
+    cursor: default;
+}
+
+.imageEditor > img {
+    max-width: 100%;
+    max-height: 100%;
+}

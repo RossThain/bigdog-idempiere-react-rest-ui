@@ -1,0 +1,93 @@
+.findDialog-shade {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    /* The space round the dialog, as ZK's find window sits inside the tab. */
+    padding: var(--window-find-margin);
+    box-sizing: border-box;
+    background: var(--window-find-shade);
+}
+
+.findDialog {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-height: 100%;
+    background: var(--color-surface);
+    border: 1px solid var(--window-find-border);
+    border-radius: var(--window-find-radius);
+    overflow: hidden;
+    font-size: var(--font-size-sm);
+}
+
+.findDialog-fields {
+    flex: 1;
+    min-height: var(--window-find-fields-min-height);
+    overflow: auto;
+    padding: var(--window-find-padding);
+}
+
+.findField {
+    display: grid;
+    grid-template-columns: var(--window-find-label-width) minmax(0, var(--window-find-field-width));
+    align-items: center;
+    gap: var(--window-form-column-gap);
+    padding: var(--window-form-row-gap) 0;
+    border-bottom: 1px solid var(--window-status-bg);
+}
+
+.findField > label {
+    text-align: right;
+    color: var(--form-label-text);
+}
+
+.findField-range {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.findField-range > input {
+    flex: 1;
+    min-width: 0;
+}
+
+.findDialog-error {
+    margin: 0;
+    padding: var(--window-find-padding);
+}
+
+/* On a narrow window each label is over its field, and the fields take the width. */
+@container window (max-width: 640px) {
+    .findDialog-shade {
+        padding: 0;
+    }
+
+    .findDialog {
+        height: 100%;
+        border: 0;
+        border-radius: 0;
+    }
+
+    .findField {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .findField > label {
+        text-align: left;
+    }
+}
+
+/* On a short one the fields give way, so the buttons stay on it. */
+@container window (max-height: 420px) {
+    .findDialog-shade {
+        padding: 0;
+    }
+
+    .findDialog-fields {
+        min-height: 0;
+    }
+}

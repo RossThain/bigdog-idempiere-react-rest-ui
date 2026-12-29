@@ -1,0 +1,36 @@
+/* Under the window's content, where a thumb reaches it. The window page shows it only when it has
+   no room for the record and its detail tabs together. */
+.recordDetailSwitch {
+    display: flex;
+    flex-shrink: 0;
+    border-top: 1px solid var(--window-breadcrumb-border);
+    background: var(--tab-list-bg);
+}
+
+.recordDetailSwitch-choice {
+    flex: 1;
+    min-width: 0;
+    height: var(--button-height);
+    margin: 0;
+    padding: 0 var(--spacing-sm);
+    border: 0;
+    border-top: 2px solid transparent;
+    background: none;
+    color: var(--tab-text);
+    font: inherit;
+    font-size: var(--font-size-sm);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.recordDetailSwitch-choice.selected {
+    border-top-color: var(--tab-selected-border);
+    color: var(--tab-selected-text);
+}
+
+.recordDetailSwitch-choice:disabled {
+    opacity: 0.4;
+    cursor: default;
+}

@@ -1,0 +1,90 @@
+/* ZK's bandbox: a text box with a search button over its right end, and the results in a popup
+   under it, wider than the box. */
+.menuSearch {
+    position: relative;
+    display: inline-block;
+    box-sizing: border-box;
+    width: var(--menu-search-width);
+    height: var(--control-height);
+}
+
+/* The box and its button. */
+.menuSearch-field {
+    height: 100%;
+}
+
+.menuSearch .menuSearch-input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    padding-right: calc(var(--menu-search-button-width) + var(--input-padding-x));
+}
+
+.menuSearch-input:focus + .menuSearchButton,
+.menuSearch.open .menuSearchButton {
+    border-color: var(--input-border-focus);
+}
+
+/* ZK's bandbox popup: a blue-edged box holding a tab box, the Menu tab over the list. */
+.menuSearch-popup {
+    position: absolute;
+    top: calc(100% + var(--selector-list-gap));
+    left: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: var(--menu-search-list-width);
+    max-width: calc(100vw - var(--spacing-lg));
+    max-height: var(--menu-search-list-max-height);
+    padding: var(--spacing-sm);
+    background: var(--selector-list-bg);
+    border: 1px solid var(--input-border-focus);
+    border-radius: var(--input-radius);
+    box-shadow: var(--selector-list-shadow);
+}
+
+.menuSearch .menuSearch-list {
+    position: static;
+    flex: 1;
+    min-height: 0;
+    max-height: none;
+    padding: var(--menu-search-list-padding);
+    border: 1px solid var(--menu-search-tabbox-border);
+    border-top: 0;
+    border-radius: 0 0 var(--radius) var(--radius);
+    box-shadow: none;
+}
+
+.menuSearch .iSelectorOption {
+    min-height: var(--menu-search-row-height);
+    /* Stretched, with no vertical padding, so the "+" slot's borders meet the row borders. */
+    align-items: stretch;
+    padding: var(--menu-search-row-padding);
+    border-top: 1px solid var(--tree-item-border);
+    border-radius: 0;
+}
+
+/* In the drawer it takes the room there is, and its results the drawer under it. */
+.shellDrawer .menuSearch {
+    position: static;
+    display: flex;
+    flex: 1;
+    width: auto;
+    min-width: 0;
+}
+
+.shellDrawer .menuSearch-field {
+    position: relative;
+    flex: 1;
+}
+
+.shellDrawer .menuSearch-popup {
+    top: calc(var(--control-height) + 2 * var(--spacing-sm));
+    right: 0;
+    bottom: 0;
+    width: auto;
+    max-width: none;
+    max-height: none;
+    border-radius: 0;
+}

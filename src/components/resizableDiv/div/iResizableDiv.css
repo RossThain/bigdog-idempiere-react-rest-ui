@@ -1,0 +1,65 @@
+
+.iResizableDiv.north {
+    display: flex;
+    flex-direction: column;
+}
+
+.iResizableDiv.east {
+    display: flex;
+    flex-direction: row-reverse;
+}
+
+.iResizableDiv.south {
+    display: flex;
+    flex-direction: column-reverse;
+}
+
+.iResizableDiv.west {
+    display: flex;
+    flex-direction: row;
+}
+
+.iResizableDiv.collapsed > .iResizableDiv-content {
+    display: none;
+}
+
+/* ZK's collapsed region: a thin bar with the open button at its start. */
+.iResizableDiv-collapsedBar {
+    display: flex;
+    flex-shrink: 0;
+    background: var(--resize-handle-bg);
+}
+
+.iResizableDiv-collapsedBar:hover {
+    background: var(--resize-handle-bg-hover);
+    box-shadow: inset 0 0 8px var(--resize-collapsed-hover-shadow);
+}
+
+.iResizableDiv.east > .iResizableDiv-collapsedBar,
+.iResizableDiv.west > .iResizableDiv-collapsedBar {
+    flex-direction: column;
+    width: var(--resize-collapsed-size);
+    padding-top: 4px;
+}
+
+.iResizableDiv.north > .iResizableDiv-collapsedBar,
+.iResizableDiv.south > .iResizableDiv-collapsedBar {
+    height: var(--resize-collapsed-size);
+}
+
+.iResizableDiv-open {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--resize-collapsed-size);
+    height: var(--resize-collapsed-size);
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--resize-collapsed-icon-color);
+    cursor: pointer;
+}
+
+.iResizableDiv-open .iIcon {
+    font-size: 12px;
+}

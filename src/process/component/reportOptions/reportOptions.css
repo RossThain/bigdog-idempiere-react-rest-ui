@@ -1,0 +1,31 @@
+.reportOptions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--process-options-gap);
+    font-size: var(--font-size-sm);
+}
+
+.reportOptions-option {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.reportOptions-type,
+.reportOptions-format {
+    width: var(--process-options-list-width);
+}
+
+/* On a phone each has a line of its own, its list to the edge. */
+@media (max-width: 700px) {
+    .reportOptions-option {
+        width: 100%;
+    }
+
+    .reportOptions-type,
+    .reportOptions-format {
+        flex: 1;
+        min-width: 0;
+    }
+}

@@ -1,0 +1,178 @@
+{
+  "page-count": 1,
+  "records-size": 1000,
+  "skip-records": 0,
+  "row-count": 13,
+  "records": [
+    {
+      "id": 114,
+      "uid": "6c704f8f-9b00-4109-870d-35fb340e8a0b",
+      "TableName": "AD_User",
+      "IsHighVolume": true,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "model-name": "ad_table"
+    },
+    {
+      "id": 183,
+      "uid": "e5011fcc-029d-4789-9ef7-70f79a936a0d",
+      "TableName": "C_BP_Customer_Acct",
+      "IsHighVolume": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "model-name": "ad_table"
+    },
+    {
+      "id": 184,
+      "uid": "5fadcf31-bc71-4f10-b3a0-a290994b8812",
+      "TableName": "C_BP_Employee_Acct",
+      "IsHighVolume": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "model-name": "ad_table"
+    },
+    {
+      "id": 185,
+      "uid": "116d072b-a5d8-474c-b5f5-559cdcbdb685",
+      "TableName": "C_BP_Vendor_Acct",
+      "IsHighVolume": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "model-name": "ad_table"
+    },
+    {
+      "id": 291,
+      "uid": "c1c8f57c-abfc-40da-aadd-7ee6c9c75ade",
+      "TableName": "C_BPartner",
+      "IsHighVolume": true,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "model-name": "ad_table"
+    },
+    {
+      "id": 293,
+      "uid": "2c23e8cd-eace-42a3-ac8e-d921d0d0c37f",
+      "TableName": "C_BPartner_Location",
+      "IsHighVolume": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "model-name": "ad_table"
+    },
+    {
+      "id": 298,
+      "uid": "cb3ab70e-a068-4d9f-a659-4417a3e02a31",
+      "TableName": "C_BP_BankAccount",
+      "IsHighVolume": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "model-name": "ad_table"
+    },
+    {
+      "id": 528,
+      "uid": "35b01ef1-03c4-436b-bf8d-6610f4a0b433",
+      "TableName": "R_ContactInterest",
+      "IsHighVolume": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "model-name": "ad_table"
+    },
+    {
+      "id": 813,
+      "uid": "330d40f1-424b-42c6-8ff4-6555e61a72dd",
+      "TableName": "AD_UserBPAccess",
+      "IsHighVolume": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "model-name": "ad_table"
+    },
+    {
+      "id": 200043,
+      "uid": "aa446fab-7f7b-4e35-b567-7785dd399f32",
+      "TableName": "C_BP_ShippingAcct",
+      "IsHighVolume": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "model-name": "ad_table"
+    },
+    {
+      "id": 200178,
+      "uid": "372eb0e4-b747-459e-b7ca-922c03a260ce",
+      "TableName": "C_ContactActivity_v",
+      "IsHighVolume": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "model-name": "ad_table"
+    },
+    {
+      "id": 200182,
+      "uid": "42cdead6-bbf8-499c-aa7f-4b0b3c078a08",
+      "TableName": "C_ContactActivity_Attendees",
+      "IsHighVolume": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "model-name": "ad_table"
+    },
+    {
+      "id": 200186,
+      "uid": "d9efebf6-a2d7-4160-89bb-6e6866731a29",
+      "TableName": "C_ContactActivity_Schedule",
+      "IsHighVolume": false,
+      "EntityType": {
+        "propertyLabel": "Entity Type",
+        "id": "D",
+        "identifier": "Dictionary",
+        "model-name": "ad_entitytype"
+      },
+      "model-name": "ad_table"
+    }
+  ],
+  "array-count": 13
+}

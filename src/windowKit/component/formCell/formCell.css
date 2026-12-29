@@ -1,0 +1,13 @@
+.formCell {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+}
+
+/* A mandatory field still empty: outlined red, its buttons too, as ZK's `.idempiere-mandatory`. */
+.formCell.missing .iInput,
+.formCell.missing .iTextArea,
+.formCell.missing .iSelector-button,
+.formCell.missing .datePickerButton {
+    border-color: var(--form-mandatory-empty);
+}

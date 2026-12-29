@@ -1,0 +1,26 @@
+
+.iCheckBox {
+    appearance: none;
+    margin: 0;
+    height: var(--checkbox-size);
+    width: var(--checkbox-size);
+
+    cursor: pointer;
+    background-color: var(--input-bg);
+    border: 1px solid var(--checkbox-border);
+    border-radius: var(--checkbox-radius);
+}
+
+.iCheckBox:hover {
+    border-color: var(--checkbox-border-hover);
+}
+
+.iCheckBox.checked {
+    background: var(--checkbox-check) center / 70% no-repeat, var(--checkbox-checked-bg);
+    border-color: var(--checkbox-checked-bg);
+}
+
+.iCheckBox:disabled {
+    opacity: 0.5;
+    cursor: default;
+}

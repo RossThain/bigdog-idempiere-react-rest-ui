@@ -1,0 +1,38 @@
+.formRow {
+    display: grid;
+    grid-template-columns: repeat(var(--form-row-columns), minmax(0, 1fr)) 5%;
+    column-gap: var(--window-form-column-gap);
+    /* ZK form rows are 35px for a 24px field. */
+    padding: var(--window-form-row-padding);
+}
+
+.formRow > * {
+    grid-column: var(--form-cell-column) / span var(--form-cell-span);
+}
+
+/* On a narrow window, or its half of one, the fields are one under the other in the row's order,
+   each label over its field; check boxes, which have no label, go two to a line. */
+@container window (max-width: 640px) {
+    .formRow {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: var(--window-form-narrow-padding);
+    }
+
+    .formRow > * {
+        grid-column: 1 / -1;
+    }
+
+    .formRow > .formLabel {
+        padding: var(--window-form-narrow-label-padding);
+        text-align: left;
+    }
+
+    .formRow > .formCell:has(> .yesNoEditor) {
+        grid-column: auto;
+        margin-top: var(--spacing-xs);
+    }
+
+    .formRow > .formCell > .buttonEditor {
+        margin-top: var(--spacing-sm);
+    }
+}

@@ -1,0 +1,16 @@
+.htmlEditor {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    border: 1px solid var(--input-border);
+}
+
+.htmlEditor-text {
+    flex: 1;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 0;
+    border: none;
+    background: var(--input-bg);
+}

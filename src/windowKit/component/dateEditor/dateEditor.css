@@ -1,0 +1,42 @@
+/* As ZK: a read-only date is greyed out, where other read-only fields keep their text colour. */
+.iInput.dateEditor:read-only {
+    color: var(--date-editor-read-only-text);
+}
+
+/* As ZK: an empty date shows no format hint until it is focused. */
+.iInput.dateEditor.empty:not(:focus) {
+    color: transparent;
+}
+
+/* As ZK's date box, which iDempiere never stretches to its cell (`WEditor.fillHorizontal`): as wide
+   as the browser makes a text box of its default 20 characters. */
+.fieldEditor.iInput.dateEditor {
+    width: auto;
+}
+
+/* A text box with the calendar button joined on its right, as ZK's date box. */
+.dateEditor-box {
+    position: relative;
+    display: flex;
+    max-width: 100%;
+}
+
+.dateEditor-box > .fieldEditor {
+    flex: 0 1 auto;
+    min-width: 0;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+/* Under the button, so the browser's calendar opens there. */
+.dateEditor-picker {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: var(--lookup-button-width);
+    height: 0;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+}

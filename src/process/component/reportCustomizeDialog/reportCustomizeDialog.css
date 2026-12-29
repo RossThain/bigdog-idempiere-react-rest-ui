@@ -1,0 +1,27 @@
+.reportCustomizeDialog {
+    display: flex;
+    flex-direction: column;
+    width: var(--customize-dialog-width);
+    max-width: 100%;
+    height: var(--customize-dialog-height);
+}
+
+.reportCustomizeDialog .fieldDialog-content,
+.reportCustomizeDialog .iDialogContent-body {
+    align-self: stretch;
+    flex: 1;
+    min-height: 0;
+}
+
+.reportCustomizeDialog .iTabPanel:not([hidden]) {
+    display: flex;
+}
+
+.reportCustomizeDialog-tabs {
+    flex: 1;
+    min-height: 0;
+}
+
+.reportCustomizeDialog-note {
+    margin: 0;
+}

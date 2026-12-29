@@ -1,0 +1,38 @@
+.iGroupBox {
+    margin: 0;
+}
+
+.iGroupBox-title {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    height: var(--group-box-title-height);
+    margin: 0;
+    padding: var(--group-box-title-padding);
+    border: 0;
+    border-bottom: 1px solid var(--group-box-border);
+    background: var(--group-box-title-bg);
+    color: var(--group-box-title-text);
+    font-family: var(--font-family);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+    text-align: left;
+}
+
+/* As ZK's group icon: a 16px box, grey, 8px before the text. */
+.iGroupBox-icon {
+    flex: none;
+    width: var(--group-box-icon-width);
+    margin-right: var(--group-box-icon-gap);
+    color: var(--group-box-icon-text);
+    text-align: center;
+}
+
+button.iGroupBox-title {
+    cursor: pointer;
+}
+
+.iGroupBox-content {
+    padding: var(--group-box-content-padding);
+}

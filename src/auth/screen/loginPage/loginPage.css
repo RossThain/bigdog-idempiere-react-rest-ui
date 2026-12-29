@@ -1,0 +1,48 @@
+/* Placed like the iDempiere ZK login: a 720px panel centred on the page. */
+.loginPage {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    padding: var(--spacing-lg);
+    box-sizing: border-box;
+}
+
+.loginPage-panel {
+    width: 720px;
+    max-width: 100%;
+}
+
+/* Under .loginPage so it wins over .iPanel's padding whatever order the CSS loads in. */
+.loginPage .loginPage-panel {
+    padding-bottom: var(--login-panel-padding-bottom);
+}
+
+.loginPage-fields {
+    align-self: stretch;
+}
+
+.loginPage-error {
+    margin-top: var(--spacing-lg);
+}
+
+.loginPage-buttons {
+    margin: var(--login-buttons-margin);
+}
+
+/* On a small screen the space round the fields gives way first. */
+@media (max-width: 700px), (max-height: 500px) {
+    .loginPage {
+        padding: var(--spacing-sm);
+    }
+
+    .loginPage .loginPage-panel {
+        padding: var(--spacing-lg);
+    }
+
+    .loginPage-buttons {
+        margin: var(--spacing-lg) 0 0;
+    }
+}

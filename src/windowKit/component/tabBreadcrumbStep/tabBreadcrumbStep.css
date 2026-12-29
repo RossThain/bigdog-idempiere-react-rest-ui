@@ -1,0 +1,13 @@
+.tabBreadcrumbStep {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.tabBreadcrumbStep.current .tabBreadcrumbStep-name {
+    font-weight: var(--font-weight-bold);
+}
+
+.tabBreadcrumbStep .iButton {
+    color: var(--window-breadcrumb-link);
+}

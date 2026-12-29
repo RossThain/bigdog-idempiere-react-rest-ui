@@ -1,0 +1,4 @@
+/* As ZK's .form-button: nearly the cell's width. */
+.fieldEditor.buttonEditor {
+    width: 99%;
+}
