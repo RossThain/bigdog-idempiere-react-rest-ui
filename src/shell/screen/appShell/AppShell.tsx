@@ -14,6 +14,8 @@ import {MEDIA, useMediaQuery} from "../../../theme/media";
 import ShellHeader from "../../component/shellHeader/ShellHeader";
 import TabContent from "../../component/tabContent/TabContent";
 import {HOME_KEY, type OpenTab} from "../../domain/useTabs";
+import {neighbour} from "../../domain/splitView";
+import useSplitView from "../../domain/useSplitView";
 import ConfirmDialog from "../../../windowKit/component/confirmDialog/ConfirmDialog";
 import {TabHelpContext, type HelpTopic} from "../../../registry/help";
 import {TabCloseContext, TabTitleContext, TabUnsavedContext} from "../../../registry/openers";
@@ -27,7 +29,8 @@ const KEY = "appShell" as const;
 // and one to hide the header (and show it again). Each tab shows its entry's icon, when `tabIcon` gives one, and the
 // title its content sets (`useSetTabTitle`), else the entry's name. A tab with
 // edits asks before its close button closes it (`useSetTabUnsaved`). A right click on a tab has ZK's menu for closing it or
-// the others, and shows it beside the one selected. Controlled: the header's tools, the side panel's and Home
+// the others. Not in ZK: the same menu adds the tab to a split view, a second area on the right with tabs of its
+// own, or takes it back out. Controlled: the header's tools, the side panel's and Home
 // tab's content and the tabs come from whoever renders it (`LoggedIn.tsx`).
 export interface AppShellProps extends ComponentProps<"div"> {
     headerTools?: ReactNode;
@@ -82,13 +85,15 @@ const DefaultAppShell = ({ className, headerTools, side, home, tabs, activeKey, 
     // A right click's menu, and the tab it is on: none for Home.
     const [ tabMenu, setTabMenu ] = useState<{ at: IContextMenuPoint; tab?: OpenTab }>();
     const compact = useMediaQuery(MEDIA.compact);
-    // The tabs shown beside each other while one of them is the one selected; a narrow screen shows one.
-    const [ together, setTogether ] = useState<string[]>([]);
-    const beside = together.filter((key) => tabs.some((tab) => tab.key === key));
-    const panes = !compact && activeKey !== undefined && beside.includes(activeKey) ? beside : [activeKey];
-    const showBeside = (key: string) => {
-        if(activeKey === undefined) return;
-        setTogether([...(beside.includes(activeKey) ? beside : [activeKey]).filter((other) => other !== key), key]);
+    // A narrow screen has no room for the split view.
+    const { main, split, shown, add, remove } = useSplitView(tabs, activeKey, !compact);
+    const isSplit = split.length > 0;
+    const sideOf = (key: string) => split.some((tab) => tab.key === key) ? split : main;
+    // Closing the active tab shows its neighbour on the same side.
+    const closeTab = (key: string) => {
+        const next = key === activeKey ? neighbour(sideOf(key), key) : undefined;
+        if(next !== undefined) onTabSelect(next);
+        onTabClose(key);
     };
     // The tab the drawer was opened over: opening another entry from it shows another tab, so closes it.
     const [ drawerOver, setDrawerOver ] = useState<{ tab?: string }>();
@@ -106,27 +111,28 @@ const DefaultAppShell = ({ className, headerTools, side, home, tabs, activeKey, 
     }, [compact, activeKey]);
     // Closes the tabs, asking about each with edits, then shows this one.
     const closeTabs = (closed: OpenTab[], showing?: string) => {
-        for(const tab of closed) if(!tab.unsaved) onTabClose(tab.key);
+        for(const tab of closed) if(!tab.unsaved) closeTab(tab.key);
         setClosingTabs(closed.filter((tab) => tab.unsaved));
         if(showing !== undefined) onTabSelect(showing);
     };
-    // ZK's (WindowContainer): a tab has only those with something to close, Home always just the last.
+    // ZK's (WindowContainer), after the split view's: a tab has only those with something to close, among the tabs on
+    // its side, Home always just the last.
     const tabMenuItems = (tab: OpenTab | undefined): IContextMenuItem[] => {
         const all: IContextMenuItem = { key: "all", label: t("Close All Windows"), onClick: () => closeTabs(tabs, HOME_KEY) };
         if(!tab) return [all];
-        const index = tabs.findIndex(({ key }) => key === tab.key);
-        const others = beside.filter((key) => key !== tab.key);
+        const inSplit = split.some(({ key }) => key === tab.key);
+        const side = inSplit ? split : main;
+        const index = side.findIndex(({ key }) => key === tab.key);
+        const move = () => {
+            (inSplit ? remove : add)(tab.key);
+            onTabSelect(tab.key);
+        };
         return [
-            ...(!compact && activeKey !== HOME_KEY && tab.key !== activeKey && !panes.includes(tab.key)
-                ? [{ key: "beside", label: t("Show Side by Side"), onClick: () => showBeside(tab.key) }] : []),
-            ...(panes.length > 1 && panes.includes(tab.key) ? [{ key: "alone", label: t("Stop Side by Side"), onClick: () => {
-                setTogether(others.length > 1 ? others : []);
-                if(tab.key === activeKey) onTabSelect(others[0]);
-            } }] : []),
+            ...(!compact ? [{ key: "split", label: inSplit ? t("Remove from Split View") : t("Add to Split View"), onClick: move }] : []),
             { key: "close", label: t("Close Window"), onClick: () => closeTabs([tab]) },
-            ...(tabs.length > 1 ? [{ key: "others", label: t("Close Other Windows"), onClick: () => closeTabs(tabs.filter(({ key }) => key !== tab.key), tab.key) }] : []),
-            ...(index > 0 ? [{ key: "left", label: t("Close Windows to the Left"), onClick: () => closeTabs(tabs.slice(0, index), tab.key) }] : []),
-            ...(index < tabs.length - 1 ? [{ key: "right", label: t("Close Windows to the Right"), onClick: () => closeTabs(tabs.slice(index + 1), tab.key) }] : []),
+            ...(side.length > 1 ? [{ key: "others", label: t("Close Other Windows"), onClick: () => closeTabs(side.filter(({ key }) => key !== tab.key), tab.key) }] : []),
+            ...(index > 0 ? [{ key: "left", label: t("Close Windows to the Left"), onClick: () => closeTabs(side.slice(0, index), tab.key) }] : []),
+            ...(index < side.length - 1 ? [{ key: "right", label: t("Close Windows to the Right"), onClick: () => closeTabs(side.slice(index + 1), tab.key) }] : []),
             ...(tabs.length > 1 ? [all] : []),
         ];
     };
@@ -134,6 +140,36 @@ const DefaultAppShell = ({ className, headerTools, side, home, tabs, activeKey, 
         event.preventDefault();
         setTabMenu({ at: { x: event.clientX, y: event.clientY }, tab });
     };
+    const tabHeader = (tab: OpenTab, shownKey?: string) =>
+        <ITab key={tab.key} selected={tab.key === shownKey} title={tab.title ?? tab.entry.description}
+              icon={tabIcon?.(tab.entry)}
+              onTabSelect={() => onTabSelect(tab.key)} onTabClose={() => closeTabs([tab])}
+              onContextMenu={onTabMenu(tab)}>
+            {tab.title ?? tab.entry.name}
+        </ITab>;
+    // Which side a tab's content is on. With a split view, working in the other side makes its tab the active one.
+    const panel = (key: string) => {
+        const activate = () => { if(isSplit && key !== activeKey) onTabSelect(key); };
+        return {
+            hidden: key !== shown.main && key !== shown.split,
+            className: !isSplit ? undefined : (sideOf(key) === split ? "split" : "main") + (key === activeKey ? " active" : ""),
+            onFocusCapture: activate,
+            onPointerDownCapture: activate,
+        };
+    };
+    const tools =
+        <span className="appShell-tabTools">
+            {help && <button type="button" className="appShell-tabTool" title={t("Context Help")} aria-label={t("Context Help")} aria-pressed={helpOpen}
+                             onClick={() => showHelp(!helpOpen)}><IIcon glyph={GLYPH.help} /></button>}
+            <button type="button" className="appShell-tabTool home" title={t("Home")} aria-label={t("Home")}
+                    onClick={() => onTabSelect(HOME_KEY)}><IIcon glyph={GLYPH.home} /></button>
+            <button type="button" className="appShell-tabTool"
+                    title={headerHidden ? t("Show the header") : t("Hide the header")}
+                    aria-label={headerHidden ? t("Show the header") : t("Hide the header")}
+                    onClick={() => setHeaderHidden(!headerHidden)}>
+                <IIcon glyph={headerHidden ? GLYPH.angleDoubleDown : GLYPH.angleDoubleUp} />
+            </button>
+        </span>;
     return (
         <div {...rest} className={KEY + (className ? " " + className : "")}>
             {!headerHidden && <ShellHeader tools={headerTools} userLinks={userLinks} unsaved={unsaved} onDrawerOpen={compact ? () => setDrawerOver({ tab: activeKey }) : undefined} />}
@@ -143,43 +179,25 @@ const DefaultAppShell = ({ className, headerTools, side, home, tabs, activeKey, 
                     : <IResizableDiv direction={IResizableDiv.direction.west} className="appShell-side">
                         {side}
                     </IResizableDiv>}
-                <main className="appShell-tabs">
+                <main className={"appShell-tabs" + (isSplit ? " withSplit" : "")}>
                     <ITabList>
-                        <ITab selected={activeKey === HOME_KEY} onContextMenu={onTabMenu()} onTabSelect={() => onTabSelect(HOME_KEY)}>{t("Home")}</ITab>
-                        {tabs.map((tab) =>
-                            <ITab key={tab.key} selected={tab.key === activeKey} title={tab.title ?? tab.entry.description}
-                                icon={tabIcon?.(tab.entry)}
-                                onTabSelect={() => onTabSelect(tab.key)} onTabClose={() => closeTabs([tab])}
-                                onContextMenu={onTabMenu(tab)}>
-                                {tab.title ?? tab.entry.name}
-                            </ITab>)}
-                        <span className="appShell-tabTools">
-                            {help && <button type="button" className="appShell-tabTool" title={t("Context Help")} aria-label={t("Context Help")} aria-pressed={helpOpen}
-                                             onClick={() => showHelp(!helpOpen)}><IIcon glyph={GLYPH.help} /></button>}
-                            <button type="button" className="appShell-tabTool home" title={t("Home")} aria-label={t("Home")}
-                                    onClick={() => onTabSelect(HOME_KEY)}><IIcon glyph={GLYPH.home} /></button>
-                            <button type="button" className="appShell-tabTool"
-                                    title={headerHidden ? t("Show the header") : t("Hide the header")}
-                                    aria-label={headerHidden ? t("Show the header") : t("Hide the header")}
-                                    onClick={() => setHeaderHidden(!headerHidden)}>
-                                <IIcon glyph={headerHidden ? GLYPH.angleDoubleDown : GLYPH.angleDoubleUp} />
-                            </button>
-                        </span>
+                        <ITab selected={shown.main === HOME_KEY} onContextMenu={onTabMenu()} onTabSelect={() => onTabSelect(HOME_KEY)}>{t("Home")}</ITab>
+                        {main.map((tab) => tabHeader(tab, shown.main))}
+                        {!isSplit && tools}
                     </ITabList>
-                    <ITabPanel hidden={activeKey !== HOME_KEY}>{home}</ITabPanel>
-                    <div className="appShell-panes" hidden={activeKey === HOME_KEY}>
+                    {isSplit && <ITabList className="split" aria-label={t("Split View")}>
+                        {split.map((tab) => tabHeader(tab, shown.split))}
+                        {tools}
+                    </ITabList>}
+                    <ITabPanel {...panel(HOME_KEY)}>{home}</ITabPanel>
+                    {/* All in one list, whichever side they are on, so moving one keeps what it holds. */}
                     {tabs.map((tab) =>
-                        // Working in one of several makes it the selected tab.
-                        <ITabPanel key={tab.key} hidden={!panes.includes(tab.key)}
-                                   className={panes.length > 1 ? "beside" + (tab.key === activeKey ? " selected" : "") : undefined}
-                                   onFocusCapture={() => { if(tab.key !== activeKey && panes.includes(tab.key)) onTabSelect(tab.key); }}
-                                   onPointerDownCapture={() => { if(tab.key !== activeKey && panes.includes(tab.key)) onTabSelect(tab.key); }}>
+                        <ITabPanel key={tab.key} {...panel(tab.key)}>
                             <TabHandles tabKey={tab.key} onTabTitle={onTabTitle} onTabHelp={onTabHelp} onTabUnsaved={onTabUnsaved} onTabClose={onTabClose}>
                                 <TabContent entry={tab.entry} record={tab.record} newRecord={tab.newRecord}
                                             newValues={tab.newValues} filter={tab.filter} />
                             </TabHandles>
                         </ITabPanel>)}
-                    </div>
                 </main>
                 {help && helpOpen && (compact
                     ? <aside className="appShell-help over" aria-label={t("Context Help")}>
@@ -194,7 +212,7 @@ const DefaultAppShell = ({ className, headerTools, side, home, tabs, activeKey, 
                                message={t("There are unsaved changes - are you sure to close?")} confirmLabel={t("Close")}
                                onConfirm={() => {
                                    setClosingTabs(closingTabs.slice(1));
-                                   onTabClose(closing.key);
+                                   closeTab(closing.key);
                                }}
                                onCancel={() => setClosingTabs(closingTabs.slice(1))} />}
             {tabMenu && <IContextMenu at={tabMenu.at} items={tabMenuItems(tabMenu.tab)} onClose={() => setTabMenu(undefined)} />}

@@ -49,36 +49,37 @@
 .appShell-tabs {
     flex: 1;
     min-width: 0;
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
     background: var(--shell-content-bg);
 }
 
-.appShell-panes {
-    display: flex;
-    flex: 1;
-    min-height: 0;
+/* The split view: a second column, with tabs of its own over it. */
+.appShell-tabs.withSplit {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.appShell-panes[hidden] {
-    display: none;
+.appShell-tabs > .iTabList {
+    grid-area: 1 / 1;
 }
 
-.appShell-panes > .iTabPanel {
-    min-width: 0;
+.appShell-tabs > .iTabPanel {
+    grid-area: 2 / 1;
 }
 
-/* Side by side: the one worked in has a line along its top. */
-.appShell-panes > .beside {
+.appShell-tabs > .split {
+    grid-column: 2;
+    border-left: 1px solid var(--color-border);
+}
+
+/* The side worked in has a line along its top. */
+.appShell-tabs.withSplit > .iTabPanel {
     border-top: 2px solid transparent;
 }
 
-.appShell-panes > .beside.selected {
+.appShell-tabs.withSplit > .iTabPanel.active {
     border-top-color: var(--color-primary);
-}
-
-.appShell-panes > .beside:not([hidden]) ~ .beside:not([hidden]) {
-    border-left: 1px solid var(--color-border);
 }
 
 .appShell-tabTools {
