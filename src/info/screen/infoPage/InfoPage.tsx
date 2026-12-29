@@ -11,6 +11,7 @@ import {toLocale} from "../../../windowKit/domain/fieldValue";
 import WindowLoading from "../../../windowKit/component/windowLoading/WindowLoading";
 import useZoom from "../../../windowKit/domain/useZoom";
 import useInfo from "../../../windowKit/domain/useInfo";
+import useInfoMultiple from "../../../windowKit/domain/useInfoMultiple";
 import useInfoExport from "../../../windowKit/domain/useInfoExport";
 import useInfoNewRecord from "../../../windowKit/domain/useInfoNewRecord";
 import {INFO_PAGE_SIZE} from "../../../rest/info";
@@ -27,10 +28,12 @@ const KEY = "infoPage" as const;
 export interface InfoPageProps extends OpenerProps {}
 
 // An info window, as ZK's InfoWindow: its criteria, the records found, a page at a time, and the
-// buttons under them. Zoom (or a double click) opens a result's record in its window.
+// buttons under them. Zoom (or a double click) opens a result's record in its window. Where it has a process
+// the role may run, several results can be selected; Zoom is then for one selected alone.
 const DefaultInfoPage = ({ entry, onClose }: InfoPageProps) => {
     const context = useEnv((state) => state.context);
     const model = useInfo(entry.targetId, context);
+    const multiple = useInfoMultiple(entry.targetId);
     const locale = toLocale(contextString(context, CTX.language));
     const zoomTo = useZoom();
     const [ zoomError, setZoomError ] = useState<string>();
@@ -41,7 +44,7 @@ const DefaultInfoPage = ({ entry, onClose }: InfoPageProps) => {
     const xlsx = useInfoExport(definition, model.query);
     useTabHelp("info", definition);
     if(model.loadError) return <div className="infoPage"><IErrorMessage>{model.loadError}</IErrorMessage></div>;
-    if(!definition) return <div className="infoPage"><WindowLoading /></div>;
+    if(!definition || multiple === undefined) return <div className="infoPage"><WindowLoading /></div>;
 
     const resolve = criteriaResolver(model.values, context);
     const zoom = (row: number) => {
@@ -60,6 +63,7 @@ const DefaultInfoPage = ({ entry, onClose }: InfoPageProps) => {
             .catch((error: unknown) => setZoomError(String(error)));
     };
 
+    const selected = multiple ? model.checkedRows : model.row < 0 ? [] : [model.row];
     const rowCount = page?.records.length ?? 0;
     // How many rows the search found: `/infos` gives no count, so known only on its last page.
     const found = page?.total ?? (page && !page.hasNextPage ? (page.pageNo - 1) * INFO_PAGE_SIZE + rowCount : undefined);
@@ -75,8 +79,9 @@ const DefaultInfoPage = ({ entry, onClose }: InfoPageProps) => {
             {model.searchError && <IErrorMessage>{model.searchError}</IErrorMessage>}
             {zoomError && <IErrorMessage>{zoomError}</IErrorMessage>}
             {xlsx.error && <IErrorMessage>{xlsx.error}</IErrorMessage>}
-            <InfoGrid showRadio columns={definition.columns} records={page?.records} row={model.row} loading={model.searching}
+            <InfoGrid showRadio={!multiple} columns={definition.columns} records={page?.records} row={model.row} loading={model.searching}
                       locale={locale} onRowSelect={model.selectRow} onRowOpen={zoom}
+                      checkedRows={model.checkedRows} onCheckedRowsChange={multiple ? model.setCheckedRows : undefined}
                       sortColumn={model.query?.sortColumn} descending={model.query?.descending}
                       onSortBy={page ? model.sortBy : undefined} />
             {page && (page.pageNo > 1 || page.hasNextPage) &&
@@ -85,10 +90,16 @@ const DefaultInfoPage = ({ entry, onClose }: InfoPageProps) => {
                          hasNextPage={page.hasNextPage} pageSize={INFO_PAGE_SIZE} rowCount={rowCount} total={found}
                          onPageChange={(pageNo) => model.goToPage(pageNo + 1)} />}
             <InfoFooter disabled={model.searching} onSearch={() => model.search()} onReset={model.reset} onNew={newRecord.onNew}
-                        onZoom={() => zoom(model.row)} zoomDisabled={model.row < 0}
+                        onZoom={() => zoom(selected[0])} zoomDisabled={selected.length !== 1}
+                        selection={multiple ? {
+                            rowCount,
+                            checkedCount: selected.length,
+                            onSelectAll: () => model.setCheckedRows(page!.records.map((_, index) => index)),
+                            onDeselectAll: () => model.setCheckedRows([]),
+                        } : undefined}
                         onExport={xlsx.allowed ? xlsx.run : undefined} exportDisabled={rowCount === 0 || xlsx.exporting}
                         onCancel={onClose ?? closeTab} />
-            {page && <InfoStatusBar selectedCount={model.row < 0 ? 0 : 1} rowCount={found} />}
+            {page && <InfoStatusBar selectedCount={selected.length} rowCount={found} />}
             {newRecord.dialog}
         </div>
     )

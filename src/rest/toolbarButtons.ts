@@ -23,7 +23,7 @@ export interface ToolbarButtons {
 const text = (value: unknown) => typeof value === "string" ? value : "";
 
 // Of these processes, those the role may run, with their names in the login language.
-const runnable = async (authToken: string, ids: number[]): Promise<Map<number, RawObject>> => {
+export const runnableProcesses = async (authToken: string, ids: number[]): Promise<Map<number, RawObject>> => {
     if(ids.length === 0) return new Map();
     const params = new URLSearchParams({ "$filter": ids.map((id) => `AD_Process_ID eq ${id}`).join(" or ") });
     const { data } = await HttpClient.get<{ processes?: RawObject[] }>(
@@ -67,7 +67,7 @@ export const getToolbarButtons = async (authToken: string, windowId: number, tab
         return tabId !== undefined && processId !== undefined && tabIds.includes(tabId) && !hiddenIds.has(id)
             ? [{ id, tabId, processId, order: Number(values.SeqNo) || id, values }] : [];
     }).sort((a, b) => a.order - b.order);
-    const processes = await runnable(authToken, [...new Set(offered.map(({ processId }) => processId))]);
+    const processes = await runnableProcesses(authToken, [...new Set(offered.map(({ processId }) => processId))]);
     return { hidden: [...hidden], hiddenInTab, processes: offered.flatMap(({ id, tabId, processId, values }) => {
         const process = processes.get(processId);
         return process ? [{ key: `button-${id}`, tabId, processId, name: text(process.Name), description: text(process.Description) || undefined,
