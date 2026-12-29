@@ -13,10 +13,22 @@ import {
     getTabRecords,
     writeTabRecord,
     type ParentRecord,
+    type RecordPage,
     type RecordTarget,
     type TabQuery,
 } from "../../rest/windowRecords";
-import type {TabRecords} from "../../windowKit/domain/tabRecords";
+import {
+    currentPlace,
+    currentRecord,
+    joinPage,
+    keepNear,
+    pageBeside,
+    pageSizeOf,
+    sideNeeded,
+    withoutRecords,
+    type Side,
+    type TabRecords,
+} from "../../windowKit/domain/tabRecords";
 import type {ModelRecord, RecordValue, WindowDefinition} from "../../rest/types";
 import {
     applyServerValues,
@@ -72,9 +84,6 @@ export interface WindowView {
     busy: boolean;
 }
 
-// Which record to show once a page has loaded.
-type RowChoice = "first" | "last" | number;
-
 const NO_RECORDS: TabRecords = { page: null, query: {}, loading: false, row: -1 };
 
 // The record a zoom opens the window at: a record of a table one of its tabs shows.
@@ -107,6 +116,8 @@ export const useWindow = (windowId: number | undefined, windowContext: Context, 
         setView(latest.current);
     };
 
+    const records = (tabIndex: number) => latest.current?.records[tabIndex] ?? NO_RECORDS;
+
     const setTabRecords = (tabIndex: number, change: (records: TabRecords) => TabRecords) => update((current) => {
         const records = [...current.records];
         records[tabIndex] = change(records[tabIndex]);
@@ -118,14 +129,15 @@ export const useWindow = (windowId: number | undefined, windowContext: Context, 
     const calloutRequests = useRef<number[]>([]);
     const dropCallouts = (tabIndex: number) => { calloutRequests.current[tabIndex] = (calloutRequests.current[tabIndex] ?? 0) + 1; };
 
-    // Makes a record current in a tab, and empties the tabs below it.
-    const showRow = (tabIndex: number, row: number) => {
+    // Counts the times a tab was read anew, or lost records: see TabRecords.read.
+    const reads = useRef(0);
+
+    // Shows a tab's current record as it was saved, and empties the tabs below it.
+    const showCurrent = (tabIndex: number) => {
         dropCallouts(tabIndex);
         update((current) => {
-            const page = current.records[tabIndex].page;
-            const record = page && row >= 0 ? page.records[row] ?? null : null;
+            const record = currentRecord(current.records[tabIndex]) ?? null;
             const records = [...current.records];
-            records[tabIndex] = { ...records[tabIndex], row: record ? row : -1 };
             const { tabs } = current.state.definition;
             for(let index = tabIndex + 1; index < tabs.length && tabs[index].tabLevel > tabs[tabIndex].tabLevel; index++) {
                 records[index] = NO_RECORDS;
@@ -136,14 +148,100 @@ export const useWindow = (windowId: number | undefined, windowContext: Context, 
         if(current && current.current === tabIndex && current.detail !== undefined) load(current.detail, {});
     };
 
+    // Makes one of the loaded records of a tab current.
+    const showRow = (tabIndex: number, row: number) => {
+        setTabRecords(tabIndex, (tabRecords) =>
+            ({ ...tabRecords, row: tabRecords.page?.records[row] ? row : -1, away: undefined }));
+        showCurrent(tabIndex);
+        const place = currentPlace(records(tabIndex));
+        if(place >= 0) keepAround(tabIndex, place, place);
+    };
+
+    const readPage = (current: WindowView, tabIndex: number, query: TabQuery) => {
+        const { definition } = current.state;
+        const tab = definition.tabs[tabIndex];
+        return runEnvRequest(async (authToken) => {
+            const page = await getTabRecords(authToken, definition.slug, tab.slug, tab.keyColumnName, parentOf(current, tabIndex), query);
+            return { ...page, records: await addHiddenValues(authToken, tab, page.records) };
+        });
+    };
+
+    // The page being added to each tab's records, one at a time.
+    const extending = useRef<(Promise<void> | undefined)[]>([]);
+
+    // Loads the page on one side of a tab's records, if there is one. Not under a new record, whose row
+    // is last in the grid.
+    const extend = (tabIndex: number, side: Side): Promise<void> => {
+        const running = extending.current[tabIndex];
+        if(running) return running;
+        const current = latest.current;
+        const { page, query, loading } = records(tabIndex);
+        const pageNo = page ? pageBeside(page, side) : undefined;
+        if(!current || !page || loading || pageNo === undefined || current.state.tabs[tabIndex].isNew) return Promise.resolve();
+        const requestId = requests.current[tabIndex];
+        const edge = ({ start, records: list }: RecordPage) => side === "before" ? start : start + list.length;
+        const added = readPage(current, tabIndex, { ...query, pageNo })
+            .then((found) => {
+                // Not when the tab was read again, or that end of it changed, in the meantime.
+                const now = records(tabIndex).page;
+                if(requests.current[tabIndex] !== requestId || !now || edge(now) !== edge(page)) return;
+                setTabRecords(tabIndex, (tabRecords) => joinPage(tabRecords, found, side));
+            })
+            .catch((error: unknown) => {
+                if(requests.current[tabIndex] !== requestId) return;
+                update((value) => ({ ...value, message: { text: idempiere.restError(error).message, error: true } }));
+            })
+            .finally(() => { extending.current[tabIndex] = undefined; });
+        extending.current[tabIndex] = added;
+        return added;
+    };
+
+    // With the records at these places in view: loads more when they are near an end of those loaded,
+    // and lets go of the ones far from them.
+    const keepAround = (tabIndex: number, first: number, last: number) => {
+        const tabRecords = records(tabIndex);
+        if(!tabRecords.page || tabRecords.loading || latest.current?.state.tabs[tabIndex].isNew) return;
+        const kept = keepNear(tabRecords, Math.floor((first + last) / 2));
+        if(kept !== tabRecords) setTabRecords(tabIndex, () => kept);
+        const side = sideNeeded(kept.page!, first, last);
+        if(side) extend(tabIndex, side);
+    };
+
+    // Makes the record at a place among all the tab's current, loading its page when it isn't there.
+    // False when there is no such record.
+    const goTo = async (tabIndex: number, place: number): Promise<boolean> => {
+        // A page may be on its way for the other side first.
+        for(let tries = 0; tries < 3; tries++) {
+            const { page } = records(tabIndex);
+            if(!page || place < 0 || place >= page.rowCount) return false;
+            const row = place - page.start;
+            if(row >= 0 && row < page.records.length) {
+                showRow(tabIndex, row);
+                return true;
+            }
+            if(row !== -1 && row !== page.records.length) break;
+            await extend(tabIndex, row < 0 ? "before" : "after");
+        }
+        await loadAt(tabIndex, place, true);
+        return true;
+    };
+
+    // Reads the tab again from the page a place is in, the record there current.
+    const loadAt = (tabIndex: number, place: number, sameRead = false): Promise<void> => {
+        const { page, query } = records(tabIndex);
+        const size = page ? pageSizeOf(page) : 1;
+        const from = page ? Math.max(place, 0) : 0;
+        return load(tabIndex, { ...query, pageNo: Math.floor(from / size) }, from % size, sameRead);
+    };
+
+    // Reads a page of the tab in place of its records, and makes the record at `row` of it current.
+    // `sameRead`: it is a move among the same records, so what is ticked holds.
     // Resolves once the records are shown (or failed to read).
-    const load = (tabIndex: number, query: TabQuery, choice: RowChoice = "first"): Promise<void> => {
+    const load = (tabIndex: number, query: TabQuery, row = 0, sameRead = false): Promise<void> => {
         const current = latest.current;
         if(!current) return Promise.resolve();
         const { definition } = current.state;
-        const tab = definition.tabs[tabIndex];
 
-        let parent: ParentRecord | undefined;
         const parentIndex = parentTabIndex(definition, tabIndex);
         if(parentIndex !== undefined) {
             const record = current.state.tabs[parentIndex].saved;
@@ -151,7 +249,6 @@ export const useWindow = (windowId: number | undefined, windowContext: Context, 
                 setTabRecords(tabIndex, () => ({ ...NO_RECORDS, query }));
                 return Promise.resolve();
             }
-            parent = { tabSlug: definition.tabs[parentIndex].slug, recordId: record.id };
         } else if(tabIndex !== 0) {
             const text = "Only the first tab of a window can be read without a parent record";
             setTabRecords(tabIndex, () => ({ ...NO_RECORDS, query, error: text }));
@@ -162,16 +259,13 @@ export const useWindow = (windowId: number | undefined, windowContext: Context, 
         const requestId = (requests.current[tabIndex] ?? 0) + 1;
         requests.current[tabIndex] = requestId;
         setTabRecords(tabIndex, (records) => ({ ...records, query, loading: true, error: undefined }));
-        return runEnvRequest(async (authToken) => {
-            const page = await getTabRecords(authToken, definition.slug, tab.slug, tab.keyColumnName, parent, query);
-            return { ...page, records: await addHiddenValues(authToken, tab, page.records) };
-        })
+        return readPage(current, tabIndex, query)
             .then((page) => {
                 if(requests.current[tabIndex] !== requestId) return;
-                setTabRecords(tabIndex, (records) => ({ ...records, page, loading: false }));
+                setTabRecords(tabIndex, (records) => ({ ...records, page, loading: false,
+                    read: sameRead && records.read !== undefined ? records.read : ++reads.current }));
                 const count = page.records.length;
-                const row = choice === "first" ? 0 : choice === "last" ? count - 1 : Math.min(choice, count - 1);
-                showRow(tabIndex, count > 0 ? row : -1);
+                showRow(tabIndex, Math.min(row, count - 1));
             })
             .catch((error: unknown) => {
                 if(requests.current[tabIndex] !== requestId) return;
@@ -244,7 +338,8 @@ export const useWindow = (windowId: number | undefined, windowContext: Context, 
     // Puts a saved record in the tab's page: in its row, or last when it is new, where the grid
     // showed it while it was edited.
     const putInPage = (tabIndex: number, record: ModelRecord, wasNew: boolean) => setTabRecords(tabIndex, (records) => {
-        const page = records.page ?? { records: [], rowCount: 0, pageCount: 1, pageNo: 0, pageSize: 100 };
+        const page = records.page ?? { records: [], rowCount: 0, pageCount: 1, pageNo: 0, pageSize: 100, start: 0 };
+        if(!wasNew && records.away) return { ...records, away: { ...records.away, record } };
         const list = [...page.records];
         if(wasNew || records.row < 0) list.push(record);
         else list[records.row] = record;
@@ -252,6 +347,7 @@ export const useWindow = (windowId: number | undefined, windowContext: Context, 
             ...records,
             page: { ...page, records: list, rowCount: page.rowCount + (wasNew ? 1 : 0) },
             row: wasNew || records.row < 0 ? list.length - 1 : records.row,
+            away: undefined,
         };
     });
 
@@ -275,6 +371,7 @@ export const useWindow = (windowId: number | undefined, windowContext: Context, 
                     setTabRecords(parentIndex, (records) => records.page ? {
                         ...records,
                         page: { ...records.page, records: records.page.records.map((row) => row.id === record.id ? record : row) },
+                        away: records.away?.record.id === record.id ? { ...records.away, record } : records.away,
                     } : records);
                 })
                 .catch(() => undefined);
@@ -310,7 +407,7 @@ export const useWindow = (windowId: number | undefined, windowContext: Context, 
                 const text = docAction && typeof status === "object" && status !== null
                     ? `${t("Document status")}: ${status.identifier}` : t(STATUS.saved);
                 update((value) => ({ ...value, busy: false, message: { text, error: false } }));
-                showRow(tabIndex, latest.current!.records[tabIndex].row);
+                showCurrent(tabIndex);
                 refreshParents(tabIndex);
                 addToRecentItems(tabIndex);
                 return true;
@@ -350,7 +447,7 @@ export const useWindow = (windowId: number | undefined, windowContext: Context, 
         } catch(error) {
             showError(error);
         }
-        showRow(tabIndex, latest.current!.records[tabIndex].row);
+        showCurrent(tabIndex);
         refreshParents(tabIndex);
     };
 
@@ -423,8 +520,6 @@ export const useWindow = (windowId: number | undefined, windowContext: Context, 
         return () => { cancelled = true; };
     }, [docTypeId]);
 
-    const records = (tabIndex: number) => latest.current?.records[tabIndex] ?? NO_RECORDS;
-
     return {
         view,
         loadError,
@@ -435,29 +530,23 @@ export const useWindow = (windowId: number | undefined, windowContext: Context, 
         // replaces it.
         showMessage: (text: string, error = true) => update((value) => ({ ...value, message: { text, error } })),
 
-        // The next or previous record of a tab, the shown one unless given, moving to the next or
-        // previous page at the ends. False when there is none.
-        step: async (by: 1 | -1, tabIndex = latest.current?.current ?? 0): Promise<boolean> => {
-            const { page, row, query } = records(tabIndex);
-            if(!page) return false;
-            const next = row + by;
-            if(next >= 0 && next < page.records.length) showRow(tabIndex, next);
-            else if(by > 0 && page.pageNo < page.pageCount - 1) await load(tabIndex, { ...query, pageNo: page.pageNo + 1 }, "first");
-            else if(by < 0 && page.pageNo > 0) await load(tabIndex, { ...query, pageNo: page.pageNo - 1 }, "last");
-            else return false;
-            return true;
+        // The next or previous record of a tab, the shown one unless given. False when there is none.
+        step: (by: 1 | -1, tabIndex = latest.current?.current ?? 0): Promise<boolean> =>
+            goTo(tabIndex, currentPlace(records(tabIndex)) + by),
+
+        // The first or last record of a tab, the shown one unless given.
+        toEnd: async (end: "first" | "last", tabIndex = latest.current?.current ?? 0) => {
+            const { page } = records(tabIndex);
+            if(!page || !await goTo(tabIndex, end === "first" ? 0 : page.rowCount - 1)) return;
+            // The last page may be a few records only.
+            if(end === "last") await extend(tabIndex, "before");
         },
 
-        // The first or last record of a tab, the shown one unless given, across pages.
-        toEnd: (end: "first" | "last", tabIndex = latest.current?.current ?? 0) => {
-            const { page, query } = records(tabIndex);
-            if(!page) return;
-            const pageNo = end === "first" ? 0 : Math.max(page.pageCount - 1, 0);
-            if(pageNo !== page.pageNo) load(tabIndex, { ...query, pageNo }, end);
-            else showRow(tabIndex, end === "first" ? 0 : page.records.length - 1);
+        // A grid shows these rows of the loaded records.
+        rowsSeen: (tabIndex: number, first: number, last: number) => {
+            const start = records(tabIndex).page?.start ?? 0;
+            keepAround(tabIndex, start + first, start + last);
         },
-
-        goToPage: (tabIndex: number, pageNo: number) => load(tabIndex, { ...records(tabIndex).query, pageNo }),
 
         // Sorts by a column: ascending first, then descending.
         sortBy: (tabIndex: number, columnName: string) => {
@@ -475,9 +564,8 @@ export const useWindow = (windowId: number | undefined, windowContext: Context, 
 
         // Reads the tab again, staying on the same record where it can.
         refresh: (tabIndex: number) => {
-            const { query, row } = records(tabIndex);
             update((value) => ({ ...value, message: { text: t(STATUS.refreshed), error: false } }));
-            return load(tabIndex, query, Math.max(row, 0));
+            return loadAt(tabIndex, currentPlace(records(tabIndex)));
         },
 
         setViewMode: (mode: ViewMode) => update((current) => ({ ...current, view: mode })),
@@ -563,7 +651,7 @@ export const useWindow = (windowId: number | undefined, windowContext: Context, 
             const ignored = { text: t(STATUS.ignored), error: false };
             if(current.state.tabs[tabIndex].isNew) {
                 update((value) => ({ ...value, message: ignored }));
-                showRow(tabIndex, current.records[tabIndex].row);
+                showCurrent(tabIndex);
             }
             else update((value) => ({ ...value, message: ignored, state: undo(value.state, tabIndex) }));
         },
@@ -600,19 +688,14 @@ export const useWindow = (windowId: number | undefined, windowContext: Context, 
                         : ids ? `${t(STATUS.deleted)}: ${deleted.length}` : t(STATUS.deleted);
                     update((value) => ({ ...value, busy: false, message: { text, error: failure !== undefined } }));
                     if(deleted.length === 0) return;
-                    let next = -1;
-                    setTabRecords(tabIndex, (tabRecords) => {
-                        if(!tabRecords.page) return tabRecords;
-                        const list = tabRecords.page.records.filter((record) => !deleted.includes(record.id));
-                        next = list.length === 0 ? -1 : Math.min(Math.max(tabRecords.row, 0), list.length - 1);
-                        return {
-                            ...tabRecords,
-                            page: { ...tabRecords.page, records: list,
-                                rowCount: Math.max(tabRecords.page.rowCount - deleted.length, 0) },
-                            row: next,
-                        };
-                    });
-                    showRow(tabIndex, next);
+                    const before = records(tabIndex);
+                    const left = withoutRecords(before, deleted);
+                    setTabRecords(tabIndex, () => ({ ...left, read: ++reads.current }));
+                    // Ticked records may no longer be loaded: which places they left isn't known then.
+                    const allLoaded = deleted.every((id) => before.page?.records.some((record) => record.id === id));
+                    const noneLeft = left.page?.records.length === 0 && left.page.rowCount > 0;
+                    if(allLoaded && !noneLeft) showCurrent(tabIndex);
+                    else loadAt(tabIndex, Math.min(currentPlace(before), (left.page?.rowCount ?? 0) - 1));
                     refreshParents(tabIndex);
                 })
                 .catch(showError);
@@ -629,9 +712,8 @@ export const useWindow = (windowId: number | undefined, windowContext: Context, 
                 : firstDetail(current.state, tabIndex);
             update((value) => ({ ...value, current: tabIndex, detail, view: mode ?? (opensAsForm(value.state.definition.tabs[tabIndex]) ? "form" : "grid") }));
             if(goingUp) return;
-            const { page, row } = records(tabIndex);
-            if(!page) load(tabIndex, {});
-            else if(row >= 0 && detail !== undefined) load(detail, {});
+            if(!records(tabIndex).page) load(tabIndex, {});
+            else if(currentPlace(records(tabIndex)) >= 0 && detail !== undefined) load(detail, {});
         },
     };
 }

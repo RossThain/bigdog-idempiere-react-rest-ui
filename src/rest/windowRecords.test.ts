@@ -10,7 +10,7 @@ describe("toRecordPage", () => {
                 C_BP_Group_ID: { propertyLabel: "Business Partner Group", id: 1000001, identifier: "Standard", "model-name": "c_bp_group" },
             }],
         }, "C_BPartner_ID");
-        expect(page).toMatchObject({ rowCount: 3403, pageCount: 35, pageNo: 1, pageSize: 100 });
+        expect(page).toMatchObject({ rowCount: 3403, pageCount: 35, pageNo: 1, pageSize: 100, start: 100 });
         expect(page.records[0]).toEqual({
             id: 1000100, uid: "d04b",
             values: { Value: "JoeBlock", IsCustomer: true, C_BP_Group_ID: { id: 1000001, identifier: "Standard" }, C_BPartner_ID: 1000100 },
@@ -23,7 +23,7 @@ describe("toRecordPage", () => {
     });
 
     it("reads an empty answer as no records", () => {
-        expect(toRecordPage({})).toEqual({ records: [], rowCount: 0, pageCount: 1, pageNo: 0, pageSize: 0 });
+        expect(toRecordPage({})).toEqual({ records: [], rowCount: 0, pageCount: 1, pageNo: 0, pageSize: 0, start: 0 });
     });
 });
 

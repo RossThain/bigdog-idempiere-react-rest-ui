@@ -1,5 +1,5 @@
 import './recordGrid.css'
-import {useCallback, useEffect, useRef, useState, type ComponentProps, type CSSProperties} from "react";
+import {useCallback, useEffect, useLayoutEffect, useRef, useState, type ComponentProps, type CSSProperties} from "react";
 import IContextMenu, {type IContextMenuPoint} from "../../../components/contextMenu/IContextMenu";
 import ITable from "../../../components/table/ITable";
 import ITableHeaderCell from "../../../components/table/ITableHeaderCell";
@@ -17,13 +17,16 @@ import RecordGridEmpty from "../recordGridEmpty/RecordGridEmpty";
 import {gridFields} from "../../domain/tabLayout";
 import {withoutEmptyColumns} from "../../domain/gridLayout";
 import {gridColumnWidth} from "../../domain/gridColumnWidth";
-import type {TabRecords} from "../../domain/tabRecords";
-import type {RecordPage} from "../../../rest/windowRecords";
+import {currentRecord as currentOf, type TabRecords} from "../../domain/tabRecords";
+import type {ModelRecord} from "../../../rest/types";
 import {MEDIA, useMediaQuery} from "../../../theme/media";
 import ComponentRenderer from "../../../registry/ComponentRenderer";
 import {t} from "../../../registry/translate";
 
 const KEY = "recordGrid" as const;
+
+// The tick of a new record's row, which has no id yet.
+const NEW_ROW = -1;
 
 // The current record, edited in the grid as ZK's grid edits its current row: its values and how to
 // change them. A new record is a row of its own, last.
@@ -54,8 +57,13 @@ export interface RecordGridProps extends ComponentProps<"div"> {
     onSortBy?: (columnName: string) => void;
     // Shown when the tab has no records; ZK's FindZeroRecords message, "No Records found", by default.
     emptyText?: string;
-    // Told the ticked rows' places in the page each time they change.
-    onCheckedRowsChange?: (rows: number[]) => void;
+    // The ticked records' ids, where they are kept outside the grid; else it keeps them itself.
+    checkedRecords?: number[];
+    // Told the ticked records' ids each time they change. They may include records no longer loaded.
+    onCheckedRecordsChange?: (ids: number[]) => void;
+    // Told which rows are in view, by their places in the loaded records, as it scrolls and as they
+    // change, so more can be loaded.
+    onRowsSeen?: (first: number, last: number) => void;
     editing?: RecordGridEditing;
     // The current row is edited all the time, not from a double click: the Quick Form's.
     editCurrent?: boolean;
@@ -66,11 +74,11 @@ export interface RecordGridProps extends ComponentProps<"div"> {
 // A tab's records as a grid, as ZK's grid view: the grid's columns, sortable, the current record
 // marked. First, as ZK's selection column, a check box on each row to tick it, and one in the heading
 // that ticks every row shown, or unticks them all when they all are. Clicking a row makes it the
-// current record without ticking it, as in ZK; the ticks are cleared when another page loads. Then,
+// current record without ticking it, as in ZK; the ticks stay as more records load, and are cleared when the tab is read again. Then,
 // as ZK's current row indicator, the current row's edit button, which opens it as a double click does.
 // Those two stay in sight as it scrolls sideways, and a right click on a heading freezes the columns up to it too,
 // until it is reset; not with a finger, as ZK's.
-const DefaultRecordGrid = ({ className, tab, records, locale, onRowSelect, onRowOpen, onSortBy, emptyText = t("No Records found"), onCheckedRowsChange, editing, editCurrent, onColumnResize,
+const DefaultRecordGrid = ({ className, tab, records, locale, onRowSelect, onRowOpen, onSortBy, emptyText = t("No Records found"), checkedRecords, onCheckedRecordsChange, onRowsSeen, onScroll, editing, editCurrent, onColumnResize,
                       ...rest }: RecordGridProps) => {
     const fields = tab.hideEmptyColumns ? withoutEmptyColumns(gridFields(tab), records.page?.records ?? [], editing) : gridFields(tab);
     // The column being dragged, which only this grid follows until it is let go.
@@ -78,21 +86,21 @@ const DefaultRecordGrid = ({ className, tab, records, locale, onRowSelect, onRow
     // ZK's column widths, the table as wide as they are together, so each holds its width.
     const widths = fields.map((field, index) => dragging?.fieldId === field.id ? dragging.width : gridColumnWidth(field, index));
     const tableWidth = widths.reduce((total, width) => total + width, 0);
-    // The ticks, with the page they are for.
-    const [ checked, setChecked ] = useState<{ page: RecordPage | null; rows: number[] }>({ page: null, rows: [] });
-    const checkedRows = checked.page === records.page ? checked.rows : [];
-    const count = records.page?.records.length ?? 0;
-    // A new record's row is ticked as any other: its place is after the page's rows, where it goes
-    // once saved.
-    const newIndex = editing?.isNew ? count : -1;
-    const rowCount = count + (editing?.isNew ? 1 : 0);
-    const allChecked = rowCount > 0 && checkedRows.length === rowCount;
-    const check = (rows: number[]) => {
-        setChecked({ page: records.page, rows });
-        onCheckedRowsChange?.(rows);
+    // The ticks, by record, with the read of the tab they are for.
+    const read = records.read ?? records.page;
+    const [ checked, setChecked ] = useState<{ read: unknown; keys: number[] }>({ read: null, keys: [] });
+    const ownKeys = checked.read === read ? checked.keys : [];
+    const checkedKeys = checkedRecords ? [...checkedRecords, ...ownKeys.filter((key) => key < 0)] : ownKeys;
+    // What a row is known by: its place among all the records where the table has no key.
+    const keyOf = (record: ModelRecord, index: number) => record.id ?? -2 - (records.page?.start ?? 0) - index;
+    const rowKeys = [...(records.page?.records.map(keyOf) ?? []), ...(editing?.isNew ? [NEW_ROW] : [])];
+    const allChecked = rowKeys.length > 0 && rowKeys.every((key) => checkedKeys.includes(key));
+    const check = (keys: number[]) => {
+        setChecked({ read, keys });
+        onCheckedRecordsChange?.(keys.filter((key) => key >= 0));
     };
-    const toggle = (index: number) =>
-        check(checkedRows.includes(index) ? checkedRows.filter((row) => row !== index) : [...checkedRows, index]);
+    const toggle = (key: number) =>
+        check(checkedKeys.includes(key) ? checkedKeys.filter((other) => other !== key) : [...checkedKeys, key]);
     const { page, row, query, loading } = records;
     // A new record's row is scrolled to once, when it appears.
     const scrollToNew = useCallback((element: HTMLTableRowElement | null) => element?.scrollIntoView({ block: "nearest" }), []);
@@ -118,6 +126,47 @@ const DefaultRecordGrid = ({ className, tab, records, locale, onRowSelect, onRow
         const cell = container.current?.querySelector<HTMLTableRowElement>("tr.recordGrid-editing")?.cells[cellIndex];
         cell?.querySelector<HTMLElement>("input, textarea, select, button")?.focus();
     });
+    // The first row in view, by its place among all the records, and how far down it was.
+    const anchor = useRef<{ place: number; id: number; top: number }>(undefined);
+    const look = () => {
+        const box = container.current;
+        const { tHead, tBodies } = box?.querySelector("table") ?? {};
+        const rows = tBodies?.[0]?.rows;
+        // Not while the grid is hidden, as in a shell tab that isn't shown.
+        if(!box || !tHead || !rows || !page || page.records.length === 0 || box.clientHeight === 0) return;
+        const height = tBodies[0].offsetHeight / rows.length;
+        const rowAt = (y: number) => Math.min(Math.max(Math.floor(y / height), 0), page.records.length - 1);
+        const first = rowAt(box.scrollTop);
+        anchor.current = { place: page.start + first, id: page.records[first].id, top: rows[first].offsetTop - box.scrollTop };
+        onRowsSeen?.(first, rowAt(box.scrollTop + box.clientHeight - tHead.offsetHeight - 1));
+    };
+    const scrollToCurrent = () => {
+        const box = container.current;
+        const table = box?.querySelector("table");
+        const element = row >= 0 ? table?.tBodies[0]?.rows[row] : undefined;
+        if(!box || !element) return;
+        const highest = element.offsetTop - (table?.tHead?.offsetHeight ?? 0);
+        const lowest = element.offsetTop + element.offsetHeight - box.clientHeight;
+        if(box.scrollTop > highest) box.scrollTop = highest;
+        else if(box.scrollTop < lowest) box.scrollTop = lowest;
+    };
+    // Records loaded or let go above those in view leave them where they are. Read again, the grid
+    // shows the current record.
+    useLayoutEffect(() => {
+        const kept = anchor.current;
+        const index = kept && page ? kept.place - page.start : -1;
+        const element = container.current?.querySelector("table")?.tBodies[0]?.rows[index];
+        if(kept && element && page?.records[index]?.id === kept.id) container.current!.scrollTop = element.offsetTop - kept.top;
+        else scrollToCurrent();
+        look();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [page]);
+    // Moved to another record, as with the window's arrows.
+    const currentId = currentOf(records)?.id;
+    useLayoutEffect(() => {
+        scrollToCurrent();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [currentId]);
     const editCells = (keyPrefix: string) => editing && fields.map((field, index) =>
         <GridEditCell key={keyPrefix + field.id} {...freeze(index)} windowId={editing.windowId} field={field}
                       value={editing.values[field.columnName] ?? null} state={editing.fieldStates[field.columnName]}
@@ -130,13 +179,13 @@ const DefaultRecordGrid = ({ className, tab, records, locale, onRowSelect, onRow
         : query.descending ? ITableHeaderCell.sort.Descending : ITableHeaderCell.sort.Ascending;
 
     return (
-        <div {...rest} ref={container} className={"recordGrid" + (loading ? " loading" : "") + (touch ? "" : " freezes") + (className ? " " + className : "")}>
+        <div {...rest} ref={container} onScroll={(event) => { onScroll?.(event); look(); }} className={"recordGrid" + (loading ? " loading" : "") + (touch ? "" : " freezes") + (className ? " " + className : "")}>
             <ITable style={{ width: `calc(${tableWidth}px + var(--record-grid-check-width) + var(--record-grid-indicator-width))` }}>
                 <thead>
                     <tr>
                         <ITableHeaderCell className="recordGrid-check">
-                            <ICheckBox isChecked={allChecked} disabled={rowCount === 0} aria-label={t("Select all")}
-                                       onCheckChanged={() => check(allChecked ? [] : Array.from({ length: rowCount }, (_, index) => index))} />
+                            <ICheckBox isChecked={allChecked} disabled={rowKeys.length === 0} aria-label={t("Select all")}
+                                       onCheckChanged={() => check(allChecked ? [] : [...new Set([...checkedKeys, ...rowKeys])])} />
                         </ITableHeaderCell>
                         <ITableHeaderCell className="recordGrid-indicator" />
                         {fields.map((field, index) =>
@@ -158,7 +207,7 @@ const DefaultRecordGrid = ({ className, tab, records, locale, onRowSelect, onRow
                 </thead>
                 <tbody>
                     {page?.records.map((record, index) =>
-                        <ITableRow key={record.id ?? index} selected={index === row && !editing?.isNew}
+                        <ITableRow key={keyOf(record, index)} selected={index === row && !editing?.isNew}
                                    className={index === editedRow ? "recordGrid-editing" : undefined}
                                    // Clicking the current row again, or into its editors, keeps it.
                                    onClick={(event) => {
@@ -182,8 +231,8 @@ const DefaultRecordGrid = ({ className, tab, records, locale, onRowSelect, onRow
                             <ITableCell className="recordGrid-check" cellAlign={ITableCell.align.Center}
                                         onClick={(event) => event.stopPropagation()}
                                         onDoubleClick={(event) => event.stopPropagation()}>
-                                <ICheckBox isChecked={checkedRows.includes(index)} aria-label={t("Select")}
-                                           onCheckChanged={() => toggle(index)} />
+                                <ICheckBox isChecked={checkedKeys.includes(keyOf(record, index))} aria-label={t("Select")}
+                                           onCheckChanged={() => toggle(keyOf(record, index))} />
                             </ITableCell>
                             <ITableCell className="recordGrid-indicator" cellAlign={ITableCell.align.Center}
                                         onDoubleClick={(event) => event.stopPropagation()}>
@@ -200,8 +249,8 @@ const DefaultRecordGrid = ({ className, tab, records, locale, onRowSelect, onRow
                         <ITableRow className="recordGrid-new"
                                    ref={scrollToNew}>
                             <ITableCell className="recordGrid-check" cellAlign={ITableCell.align.Center}>
-                                <ICheckBox isChecked={checkedRows.includes(newIndex)} aria-label={t("Select")}
-                                           onCheckChanged={() => toggle(newIndex)} />
+                                <ICheckBox isChecked={checkedKeys.includes(NEW_ROW)} aria-label={t("Select")}
+                                           onCheckChanged={() => toggle(NEW_ROW)} />
                             </ITableCell>
                             <ITableCell className="recordGrid-indicator" />
                             {editCells("new")}

@@ -9,7 +9,6 @@ import IDialogHeading from "../../../components/dialog/IDialogHeading";
 import IDialogFooter from "../../../components/dialog/IDialogFooter";
 import IConfirmPanel from "../../../components/dialog/IConfirmPanel";
 import IIcon from "../../../components/icon/IIcon";
-import IPaging from "../../../components/paging/IPaging";
 import {GLYPH, type Glyph} from "../../../components/icon/glyphs";
 import type {TabDefinition} from "../../../rest/types";
 import type {TabRecords} from "../../../windowKit/domain/tabRecords";
@@ -44,8 +43,10 @@ export interface QuickFormProps {
     onRefresh: () => Move;
     onSortBy: (columnName: string) => Move;
     onUnSort: () => Move;
-    onPageChange: (pageNo: number) => Move;
-    onCheckedRowsChange: (rows: number[]) => void;
+    // The grid's: see RecordGrid.
+    onRowsSeen: (first: number, last: number) => void;
+    onCheckedRecordsChange: (ids: number[]) => void;
+    checkedRecords: number[];
     // Opens Customize for its columns.
     onCustomize: () => void;
     onColumnResize: (fieldId: number, width: number) => void;
@@ -74,7 +75,7 @@ const atEdge = (target: EventTarget, by: 1 | -1): boolean => {
 // current row is always being edited; Enter or Down saves it and goes to the next, a new one after
 // the last; Up goes back; Left and Right change cell.
 const DefaultQuickForm = (props: QuickFormProps) => {
-    const { tab, records, editing, locale, message, busy, canNew, canDelete, onDelete, onCheckedRowsChange } = props;
+    const { tab, records, editing, locale, message, busy, canNew, canDelete, onDelete, onCheckedRecordsChange, onRowsSeen, checkedRecords } = props;
     const grid = useRef<HTMLDivElement>(null);
     // The props of the last render: a move waits for the cell's own change to be taken in first.
     const latest = useRef(props);
@@ -192,7 +193,6 @@ const DefaultQuickForm = (props: QuickFormProps) => {
         <IDialogButton buttonType={IButton.type.Muted} title={title} aria-label={title} disabled={busy || !onClick} onClick={onClick}>
             <IIcon glyph={glyph} />
         </IDialogButton>;
-    const { page } = records;
     return (
         <IOverlay>
             <IDialog fillsPhone role="dialog" aria-label={t("Quick Form")} className={KEY} data-own-enter onKeyDown={onKeyDown}
@@ -212,13 +212,11 @@ const DefaultQuickForm = (props: QuickFormProps) => {
                     <RecordGrid tab={tab} records={records} locale={locale} editing={editing} editCurrent
                                 onRowSelect={(row, at) => { move((now) => now.onRowSelect(row), at); }}
                                 onSortBy={(column) => { move((now) => now.onSortBy(column)); }}
-                                onCheckedRowsChange={onCheckedRowsChange} onColumnResize={props.onColumnResize} />
+                                checkedRecords={checkedRecords} onCheckedRecordsChange={onCheckedRecordsChange} onRowsSeen={onRowsSeen} onColumnResize={props.onColumnResize} />
                 </div>
                 <div className={KEY + "-status"}>
                     <WindowStatusLine message={message?.text} error={message?.error} messageKey={message} />
-                    {page && page.pageCount > 1 &&
-                        <IPaging pageNo={page.pageNo} pageCount={page.pageCount}
-                                 onPageChange={(pageNo) => { move((now) => now.onPageChange(pageNo)); }} />}
+                    {checkedRecords.length > 0 && <span>{t("Selected {0} rows", checkedRecords.length)}</span>}
                 </div>
                 <IDialogFooter>
                     <IConfirmPanel okLabel={`${t("Save and Close")} (Alt+K)`} okDisabled={busy} onOk={ok}

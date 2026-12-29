@@ -5,7 +5,6 @@ import ITab from "../../../components/tab/ITab";
 import IToolbar from "../../../components/toolbar/IToolbar";
 import IToolbarButton from "../../../components/toolbar/IToolbarButton";
 import IIcon from "../../../components/icon/IIcon";
-import IPaging from "../../../components/paging/IPaging";
 import {GLYPH} from "../../../components/icon/glyphs";
 import type {TabDefinition} from "../../../rest/types";
 import type {TabRecords} from "../../../windowKit/domain/tabRecords";
@@ -32,7 +31,8 @@ export interface DetailPaneProps extends Omit<ComponentProps<"section">, "hidden
     onRowSelect: (row: number) => void;
     // Shows the selected detail tab in the main area, in form view when a row is given.
     onOpen: (row?: number) => void;
-    onPageChange: (pageNo: number) => void;
+    // Told which rows are in view: see RecordGrid.
+    onRowsSeen?: (first: number, last: number) => void;
     // The selected tab's record, edited in its grid; not given for a tab edited in the form.
     editing?: RecordGridEditing;
     canNew?: boolean;
@@ -41,8 +41,9 @@ export interface DetailPaneProps extends Omit<ComponentProps<"section">, "hidden
     onNew?: () => void;
     onSave?: () => void;
     onDelete?: () => void;
-    // Told the ticked rows' places in the page each time they change.
-    onCheckedRowsChange?: (rows: number[]) => void;
+    // The ticked records' ids, and told them each time they change.
+    checkedRecords?: number[];
+    onCheckedRecordsChange?: (ids: number[]) => void;
     // The selected tab's toolbar buttons, for the Process menu.
     processItems?: ProcessMenuItem[];
     // The selected tab's record, when the pane shows it as a form rather than its grid.
@@ -64,11 +65,10 @@ export interface DetailPaneProps extends Omit<ComponentProps<"section">, "hidden
 
 // ZK's detail pane: the detail tabs of the shown record, a toolbar on its own line below them, and
 // the selected tab's grid of records.
-const DefaultDetailPane = ({ className, hidden, tabs, selected, records, locale, onTabSelect, onRowSelect, onOpen, onPageChange,
-                      editing, canNew, canSave, canDelete, onNew, onSave, onDelete, onCheckedRowsChange,
+const DefaultDetailPane = ({ className, hidden, tabs, selected, records, locale, onTabSelect, onRowSelect, onOpen, onRowsSeen,
+                      editing, canNew, canSave, canDelete, onNew, onSave, onDelete, checkedRecords, onCheckedRecordsChange,
                       processItems, form, navigator, onQuickForm, onCustomize, onColumnResize, onToggle, sort, disabled, ...rest }: DetailPaneProps) => {
     const shown = tabs.find((candidate) => candidate.index === selected);
-    const page = records?.page;
     const shows = (name: string) => !hidden?.has(name);
     return (
         <section {...rest} className={"detailPane" + (className ? " " + className : "")}>
@@ -109,15 +109,14 @@ const DefaultDetailPane = ({ className, hidden, tabs, selected, records, locale,
                     {shows("Toggle") && <IToolbarButton title={t("Toggle")} disabled={disabled || !shown || !onToggle} onClick={onToggle}>
                         <IIcon glyph={GLYPH.table} />
                     </IToolbarButton>}
-                    {page && page.pageCount > 1 && !sort &&
-                        <IPaging pageNo={page.pageNo} pageCount={page.pageCount} onPageChange={onPageChange} />}
+                    {checkedRecords && checkedRecords.length > 0 && !form && !sort && <span>{t("Selected {0} rows", checkedRecords.length)}</span>}
                     {navigator && form && !disabled && <RecordNavigator {...navigator} />}
                 </IToolbar>
                 {shown && form && !disabled && <RecordForm {...form} />}
                 {shown && sort && !disabled && <SortTab key={`${shown.index}:${sort.parentId}`} {...sort} />}
                 {shown && records && !sort && (!form || disabled) &&
                     <RecordGrid tab={shown.tab} records={records} locale={locale} onRowSelect={onRowSelect} editing={editing}
-                                onCheckedRowsChange={onCheckedRowsChange} onColumnResize={onColumnResize}
+                                checkedRecords={checkedRecords} onCheckedRecordsChange={onCheckedRecordsChange} onRowsSeen={onRowsSeen} onColumnResize={onColumnResize}
                                 onRowOpen={(row) => onOpen(row)} />}
             </DetailPaneBody>
         </section>

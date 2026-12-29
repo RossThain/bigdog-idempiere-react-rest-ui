@@ -4,7 +4,6 @@ import ComponentRenderer from "../../../registry/ComponentRenderer";
 import {useCloseTab, useOpenEntry, useOpener, type OpenerProps} from "../../../registry/openers";
 import useWindowTitle from "../../domain/useWindowTitle";
 import IErrorMessage from "../../../components/errorMessage/IErrorMessage";
-import IPaging from "../../../components/paging/IPaging";
 import useEnv from "../../../env/useEnv";
 import {contextString, CTX} from "../../../env/context";
 import {DISPLAY_TYPE, MENU_ACTION, type FieldDefinition, type ProcessResult, type RecordValue, type TabDefinition} from "../../../rest/types";
@@ -13,8 +12,7 @@ import {isTabDisplayed, isTabReadOnly, missingMandatory, tabFieldStates} from ".
 import {logicHolds, type FieldState} from "../../../windowKit/domain/fieldLogic";
 import type {FindValues} from "../../domain/findFilter";
 import type {AdvancedRow} from "../../domain/findAdvanced";
-import type {RecordPage} from "../../../rest/windowRecords";
-import type {TabRecords} from "../../../windowKit/domain/tabRecords";
+import {currentPlace, currentRecord, type TabRecords} from "../../../windowKit/domain/tabRecords";
 import useWindow from "../../domain/useWindow";
 import {recordContext, windowResolver} from "../../domain/windowContext";
 import {childTabIndexes, isDirty, parentTabIndex, saveQuestion, tabChain} from "../../domain/windowState";
@@ -135,9 +133,9 @@ const DefaultWindowPage = ({ entry, record: zoomedTo, newRecord, newValues, filt
     const [ queryIds, setQueryIds ] = useState<Record<number, number | undefined>>({});
     // What a Delete asks about: the shown tab's or the detail tab's current record, or its ticked rows.
     const [ confirmingDelete, setConfirmingDelete ] = useState<{ tabIndex: number; ids?: number[] }>();
-    // The rows ticked in each tab's grid, with the page they are in: a grid clears its ticks when
-    // another page loads.
-    const [ ticks, setTicks ] = useState<Record<number, { page: RecordPage | null; rows: number[] }>>({});
+    // The records ticked in each tab's grid, with the read of the tab they are for: a grid clears its
+    // ticks when the tab is read again.
+    const [ ticks, setTicks ] = useState<Record<number, { read?: number; ids: number[] }>>({});
     const [ attachmentsOpen, setAttachmentsOpen ] = useState(false);
     const [ helpOpen, setHelpOpen ] = useState(false);
     // ZK's Post-it or Chat, open for the shown record.
@@ -200,14 +198,14 @@ const DefaultWindowPage = ({ entry, record: zoomedTo, newRecord, newValues, filt
     const tab = definition.tabs[current];
     const records = view.records[current];
     const page = records.page;
-    const record = page && records.row >= 0 ? page.records[records.row] : undefined;
+    const record = currentRecord(records);
 
     const details = childTabIndexes(definition, current)
         .filter((index) => isTabDisplayed(view.state, index, loginContext))
         .map((index) => ({ index, tab: definition.tabs[index] }));
     const parent = parentTabIndex(definition, current);
     const path = tabChain(definition, current).reverse().map((index) => ({ index, name: definition.tabs[index].name }));
-    const position = page && record ? page.pageNo * page.pageSize + records.row + 1 : 0;
+    const position = currentPlace(records) + 1;
     const tabState = view.state.tabs[current];
     const isNew = tabState.isNew;
     const dirty = isDirty(tabState);
@@ -218,8 +216,8 @@ const DefaultWindowPage = ({ entry, record: zoomedTo, newRecord, newValues, filt
     const rowCount = page?.rowCount ?? 0;
     const status = isNew ? `[ +*${position + 1}/${rowCount + 1} ]`
         : page ? `[ ${dirty ? "*" : ""}${position}/${rowCount} ]` : undefined;
-    const atFirst = !page || (page.pageNo === 0 && records.row <= 0);
-    const atLast = !page || (page.pageNo >= page.pageCount - 1 && records.row >= page.records.length - 1);
+    const atFirst = position <= 1;
+    const atLast = position >= rowCount;
 
     // Not when it opened on a new record.
     const waitingForFind = tab.highVolume && parent === undefined && !page && !records.loading && !newRecord && filter === undefined;
@@ -272,12 +270,13 @@ const DefaultWindowPage = ({ entry, record: zoomedTo, newRecord, newValues, filt
     const tickedIds = (tabIndex: number | undefined): number[] => {
         if(tabIndex === undefined) return [];
         const tabTicks = ticks[tabIndex];
-        const tabPage = view.records[tabIndex].page;
-        if(!tabTicks || !tabPage || tabTicks.page !== tabPage) return [];
-        return tabTicks.rows.flatMap((index) => tabPage.records[index] ? [tabPage.records[index].id] : []);
+        return tabTicks && tabTicks.read === view.records[tabIndex].read ? tabTicks.ids : [];
     };
-    const onTicks = (tabIndex: number) => (rows: number[]) =>
-        setTicks((value) => ({ ...value, [tabIndex]: { page: view.records[tabIndex].page, rows } }));
+    const onTicks = (tabIndex: number) => (ids: number[]) =>
+        setTicks((value) => ({ ...value, [tabIndex]: { read: view.records[tabIndex].read, ids } }));
+    // The Quick Form shows the same records in a grid of its own, over this one.
+    const onRowsSeen = (tabIndex: number) => quickFormIndex === tabIndex ? undefined
+        : (first: number, last: number) => model.rowsSeen(tabIndex, first, last);
     // As ZK's: in a grid with rows ticked, Delete deletes them; else the current record.
     const mainTicked = view.view === "grid" ? tickedIds(current) : [];
     const canDelete = !hidden.has("Delete") && !readOnly && !tab.sortTab && !view.busy && !isNew && (tabState.saved !== null || mainTicked.length > 0);
@@ -319,8 +318,8 @@ const DefaultWindowPage = ({ entry, record: zoomedTo, newRecord, newValues, filt
     const savedId = !isNew ? tabState.saved?.id : undefined;
     // A tab's record's place of the total, "1/3".
     const placeIn = (tabIndex: number) => {
-        const { page: shownPage, row } = view.records[tabIndex];
-        return `${shownPage && row >= 0 ? shownPage.pageNo * shownPage.pageSize + row + 1 : 0}/${shownPage?.rowCount ?? 0}`;
+        const tabRecords = view.records[tabIndex];
+        return `${currentPlace(tabRecords) + 1}/${tabRecords.page?.rowCount ?? 0}`;
     };
     // ZK's Record Info, of a saved record, as it stands: it doesn't save changes first. From the header it
     // isn't for a role whose Preference Level is None; only one whose level is Client sees the changes.
@@ -526,7 +525,7 @@ const DefaultWindowPage = ({ entry, record: zoomedTo, newRecord, newValues, filt
             onStep: async (by) => {
                 // As ZK's: a new record nothing is typed in isn't followed by another; going up drops it.
                 if(blank) {
-                    if(by < 0 && view.records[tabIndex].row >= 0) model.undo(tabIndex);
+                    if(by < 0 && currentPlace(view.records[tabIndex]) >= 0) model.undo(tabIndex);
                     return true;
                 }
                 return leave(async () => {
@@ -542,8 +541,9 @@ const DefaultWindowPage = ({ entry, record: zoomedTo, newRecord, newValues, filt
             onRefresh: inTab(() => model.refresh(tabIndex)),
             onSortBy: (column) => leave(() => model.sortBy(tabIndex, column)),
             onUnSort: inTab(() => model.unSort(tabIndex)),
-            onPageChange: (pageNo) => leave(() => model.goToPage(tabIndex, pageNo)),
-            onCheckedRowsChange: onTicks(tabIndex),
+            onRowsSeen: (first, last) => model.rowsSeen(tabIndex, first, last),
+            onCheckedRecordsChange: onTicks(tabIndex),
+            checkedRecords: ticked,
             onCustomize: () => setCustomizing({ tabIndex, quickForm: true }),
             onColumnResize: onColumnResize(shown, true),
             onOk: inTab(closeQuickForm),
@@ -576,12 +576,12 @@ const DefaultWindowPage = ({ entry, record: zoomedTo, newRecord, newValues, filt
     } : undefined;
     // Its record buttons, as ZK's detail pane shows them beside the form.
     const detailPage = detailIndex !== undefined ? view.records[detailIndex].page : null;
-    const detailRow = detailIndex !== undefined ? view.records[detailIndex].row : -1;
+    const detailPlace = detailIndex !== undefined ? currentPlace(view.records[detailIndex]) : -1;
     const detailNavigator = detailFormProps && detailIndex !== undefined && detailPage && !detailState?.isNew ? {
         status: placeIn(detailIndex),
         onStatusClick: () => showRecordInfo(detailIndex),
-        canStepBack: detailPage.pageNo > 0 || detailRow > 0,
-        canStepForward: detailPage.pageNo < detailPage.pageCount - 1 || detailRow < detailPage.records.length - 1,
+        canStepBack: detailPlace > 0,
+        canStepForward: detailPlace < detailPage.rowCount - 1,
         onStep: (by: 1 | -1) => leave(() => model.step(by, detailIndex)),
         onEnd: (end: "first" | "last") => leave(() => model.toEnd(end, detailIndex)),
     } : undefined;
@@ -724,7 +724,7 @@ const DefaultWindowPage = ({ entry, record: zoomedTo, newRecord, newValues, filt
                                       });
                                   }}
                                   onSortBy={(column) => leave(() => model.sortBy(current, column))}
-                                  onCheckedRowsChange={onTicks(current)}
+                                  checkedRecords={mainTicked} onCheckedRecordsChange={onTicks(current)} onRowsSeen={onRowsSeen(current)}
                                   emptyText={waitingForFind ? t("Find the records to show, or Find with nothing filled in for all.")
                                       : parent === undefined
                                           ? t("No Records found. A tab with more records than a query may return shows them only once found: use Find.")
@@ -737,11 +737,7 @@ const DefaultWindowPage = ({ entry, record: zoomedTo, newRecord, newValues, filt
                                   resolve={resolveRecord} buttonAction={buttonAction} zoomAction={zoomAction} fieldMenu={menuOf(current)}
                                   missing={missing.map((field) => field.columnName)} />}
             </div>
-            {page && page.pageCount > 1 &&
-                <WindowStatusBar>
-                    <IPaging pageNo={page.pageNo} pageCount={page.pageCount}
-                             onPageChange={(pageNo) => leave(() => model.goToPage(current, pageNo))} />
-                </WindowStatusBar>}
+            {mainTicked.length > 0 && <WindowStatusBar>{t("Selected {0} rows", mainTicked.length)}</WindowStatusBar>}
             {details.length > 0 && (record || isNew) &&
                 // As ZK's: the detail pane resized, or collapsed, from a splitter along its top. Under
                 // a new record it shows, empty, its buttons disabled, until the record is saved.
@@ -758,7 +754,8 @@ const DefaultWindowPage = ({ entry, record: zoomedTo, newRecord, newValues, filt
                                 onSave={() => sorter ? sorter() : detailIndex !== undefined && save(undefined, detailIndex)}
                                 sort={detailIndex !== undefined && detailTab?.sortTab ? sortTabOf(detailIndex, current) : undefined}
                                 onDelete={() => detailIndex !== undefined && askDelete(detailIndex, detailTicked)}
-                                onCheckedRowsChange={detailIndex !== undefined ? onTicks(detailIndex) : undefined}
+                                onCheckedRecordsChange={detailIndex !== undefined ? onTicks(detailIndex) : undefined}
+                                checkedRecords={detailTicked} onRowsSeen={detailIndex !== undefined ? onRowsSeen(detailIndex) : undefined}
                                 processItems={detailProcessItems}
                                 form={detailFormProps} navigator={detailNavigator}
                                 onQuickForm={detailIndex !== undefined && detailQuickForm ? () => openQuickForm(detailIndex) : undefined}
@@ -766,8 +763,7 @@ const DefaultWindowPage = ({ entry, record: zoomedTo, newRecord, newValues, filt
                                     ? () => setCustomizing({ tabIndex: detailIndex, quickForm: false }) : undefined}
                                 onColumnResize={detailTab && onColumnResize(detailTab)}
                                 onToggle={canToggleDetail ? () => setDetailForm(!detailForm) : undefined}
-                                onOpen={openDetail}
-                                onPageChange={(pageNo) => view.detail !== undefined && model.goToPage(view.detail, pageNo)} />
+                                onOpen={openDetail} />
                 </IResizableDiv>}
             {details.length > 0 && (record || isNew) &&
                 <RecordDetailSwitch recordLabel={tab.name} details={showingDetails} canShowDetails={!isNew}

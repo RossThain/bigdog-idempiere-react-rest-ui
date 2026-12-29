@@ -29,6 +29,8 @@ export interface RecordPage {
     // From 0.
     pageNo: number;
     pageSize: number;
+    // The first of `records`' place in all the records the query finds, from 0.
+    start: number;
 }
 
 // The record above a child tab's records: its tab and id.
@@ -106,6 +108,7 @@ export const toRecordPage = (raw: RawRecordPage, keyColumnName?: string): Record
         pageCount: raw["page-count"] ?? 1,
         pageNo: raw["page-number"] ?? 0,
         pageSize: raw["page-size"] ?? records.length,
+        start: (raw["page-number"] ?? 0) * (raw["page-size"] ?? 0),
     };
 }
 

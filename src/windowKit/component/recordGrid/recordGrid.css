@@ -2,6 +2,8 @@
     flex: 1;
     min-height: 0;
     overflow: auto;
+    /* The grid itself keeps its place as records load above. */
+    overflow-anchor: none;
     background: var(--record-grid-bg);
 }
 
